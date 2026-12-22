@@ -67,7 +67,7 @@ A public website with a white screen and two black buttons.
   - Latest company research: the company blogs in the ideas file.
 - **Choosing articles:** gather from all sources, drop anything already shown, merge duplicates, keep the last 24 hours, widen to 7 days if a Topic has fewer than 10, then rank by recency, Topic match, trusted source and community interest. If a week still gives fewer than 10, show what there is.
 - **Already shown:** the repo keeps a record of shown articles so later scrapes can leave them out.
-- **Summaries:** `allenai/led-large-16384-arxiv` for papers and `facebook/bart-large-cnn` for blog posts. Articles are summarized section by section and joined to reach 1 to 2 pages.
+- **Summaries:** Paper-Summarizer-Qwen3-14B (trained on 110,000 research papers) for papers and Gemma 4 12B Faithful (tuned to add nothing to its source) for blog posts. Each reads the whole article and writes about a page. They replace `allenai/led-large-16384-arxiv` and `facebook/bart-large-cnn`, which invented and garbled text when tested.
 - **Copyright:** the site, the repo and the job files never store the full text of other people's articles. The digest job reads the text, summarizes it, then discards it.
 - **Politeness:** at most one arXiv request every 3 seconds, as its terms require. Bot checks and paywalls are not bypassed.
 - **Second Digest on the same day (assumed):** it replaces the first.
@@ -91,5 +91,5 @@ A public website with a white screen and two black buttons.
 
 ## Further Notes
 
-- **Biggest risk:** neither model has been tried. Both write short summaries, so 1 to 2 readable pages may not be reachable, and it is unknown how long they take on GitHub's machines. Try both on a few real articles before building anything else.
+- **Biggest risk:** the new models have not been tried yet, and it is unknown how long they take on GitHub's machines. The Try models job tests them on four known articles.
 - A short blog post may not contain a page's worth of material. Forcing it to a page would mean repetition.

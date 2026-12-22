@@ -1,5 +1,3 @@
 -r requirements.txt
 fpdf2
 pypdf
-torch
-transformers<5

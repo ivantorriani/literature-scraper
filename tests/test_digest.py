@@ -22,8 +22,12 @@ def page(words=3000):
             "".join(f"<p>Trial {i}. {SENTENCE * 6}</p>" for i in range(words // 50)) + "</article></body></html>").encode()
 
 
-def fake_model(kind, text, low, high):
-    return f"A {kind} finding with σ and “quotes”. " + "word " * (high - 10) + "end."
+def fake_model(kind, text):
+    return [f"A {kind} finding with σ and “quotes”.", "It matters a great deal. " * 80]
+
+
+def long_model(kind, text):
+    return ["This sentence is one of far too many. " * 100] * 5
 
 
 @pytest.fixture
@@ -63,10 +67,11 @@ def test_digest_links_to_each_original(site):
     assert "https://blog.test/1" in links
 
 
-@pytest.mark.parametrize("words", [1500, 4000, 20000])
-def test_each_summary_takes_one_to_two_pages(site, words):
-    make_digest(site, lambda url: page(words), fake_model, ["id1"], TODAY)
+@pytest.mark.parametrize("model", [fake_model, long_model])
+def test_each_summary_takes_two_pages_at_most_and_ends_on_a_full_sentence(site, model):
+    make_digest(site, fetch, model, ["id1"], TODAY)
     assert 1 <= len(pdf(site).pages) <= 2
+    assert text(pdf(site)).strip().endswith(".")
 
 
 def test_archive_lists_days_newest_first(site):
@@ -98,6 +103,16 @@ def test_full_article_text_is_never_saved(site):
     make_digest(site, fetch, fake_model, ["id1", "id2"], TODAY)
     assert "Zebra" not in text(pdf(site))
     assert not any(b"Zebra" in f.read_bytes() for f in site.rglob("*") if f.is_file())
+
+
+def test_a_model_failure_does_not_lose_the_other_articles(site):
+    def flaky(kind, text):
+        if kind == "paper":
+            raise ValueError("no summary")
+        return fake_model(kind, text)
+    make_digest(site, fetch, flaky, ["id1", "id2"], TODAY)
+    words = text(pdf(site))
+    assert "A blog finding" in words and "Article number 2" in words and "could not be read" in words
 
 
 def test_unknown_articles_are_refused(site):

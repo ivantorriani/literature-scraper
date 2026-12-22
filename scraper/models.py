@@ -1,44 +1,70 @@
-"""Runs the two specialist summarization models: one for papers, one for blog posts."""
+"""Runs the two summarization models through Ollama: one for papers, one for blog posts.
+
+Ollama must be running. Each model is about 8 GB and is downloaded the first time it is used.
+"""
+import json
 import re
-from functools import lru_cache
+import urllib.request
+from pathlib import Path
 
-import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
-
-MODELS = {  # name and the longest input it can read, in tokens
-    "paper": ("allenai/led-large-16384-arxiv", 4096),
-    "blog": ("facebook/bart-large-cnn", 1024),
+OLLAMA = "http://127.0.0.1:11434/api"
+MODELS = {
+    # Trained by Inference.net and LAION on 110,000 research papers (Apache 2.0).
+    "paper": "hf.co/mradermacher/Paper-Summarizer-Qwen3-14B-GGUF:Q4_K_M",
+    # Google's Gemma 4 12B, tuned by Abacus.AI to use only what the article says (Apache 2.0).
+    "blog": "hf.co/mradermacher/gemma-4-12B-it-faithful-i1-GGUF:i1-Q4_K_M",
 }
-TOKENS_PER_WORD = 1.35
+CONTEXT = 16384  # tokens the model can hold, including its answer
+MOST_WORDS = 8000  # longer articles are shortened to fit
+
+# The paper model's own instructions, which it was trained with. They come from its Hugging Face page.
+PAPER_PROMPT = Path(__file__).with_name("paper_prompt.txt")
+BLOG_PROMPT = """Summarize the article below in 400 to 600 words, using only what the article says.
+Write in your own words, as plain connected paragraphs, for someone who has not read it.
+Start with the main point. Do not use headings, lists or quotes, and do not mention "the article".
+
+Article:
+"""
 
 
-@lru_cache(maxsize=2)
-def _load(kind):
-    name, limit = MODELS[kind]
-    return AutoTokenizer.from_pretrained(name), AutoModelForSeq2SeqLM.from_pretrained(name).eval(), limit
+def summarize(kind, text):
+    """A list of paragraphs summarizing the article."""
+    text = _shorten(text)
+    if kind == "blog":
+        return _paragraphs(_ask("blog", [{"role": "user", "content": BLOG_PROMPT + text}]))
+    # The model fills in a long form. Its summary comes near the start, so stop it soon after.
+    form = _ask("paper", [{"role": "system", "content": PAPER_PROMPT.read_text()}, {"role": "user", "content": text}],
+                stop=['"research_question_and_hypothesis"'])
+    return _paragraphs(_field(form, "executive_summary"))
 
 
-def summarize(kind, text, low, high):
-    tokenizer, model, limit = _load(kind)
-    inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=limit)
-    if kind == "paper":  # this model needs to be told which words may look at the whole text
-        attention = torch.zeros_like(inputs["input_ids"])
-        attention[:, 0] = 1
-        inputs["global_attention_mask"] = attention
-    with torch.no_grad():
-        output = model.generate(**inputs, num_beams=4, no_repeat_ngram_size=3, length_penalty=2.0,
-                                min_length=int(low * TOKENS_PER_WORD), max_length=int(high * TOKENS_PER_WORD) + 1)
-    return tidy(tokenizer.decode(output[0], skip_special_tokens=True))
+def _shorten(text):
+    words = text.split()
+    if len(words) <= MOST_WORDS:
+        return text
+    return " ".join(words[:MOST_WORDS - 1000]) + "\n[...]\n" + " ".join(words[-1000:])  # keep the conclusion
 
 
-def tidy(text):
-    """The paper model writes in lowercase with stray spaces and leftover markup. Clean that up."""
-    text = re.split(r"_\s*\n?\s*introduction", text, flags=re.I)[0]  # past this point it starts inventing a new paper
-    text = " ".join(text.split())
-    text = re.sub(r"\s+([.,;:!?)\]])", r"\1", text)
-    text = re.sub(r"([(\[])\s+", r"\1", text)
-    text = text.replace("$", "").replace(r"\times", "×").replace(r"\%", "%")
-    sentences = [s for s in re.split(r"(?<=[.!?])\s+", text) if "@x" not in s and re.search(r"\w", s)]
-    if len(sentences) > 1 and not re.search(r"[.!?]$", sentences[-1]):
-        sentences.pop()  # cut off mid-sentence by the length limit
-    return " ".join(s[0].upper() + s[1:] for s in sentences)
+def _ask(kind, messages, stop=()):
+    body = {"model": MODELS[kind], "messages": messages, "stream": False, "think": False,
+            "options": {"temperature": 0.2, "seed": 1, "num_ctx": CONTEXT, "num_predict": 2500, "stop": list(stop)}}
+    request = urllib.request.Request(f"{OLLAMA}/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=5400) as response:
+        answer = json.load(response)
+    seconds = {k: round(answer.get(k, 0) / 1e9) for k in ("load_duration", "prompt_eval_duration", "eval_duration")}
+    print(f"  read {answer.get('prompt_eval_count')} tokens, wrote {answer.get('eval_count')}, {seconds}", flush=True)
+    return answer["message"]["content"]
+
+
+def _field(form, name):
+    found = re.search(rf'"{name}"\s*:\s*("(?:[^"\\]|\\.)*")', form, re.S)
+    text = json.loads(found.group(1), strict=False) if found else ""
+    if not text:
+        raise ValueError(f"the model did not write a summary: {form[:200]!r}")
+    return text
+
+
+def _paragraphs(text):
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+    text = re.sub(r"\*\*|^#+ ", "", text, flags=re.M)
+    return [" ".join(p.split()) for p in re.split(r"\n\s*\n", text) if p.strip()]

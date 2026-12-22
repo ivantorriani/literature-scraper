@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-22",
+ "topics": [
+  {
+   "id": "test",
+   "title": "Test",
+   "articles": [
+    {
+     "id": "p1",
+     "title": "Flash4DGS: Fast and Compact 4D Gaussian Splatting for Dynamic Scene Rendering",
+     "source": "arXiv",
+     "date": "2026-12-21",
+     "link": "https://arxiv.org/abs/2612.30011",
+     "extract": "",
+     "kind": "paper"
+    },
+    {
+     "id": "p2",
+     "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+     "source": "arXiv",
+     "date": "2026-12-21",
+     "link": "https://arxiv.org/abs/2612.34577",
+     "extract": "",
+     "kind": "paper"
+    },
+    {
+     "id": "b1",
+     "title": "The components of agent memory",
+     "source": "Anthropic Engineering",
+     "date": "2026-11-06",
+     "link": "https://www.anthropic.com/research/components-of-agent-memory",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "b2",
+     "title": "Best Vision Models for Edge Deployment",
+     "source": "Roboflow",
+     "date": "2026-12-21",
+     "link": "https://roboflow.com/blog/best-vision-models-for-edge-deployment-2",
+     "extract": "",
+     "kind": "blog"
+    }
+   ]
+  }
+ ],
+ "failed_sources": []
+}

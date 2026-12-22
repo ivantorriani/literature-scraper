@@ -18,9 +18,7 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements*.txt }
-      - uses: actions/cache@v4
-        with: { path: ~/.cache/huggingface, key: models-1 }
-      - run: pip install -r requirements-digest.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-digest.txt && curl -fsSL https://ollama.com/install.sh | sh
       - run: python -m scraper.digest site "$IDS" "$DATE"
         env: { DATE: "${{ inputs.date }}", IDS: "${{ inputs.ids }}" }
       - run: ./.github/save.sh "Digest"

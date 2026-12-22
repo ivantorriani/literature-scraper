@@ -13,15 +13,13 @@ from pypdf import PdfReader
 from .web import fetch as fetch_from_web
 
 FONTS = Path(__file__).parent / "fonts"
-PAGE = (450, 750)  # fewest and most words in a summary, which come to 1 to 2 printed pages
-PART_WORDS = {"paper": 2800, "blog": 700}  # how much each model can read at once
-MOST_PARTS = 8
+MOST_WORDS = 750  # in one summary, which comes to 2 printed pages at most
 
 
 def make_digest(root, fetch, model, ids, today):
     """Save archive/<today>.pdf under root and add it to archive/index.json.
 
-    model(kind, text, low, high) returns a summary of `text` between `low` and `high` words long.
+    model(kind, text) returns a summary of `text` as a list of paragraphs. kind is "paper" or "blog".
     """
     root = Path(root)
     saved = json.loads((root / "data" / "articles.json").read_text())
@@ -34,7 +32,7 @@ def make_digest(root, fetch, model, ids, today):
     for article in chosen:
         print(f"Summarizing: {article['title']}", flush=True)
         try:
-            summary = _summarize(_full_text(article, fetch), article["kind"], model)
+            summary = _limit(model(article["kind"], _full_text(article, fetch)))
         except Exception as error:
             print(f"  could not read it: {type(error).__name__}: {error}", file=sys.stderr)
             summary = ["This article could not be read automatically. Use the link above to open it."]
@@ -75,15 +73,23 @@ def _from_page(html):
     return text
 
 
-def _summarize(text, kind, model):
-    """Summarize part by part, so the result is long enough to be worth reading."""
-    words = text.split()
-    # A short post cannot fill a page without repeating itself, so aim for a third of its length at most.
-    low, high = (min(limit, len(words) // 3) for limit in PAGE)
-    count = min(MOST_PARTS, -(-len(words) // PART_WORDS[kind]))
-    size = -(-len(words) // count)
-    parts = [" ".join(words[i:i + size]) for i in range(0, len(words), size)]
-    return [model(kind, part, low // count, high // count) for part in parts]
+def _limit(paragraphs):
+    """Drop whole sentences from the end until the summary fits on two pages."""
+    kept, room = [], MOST_WORDS
+    for paragraph in paragraphs:
+        sentences = []
+        for sentence in re.split(r"(?<=[.!?])\s+", paragraph):
+            room -= len(sentence.split())
+            if room < 0:
+                break
+            sentences.append(sentence)
+        if sentences:
+            kept.append(" ".join(sentences))
+        if room < 0:
+            break
+    if not kept:
+        raise ValueError("the summary was empty")
+    return kept
 
 
 def _write_pdf(path, entries, today):
