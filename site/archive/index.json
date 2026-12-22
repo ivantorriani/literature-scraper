@@ -1,0 +1,28 @@
+[
+ {
+  "date": "2026-12-22",
+  "file": "2026-12-22.pdf",
+  "titles": [
+   "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
+   "SyncStream: Implicit Two-View Video Streaming",
+   "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+   "Slow Object Detection on Edge Devices: Find the Bottleneck",
+   "Adding Computer Vision to Existing CCTV: From RTSP Stream to Dashboard Alert",
+   "Industrial robots and machine vision for real factory floors",
+   "Keep Moving, Robot",
+   "States Before Pixels: Large-scale Text-to-Video Generation in Representation Space",
+   "Weed Detection for Spot Spraying: A Planning Guide",
+   "Hardening Neural Networks for Space",
+   "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "Sharing our current approach to aligning Claude",
+   "Embedding-free topic discovery in Google Shopping",
+   "How AI is changing AI research",
+   "GPT-Ada helps physicists make progress on decades-old problems",
+   "Opening an OpenAI Office in Canada",
+   "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+   "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+   "Introducing OpenAI Voyager",
+   "The next generation of game development"
+  ]
+ }
+]
