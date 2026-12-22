@@ -6,6 +6,7 @@ permissions: { contents: read, pages: write, id-token: write }
 jobs:
   publish:
     runs-on: ubuntu-latest
+    concurrency: { group: publish }
     environment: { name: github-pages }
     steps:
       - uses: actions/checkout@v7

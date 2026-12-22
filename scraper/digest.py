@@ -37,9 +37,12 @@ def summarize_article(root, fetch, model, article_id, folder):
     (folder / f"{article_id}.json").write_text(json.dumps(summary, ensure_ascii=False))
 
 
-def build_digest(root, ids, folder, today):
-    """Save archive/<today>.pdf under root from the summaries in `folder`, and add it to archive/index.json."""
-    chosen = _chosen(root, ids)
+def build_digest(root, ids, folder, today, articles=None):
+    """Save archive/<today>.pdf under root from the summaries in `folder`, and add it to archive/index.json.
+
+    `articles` is the articles file the ids were chosen from, in case a newer scrape has replaced it since.
+    """
+    chosen = _chosen(root, ids, articles)
     entries = []
     for article in chosen:
         file = Path(folder) / f"{article['id']}.json"
@@ -58,8 +61,8 @@ def build_digest(root, ids, folder, today):
     index_file.write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
 
 
-def _chosen(root, ids):
-    saved = json.loads((Path(root) / "data" / "articles.json").read_text())
+def _chosen(root, ids, articles=None):
+    saved = json.loads(Path(articles or Path(root) / "data" / "articles.json").read_text())
     known = {a["id"]: a for topic in saved["topics"] for a in topic["articles"]}
     if not ids or any(i not in known for i in ids):
         raise ValueError("Those articles are not in the latest scrape. Run it again and choose from the new list.")
@@ -140,6 +143,6 @@ if __name__ == "__main__":
         from .models import summarize
         summarize_article(site, fetch_from_web, summarize, *rest)
     elif command == "build":
-        chosen_ids, summaries, reader_date = rest
+        chosen_ids, summaries, reader_date, articles_file = rest
         date.fromisoformat(reader_date)
-        build_digest(site, chosen_ids.split(","), summaries, reader_date)
+        build_digest(site, chosen_ids.split(","), summaries, reader_date, articles_file)

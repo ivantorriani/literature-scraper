@@ -6,7 +6,6 @@ on:
       date: { description: "Your date, as YYYY-MM-DD", required: true }
       ids: { description: "Article ids, separated by commas", required: true }
       tag: { description: "Leave empty", required: false }
-concurrency: { group: save }
 jobs:
   summaries:
     permissions: { contents: read }
@@ -16,16 +15,18 @@ jobs:
     needs: summaries
     if: ${{ !cancelled() }}  # an article that failed is still listed in the PDF, with its link
     permissions: { contents: write }
+    concurrency: { group: save-digest }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with: { ref: main }
+        with: { ref: main, fetch-depth: 0 }
       - uses: actions/setup-python@v7
         with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements*.txt }
       - run: pip install -q -r requirements-digest.txt
       - uses: actions/download-artifact@v8
         with: { pattern: "summary-*", path: summaries, merge-multiple: true }
-      - run: python -m scraper.digest build site "$IDS" summaries "$DATE"
+      - run: git show "$GITHUB_SHA:site/data/articles.json" > chosen-from.json  # a newer scrape may have replaced it
+      - run: python -m scraper.digest build site "$IDS" summaries "$DATE" chosen-from.json
         env: { DATE: "${{ inputs.date }}", IDS: "${{ inputs.ids }}" }
       - run: ./.github/save.sh "Digest"
   publish:

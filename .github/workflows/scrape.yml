@@ -7,7 +7,7 @@ on:
       tag: { description: "Leave empty", required: false }
 permissions:
   contents: write
-concurrency: { group: save }
+concurrency: { group: scrape }
 jobs:
   scrape:
     runs-on: ubuntu-latest

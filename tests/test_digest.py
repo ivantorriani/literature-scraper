@@ -137,6 +137,15 @@ def test_no_digest_is_saved_when_nothing_could_be_summarized(site):
     assert not (site / "archive").exists()
 
 
+def test_a_new_scrape_while_the_digest_is_made_does_not_break_it(site, tmp_path):
+    before = tmp_path / "before.json"
+    before.write_text((site / "data" / "articles.json").read_text())
+    summarize_article(site, fetch, fake_model, "id1", tmp_path / "summaries")
+    save(site, [article(7)])
+    build_digest(site, ["id1"], tmp_path / "summaries", TODAY, before)
+    assert json.loads((site / "archive" / "index.json").read_text())[0]["titles"] == ["Article number 1"]
+
+
 def test_unknown_articles_are_refused(site):
     with pytest.raises(ValueError):
         make_digest(site, fetch, fake_model, ["nope"], TODAY)
