@@ -1,14 +1,28 @@
 """Runs the whole digest job with the internet and the models replaced, then checks the PDF and the Archive."""
-import io
 import json
+import tempfile
+from pathlib import Path
 
 import pytest
 from pypdf import PdfReader
 
-from scraper.digest import make_digest
+from scraper.digest import build_digest, summarize_article
 
 TODAY = "2026-12-22"
 SENTENCE = "Zebra crossings confuse the detector in heavy rain. "
+
+
+def make_digest(root, fetch, model, ids, today):
+    """Both steps of the job, in the order GitHub runs them. A machine whose model fails leaves no summary."""
+    with tempfile.TemporaryDirectory() as folder:
+        for i in ids:
+            try:
+                summarize_article(root, fetch, model, i, folder)
+            except RuntimeError:
+                pass
+        for file in Path(folder).iterdir():
+            assert "Zebra" not in file.read_text()
+        build_digest(root, ids, folder, today)
 
 
 def article(n, kind="blog"):
@@ -108,11 +122,19 @@ def test_full_article_text_is_never_saved(site):
 def test_a_model_failure_does_not_lose_the_other_articles(site):
     def flaky(kind, text):
         if kind == "paper":
-            raise ValueError("no summary")
+            raise RuntimeError("no summary")
         return fake_model(kind, text)
     make_digest(site, fetch, flaky, ["id1", "id2"], TODAY)
     words = text(pdf(site))
     assert "A blog finding" in words and "Article number 2" in words and "could not be read" in words
+
+
+def test_no_digest_is_saved_when_nothing_could_be_summarized(site):
+    def broken(url):
+        raise OSError("blocked")
+    with pytest.raises(RuntimeError):
+        make_digest(site, broken, fake_model, ["id1"], TODAY)
+    assert not (site / "archive").exists()
 
 
 def test_unknown_articles_are_refused(site):

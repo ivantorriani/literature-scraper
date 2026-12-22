@@ -1,9 +1,10 @@
 """Runs the two summarization models through Ollama: one for papers, one for blog posts.
 
-Ollama must be installed and running. Each model is about 8 GB and is downloaded the first time it is used.
+Ollama must be installed. Each model is about 8 GB and is downloaded the first time it is used.
 """
 import json
 import re
+import subprocess
 import time
 import urllib.request
 from functools import lru_cache
@@ -33,11 +34,14 @@ def summarize(kind, text):
     """A list of paragraphs summarizing the article."""
     text = _shorten(text)
     if kind == "blog":
-        return _paragraphs(_ask("blog", [{"role": "user", "content": BLOG_PROMPT + text}]))
+        return _paragraphs(_ask("blog", BLOG_PROMPT + text, think=False))
     # The model fills in a long form. Its summary comes near the start, so stop it soon after.
-    form = _ask("paper", [{"role": "system", "content": PAPER_PROMPT.read_text()}, {"role": "user", "content": text}],
-                stop=['"research_question_and_hypothesis"'])
-    return _paragraphs(_field(form, "executive_summary"))
+    # Starting the form for it, after an empty <think> block, keeps it from spending time thinking out loud.
+    start = '{"article_classification": "SCIENTIFIC_TEXT", "reason": null, "summary": {"title": "'
+    form = _ask("paper", stop=['"research_context"'], raw=True, prompt=(
+        f"<|im_start|>system\n{PAPER_PROMPT.read_text()}<|im_end|>\n<|im_start|>user\n{text}<|im_end|>\n"
+        f"<|im_start|>assistant\n<think>\n\n</think>\n\n{start}"))
+    return _paragraphs(_field(start + form, "executive_summary"))
 
 
 def _shorten(text):
@@ -49,12 +53,14 @@ def _shorten(text):
 
 @lru_cache
 def _download(kind):
-    for attempt in range(30):  # Ollama may still be starting
+    for attempt in range(40):  # Ollama may still be starting. If it hasn't by now, start it.
         try:
             urllib.request.urlopen(f"{OLLAMA}/version", timeout=5).close()
             break
         except OSError:
-            time.sleep(2)
+            if attempt == 10:
+                subprocess.Popen(["ollama", "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            time.sleep(1)
     print(f"  getting {MODELS[kind]}", flush=True)
     answer = _post("pull", {"model": MODELS[kind], "stream": False}, timeout=1800)
     if answer.get("status") != "success":
@@ -67,14 +73,14 @@ def _post(path, body, timeout):
         return json.load(response)
 
 
-def _ask(kind, messages, stop=()):
+def _ask(kind, prompt, stop=(), **more):
     _download(kind)
-    body = {"model": MODELS[kind], "messages": messages, "stream": False, "think": False,
+    body = {"model": MODELS[kind], "prompt": prompt, "stream": False, **more,
             "options": {"temperature": 0.2, "seed": 1, "num_ctx": CONTEXT, "num_predict": 2500, "stop": list(stop)}}
-    answer = _post("chat", body, timeout=5400)
+    answer = _post("generate", body, timeout=5400)
     seconds = {k: round(answer.get(k, 0) / 1e9) for k in ("load_duration", "prompt_eval_duration", "eval_duration")}
     print(f"  read {answer.get('prompt_eval_count')} tokens, wrote {answer.get('eval_count')}, {seconds}", flush=True)
-    return answer["message"]["content"]
+    return answer["response"]
 
 
 def _field(form, name):

@@ -143,7 +143,7 @@ $("results").addEventListener("submit", async (event) => {
   const ids = chosen();
   const date = today();
   await whileBusy(async () => {
-    const label = `Summarizing ${ids.length} article${ids.length === 1 ? "" : "s"}. This can take a while, so keep this page open.`;
+    const label = `Summarizing ${ids.length} article${ids.length === 1 ? "" : "s"}. This can take up to an hour. Keep this page open to download the PDF, or find it in the Archive later.`;
     say(label);
     await runJob("digest.yml", { date, ids: ids.join(",") }, label);
     const pdf = await (await savedFile(`archive/${date}.pdf`)).blob();

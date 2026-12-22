@@ -6,23 +6,30 @@ on:
       date: { description: "Your date, as YYYY-MM-DD", required: true }
       ids: { description: "Article ids, separated by commas", required: true }
       tag: { description: "Leave empty", required: false }
-permissions:
-  contents: write
 concurrency: { group: save }
 jobs:
-  digest:
+  summaries:
+    permissions: { contents: read }
+    uses: ./.github/workflows/summaries.yml
+    with: { site: site, ids: "${{ inputs.ids }}" }
+  build:
+    needs: summaries
+    if: ${{ !cancelled() }}  # an article that failed is still listed in the PDF, with its link
+    permissions: { contents: write }
     runs-on: ubuntu-latest
-    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
       - uses: actions/setup-python@v7
         with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements*.txt }
-      - run: pip install -r requirements-digest.txt && curl -fsSL https://ollama.com/install.sh | sh
-      - run: python -m scraper.digest site "$IDS" "$DATE"
+      - run: pip install -q -r requirements-digest.txt
+      - uses: actions/download-artifact@v8
+        with: { pattern: "summary-*", path: summaries, merge-multiple: true }
+      - run: python -m scraper.digest build site "$IDS" summaries "$DATE"
         env: { DATE: "${{ inputs.date }}", IDS: "${{ inputs.ids }}" }
       - run: ./.github/save.sh "Digest"
   publish:
-    needs: digest
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     permissions: { contents: read, pages: write, id-token: write }
     uses: ./.github/workflows/publish.yml
