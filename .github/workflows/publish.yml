@@ -1,0 +1,15 @@
+name: Publish
+on:
+  workflow_call:
+  push: { branches: [main], paths: ["site/**"] }
+permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4

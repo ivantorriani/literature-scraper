@@ -1,0 +1,113 @@
+General idea
+A scraper that runs every morning and pulls information from blogs, research papers, and other sources that talk about the latest in computer vision.
+
+
+More topics, picked by button
+Eventually there will be multiple buttons to choose what to scrape. Topics will not be limited to computer vision and agentic coding.
+
+Blogs
+(Checked 2026-12-22. "Feed" = RSS/Atom link the scraper can read. "Page" = loads, but would need page scraping.)
+
+Company: models and research
+- OpenAI news (feed): https://openai.com/news/rss.xml
+- OpenAI developers (feed): https://developers.openai.com/rss.xml
+- Anthropic engineering (page): https://www.anthropic.com/engineering
+- Anthropic research (page): https://www.anthropic.com/research
+- Google DeepMind (feed): https://deepmind.google/blog/rss.xml
+- Google Research (feed): https://research.google/blog/rss/
+- Meta AI (page): https://ai.meta.com/blog/
+- Apple Machine Learning (feed): https://machinelearning.apple.com/rss.xml
+- Microsoft Research (feed): https://www.microsoft.com/en-us/research/feed/
+- Hugging Face (feed): https://huggingface.co/blog/feed.xml
+- NVIDIA technical (feed): https://developer.nvidia.com/blog/feed/
+- Ai2 (page): https://allenai.org/blog
+- BAIR, Berkeley (feed, a university lab): https://bair.berkeley.edu/blog/feed.xml
+
+Computer vision
+- Roboflow (feed): https://blog.roboflow.com/rss/
+- LearnOpenCV (feed): https://learnopencv.com/feed/
+- PyImageSearch (feed): https://pyimagesearch.com/feed/
+- Ultralytics (page): https://www.ultralytics.com/blog
+
+Agentic coding and workflows
+- Claude blog (page): https://claude.com/blog
+- Cursor (page): https://cursor.com/blog
+- Cognition (page): https://cognition.ai/blog
+- GitHub (feed): https://github.blog/feed/
+- Simon Willison (feed): https://simonwillison.net/atom/everything/
+- Armin Ronacher (feed): https://lucumr.pocoo.org/feed.atom
+- Addy Osmani (feed, last post September): https://addyosmani.com/rss.xml
+- Hamel Husain (feed): https://hamel.dev/index.xml
+- Pragmatic Engineer (feed): https://newsletter.pragmaticengineer.com/feed
+
+Individual writers on AI
+- Sebastian Raschka (feed): https://magazine.sebastianraschka.com/feed
+- Interconnects, Nathan Lambert (feed): https://www.interconnects.ai/feed
+- Latent Space (feed): https://www.latent.space/feed
+- Eugene Yan (feed): https://eugeneyan.com/rss/
+- Lil'Log, Lilian Weng (feed, infrequent): https://lilianweng.github.io/index.xml
+
+Open platforms (more noise, needs filtering)
+- Medium, computer vision tag (feed): https://medium.com/feed/tag/computer-vision
+- Medium, AI agents tag (feed): https://medium.com/feed/tag/ai-agents
+- dev.to, computer vision tag (feed): https://dev.to/feed/tag/computervision
+- Towards Data Science (feed): https://towardsdatascience.com/feed
+- Hacker News best, to discover new blogs (feed): https://hnrss.org/best
+
+Research papers
+(Checked 2026-12-22.)
+
+Start with these
+- arXiv, computer vision (feed, updates daily): https://rss.arxiv.org/rss/cs.CV
+- arXiv, software engineering, for agentic coding (feed): https://rss.arxiv.org/rss/cs.SE
+- Hugging Face Daily Papers (API, community-ranked, good for filtering): https://huggingface.co/api/daily_papers
+- arXiv API, for searching by keyword or date: https://export.arxiv.org/api/query
+
+Add later
+- Semantic Scholar (API with citation data; rate-limited our test without a key): https://api.semanticscholar.org/graph/v1/paper/search
+- OpenAlex (API; needs a free key for real use): https://api.openalex.org/works
+- CVF Open Access (page; CVPR, ICCV and other vision conference papers): https://openaccess.thecvf.com/menu
+- alphaXiv (page; discussion around arXiv papers): https://www.alphaxiv.org/
+- OpenReview (conference submissions; blocked our test with a bot check): https://openreview.net/
+
+Notes
+- arXiv allows at most one request every 3 seconds: https://info.arxiv.org/help/api/tou.html
+- The cs.CV feed is very large, so the scraper will need to rank or filter.
+
+Fallback when nothing is recent
+The scraper looks through all the blog and research paper sources. If a source has no recent results, it falls back to the next one and keeps going.
+The goal is that I always get the most recent, latest material.
+
+Ranking and filtering (Claude's suggestion, not yet decided)
+1. Filter by date: keep only items since the last run (about 24 hours; widen to a week if there is nothing).
+2. Filter by topic: match each title and summary to the topics picked.
+3. Remove duplicates: same paper or story from more than one source counts once.
+4. Rank: higher for more recent, closer topic match, trusted sources (company and known writers), and community interest (Hugging Face upvotes, Hacker News points).
+5. Show a short list: top 10 per topic, with a one-line summary and a link.
+
+UI
+A white screen with two black buttons, and that's it.
+
+Workflow
+
+Pick articles and download one PDF
+- When I click the button, show the top 10 blogs and sources.
+- Each article is turned into a PDF.
+- All start selected, and I can deselect the ones I don't want.
+- The selected ones are combined into one PDF that I can download.
+
+Summaries
+- Each article summary is at least 1 page and at most 2 pages.
+- Research papers: allenai/led-large-16384-arxiv (chosen).
+- Blogs: facebook/bart-large-cnn (suggested, not yet decided).
+
+Decisions from grilling (these override anything above)
+- Public site on GitHub Pages.
+- Two black buttons: Run literature scrape, and Archive.
+- One scrape covers both topics: 10 items for Computer vision, 10 for Latest company research.
+- Each day's PDF is a digest of the picked articles: title, source, date, summary and link. No full article text.
+- Specialist summarization models only, no general AI. Summarize section by section to reach 1 to 2 pages.
+- Articles shown on earlier days are not repeated.
+- No automatic 7 a.m. run; I start it myself with the Run literature scrape button on my site. It starts the scrape on GitHub using a key I paste into my browser once. The key never goes in the code or the repo.
+- Page-only sites such as Anthropic are included from the start.
+- Fewer than 10 new items: check all sources and look back up to a week.

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Archive</h1>
+  <ul id="days"></ul>
+  <p id="status" role="status"></p>
+  <p><a href="./">Back</a></p>
+</main>
+<script type="module">
+const status = document.getElementById("status");
+try {
+  const response = await fetch("archive/index.json", { cache: "no-store" });
+  const days = response.status === 404 ? [] : await response.json();
+  if (!days.length) status.textContent = "No PDFs yet.";
+  for (const day of days) {
+    const link = document.createElement("a");
+    link.href = `archive/${day.file}`;
+    link.textContent = day.date;
+    const item = document.createElement("li");
+    item.append(link, ` ${day.titles.length} article${day.titles.length === 1 ? "" : "s"}`);
+    document.getElementById("days").append(item);
+  }
+} catch {
+  status.textContent = "The archive could not be loaded. Refresh to try again.";
+}
+</script>
+</body>
+</html>

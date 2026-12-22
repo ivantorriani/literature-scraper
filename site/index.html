@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literature Scraper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="buttons" id="buttons">
+    <button id="run">Run literature scrape</button>
+    <a class="button" href="archive.html">Archive</a>
+  </div>
+  <p id="status" role="status"></p>
+  <form id="results" hidden>
+    <div id="topics"></div>
+    <button id="make">Make PDF</button>
+  </form>
+</main>
+<dialog id="key-dialog">
+  <form method="dialog">
+    <label for="key">GitHub key</label>
+    <p>Saved only in this browser. Use a fine-grained key limited to this one repo, with the Actions permission set to read and write.</p>
+    <input id="key" type="password" autocomplete="off" required>
+    <div class="buttons"><button value="save">Save</button></div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
