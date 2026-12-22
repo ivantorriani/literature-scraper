@@ -1,0 +1,200 @@
+{
+ "date": "2026-12-22",
+ "topics": [
+  {
+   "id": "computer-vision",
+   "title": "Computer vision",
+   "articles": [
+    {
+     "id": "606f2ec5a839",
+     "title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
+     "source": "Hugging Face Daily Papers",
+     "date": "2026-12-21",
+     "link": "https://arxiv.org/abs/2612.34071",
+     "extract": "Real-world trial and error is costly, limiting opportunities for robots to acquire experience. We present CoSiT, a real-to-sim-to-real framework in which an agent policy evolves through varied simulated trials and uses the resulting trial record to act on the real robot. At the core of CoSiT is a…",
+     "kind": "paper"
+    },
+    {
+     "id": "b547ab3e246b",
+     "title": "SyncStream: Implicit Two-View Video Streaming",
+     "source": "arXiv",
+     "date": "2026-12-21",
+     "link": "https://arxiv.org/abs/2612.35477v1",
+     "extract": "We introduce SyncStream, an implicit few-step model that streams synchronised two-view video: two views of one dynamic scene, generated jointly in four denoising steps per chunk, with the first frames ready in about a second. One network streams both text-to-two-view generation and video…",
+     "kind": "paper"
+    },
+    {
+     "id": "b5267a240952",
+     "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+     "source": "Hugging Face Daily Papers",
+     "date": "2026-12-21",
+     "link": "https://arxiv.org/abs/2612.34577",
+     "extract": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. The first release includes 1,000 outdoor scenes from DL3DV and 1,000 indoor scenes from ScanNet++.…",
+     "kind": "paper"
+    },
+    {
+     "id": "048a29b24135",
+     "title": "Slow Object Detection on Edge Devices: Find the Bottleneck",
+     "source": "Ultralytics",
+     "date": "2026-12-22",
+     "link": "https://www.ultralytics.com/blog/why-object-detection-slow-edge-device",
+     "extract": "Find out why object detection is slow on your edge device. Time video reading, preprocessing, inference and postprocessing, then check tracking and output.",
+     "kind": "blog"
+    },
+    {
+     "id": "6d59fac0b4f4",
+     "title": "Adding Computer Vision to Existing CCTV: From RTSP Stream to Dashboard Alert",
+     "source": "dev.to",
+     "date": "2026-12-22",
+     "link": "https://dev.to/oglas-ai2026/adding-computer-vision-to-existing-cctv-from-rtsp-stream-to-dashboard-alert-1kj2",
+     "extract": "Quick answer: Existing CCTV can support computer vision when a camera or network video recorder (NVR) exposes an accessible RTSP stream. A separate edge or cloud service can sample frames, detect and track objects, and send structured events to an existing dashboard without replacing the cameras.…",
+     "kind": "blog"
+    },
+    {
+     "id": "99faf38ea487",
+     "title": "Industrial robots and machine vision for real factory floors",
+     "source": "dev.to",
+     "date": "2026-12-22",
+     "link": "https://dev.to/piname/industrial-robots-and-machine-vision-for-real-factory-floors-52a1",
+     "extract": "We are ENGI (Vector Technologies), Minsk, Belarus — 17 years in industrial automation. We integrate industrial robots and our own engiAI machine vision for the specific needs of each shop: we write the robot and PLC software ourselves, commission the equipment on site and train the staff. Here is…",
+     "kind": "blog"
+    },
+    {
+     "id": "00d353854e82",
+     "title": "Keep Moving, Robot",
+     "source": "Hugging Face Daily Papers",
+     "date": "2026-12-21",
+     "link": "https://arxiv.org/abs/2612.35234",
+     "extract": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs). Given camera views, robot states, and a language instruction, an RUA can directly generate one end-effector (EEF) command per inference. In a typical synchronous loop, the robot observes the effect of each motion and…",
+     "kind": "paper"
+    },
+    {
+     "id": "38f814023330",
+     "title": "States Before Pixels: Large-scale Text-to-Video Generation in Representation Space",
+     "source": "arXiv",
+     "date": "2026-12-21",
+     "link": "https://arxiv.org/abs/2612.35523v1",
+     "extract": "Video representations learned by vision foundation models encode scene semantics and dynamics as spatiotemporal world states beyond pixel appearance. While representation autoencoders have shown promise for image generation, representation-space video generation remains largely underexplored, with…",
+     "kind": "paper"
+    },
+    {
+     "id": "e3aa122eb3e9",
+     "title": "Weed Detection for Spot Spraying: A Planning Guide",
+     "source": "Ultralytics",
+     "date": "2026-12-22",
+     "link": "https://www.ultralytics.com/blog/weed-detection-spot-spraying",
+     "extract": "Plan weed detection for spot spraying: crop stage, camera height, lighting and spray timing, plus how to balance missed weeds against sprayed crop.",
+     "kind": "blog"
+    },
+    {
+     "id": "7d05a8445a41",
+     "title": "Hardening Neural Networks for Space",
+     "source": "BAIR",
+     "date": "2026-12-21",
+     "link": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
+     "extract": "With recent excitement on deploying new computing platforms to space, it is clear that future deep learning models will increasingly be run in extremely hostile environments—places where the hardware itself is hard to protect, like spacecraft, particle detectors, and reactors. A model’s weights,…",
+     "kind": "blog"
+    }
+   ]
+  },
+  {
+   "id": "company-research",
+   "title": "Latest company research",
+   "articles": [
+    {
+     "id": "acb0a8bb56e3",
+     "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+     "source": "OpenAI",
+     "date": "2026-12-21",
+     "link": "https://openai.com/index/introducing-gpt-6-2-cyber",
+     "extract": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+     "kind": "blog"
+    },
+    {
+     "id": "84c5472bf3ff",
+     "title": "Sharing our current approach to aligning Claude",
+     "source": "Anthropic Research",
+     "date": "2026-12-21",
+     "link": "https://www.anthropic.com/research/aligning-claude",
+     "extract": "We’re publishing two technical reports on our process for alignment. One provides an overview of our alignment training methods, and the other describes our alignment evaluations.",
+     "kind": "blog"
+    },
+    {
+     "id": "58ea983629a7",
+     "title": "Embedding-free topic discovery in Google Shopping",
+     "source": "Google Research",
+     "date": "2026-12-22",
+     "link": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+     "extract": "Machine Intelligence",
+     "kind": "blog"
+    },
+    {
+     "id": "bb562db4a670",
+     "title": "How AI is changing AI research",
+     "source": "Anthropic Research",
+     "date": "2026-12-21",
+     "link": "https://www.anthropic.com/research/ai-changing-ai-research",
+     "extract": "We share new data on how research work is changing at Anthropic. Humans increasingly act as managers of AI agents, and no area of our research is fully automated.",
+     "kind": "blog"
+    },
+    {
+     "id": "539f352dbafd",
+     "title": "GPT-Ada helps physicists make progress on decades-old problems",
+     "source": "OpenAI",
+     "date": "2026-12-21",
+     "link": "https://openai.com/index/gpt-ada-physics",
+     "extract": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+     "kind": "blog"
+    },
+    {
+     "id": "4dfe9077c780",
+     "title": "Opening an OpenAI Office in Canada",
+     "source": "OpenAI",
+     "date": "2026-12-22",
+     "link": "https://openai.com/index/opening-an-openai-office-in-canada",
+     "extract": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+     "kind": "blog"
+    },
+    {
+     "id": "b15dea680f15",
+     "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+     "source": "Hugging Face",
+     "date": "2026-12-21",
+     "link": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "46ce3ee57717",
+     "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+     "source": "Hugging Face",
+     "date": "2026-12-21",
+     "link": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "3d4ab7874bd3",
+     "title": "Introducing OpenAI Voyager",
+     "source": "OpenAI",
+     "date": "2026-12-21",
+     "link": "https://openai.com/index/voyager",
+     "extract": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+     "kind": "blog"
+    },
+    {
+     "id": "44136111f2d1",
+     "title": "The next generation of game development",
+     "source": "OpenAI",
+     "date": "2026-12-21",
+     "link": "https://openai.com/index/next-generation-game-development",
+     "extract": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+     "kind": "blog"
+    }
+   ]
+  }
+ ],
+ "failed_sources": [
+  "Google DeepMind"
+ ]
+}
