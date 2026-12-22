@@ -21,7 +21,8 @@
 <dialog id="key-dialog">
   <form method="dialog">
     <label for="key">GitHub key</label>
-    <p>Saved only in this browser. Use a fine-grained key limited to this one repo, with the Actions permission set to read and write.</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=literature-scraper&amp;description=Runs+my+literature+scraper&amp;target_name=ivantorriani&amp;expires_in=365&amp;actions=write">Get a key from GitHub</a>. Choose “Only select repositories”, pick literature-scraper, and generate it. Then copy it and paste it here.</p>
+    <p>You only do this once. This browser remembers it.</p>
     <input id="key" type="password" autocomplete="off" required>
     <div class="buttons"><button value="save">Save</button></div>
   </form>
