@@ -42,21 +42,30 @@
      "kind": "blog"
     },
     {
-     "id": "6d59fac0b4f4",
-     "title": "Adding Computer Vision to Existing CCTV: From RTSP Stream to Dashboard Alert",
+     "id": "a27793386799",
+     "title": "The Chain Rule Is the Whole Trick: Backprop Explained — Deep Learning from Scratch, Day 5",
      "source": "dev.to",
      "date": "2026-12-22",
-     "link": "https://dev.to/oglas-ai2026/adding-computer-vision-to-existing-cctv-from-rtsp-stream-to-dashboard-alert-1kj2",
-     "extract": "Quick answer: Existing CCTV can support computer vision when a camera or network video recorder (NVR) exposes an accessible RTSP stream. A separate edge or cloud service can sample frames, detect and track objects, and send structured events to an existing dashboard without replacing the cameras.…",
+     "link": "https://dev.to/iamnishantrai/the-chain-rule-is-the-whole-trick-backprop-explained-deep-learning-from-scratch-day-5-1lpp",
+     "extract": "Based on UW CSE 493G1 Lecture 4 (Neural Networks and Backpropagation), Prof. Ranjay Krishna (with Zixian Ma & Sarah Pratt), University of Washington. Independent study notes — not affiliated with or endorsed by UW; the syllabus and sequence are theirs, the explanations and any errors are mine.…",
      "kind": "blog"
     },
     {
-     "id": "99faf38ea487",
-     "title": "Industrial robots and machine vision for real factory floors",
+     "id": "3a36a1af8e58",
+     "title": "Same Score, Different Robustness: Why Camera Geometry and Lighting Are Part of Your Vision Model",
+     "source": "Medium",
+     "date": "2026-12-22",
+     "link": "https://pub.towardsai.net/same-score-different-robustness-why-camera-geometry-and-lighting-are-part-of-your-vision-model-6b4e6964d9de?source=rss------computer_vision-5",
+     "extract": "Two production image classifiers agreed with routine labels equally often on held-out data. A synthetic colour shift and a change of crop… Continue reading on Towards AI »",
+     "kind": "blog"
+    },
+    {
+     "id": "1dbd0f5d7f78",
+     "title": "OptivizVision 4.0: Video Line-Crossing Counts, Two-Stage Object Verification, and Asking Instead of Guessing",
      "source": "dev.to",
      "date": "2026-12-22",
-     "link": "https://dev.to/piname/industrial-robots-and-machine-vision-for-real-factory-floors-52a1",
-     "extract": "We are ENGI (Vector Technologies), Minsk, Belarus — 17 years in industrial automation. We integrate industrial robots and our own engiAI machine vision for the specific needs of each shop: we write the robot and PLC software ourselves, commission the equipment on site and train the staff. Here is…",
+     "link": "https://dev.to/keqi_wei_dcc627a1f2991fc4/optivizvision-40-video-line-crossing-counts-two-stage-object-verification-and-asking-instead-of-4oc7",
+     "extract": "Most online computer vision demos follow a predictable pattern: upload one image, get a few bounding boxes back, and hope the model did not confuse look-alike objects or silently guess when the photo was too blurry to read. When we shipped OptivizVision 4.0 for our public online trial at…",
      "kind": "blog"
     },
     {
@@ -85,15 +94,6 @@
      "link": "https://www.ultralytics.com/blog/weed-detection-spot-spraying",
      "extract": "Plan weed detection for spot spraying: crop stage, camera height, lighting and spray timing, plus how to balance missed weeds against sprayed crop.",
      "kind": "blog"
-    },
-    {
-     "id": "7d05a8445a41",
-     "title": "Hardening Neural Networks for Space",
-     "source": "BAIR",
-     "date": "2026-12-21",
-     "link": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
-     "extract": "With recent excitement on deploying new computing platforms to space, it is clear that future deep learning models will increasingly be run in extremely hostile environments—places where the hardware itself is hard to protect, like spacecraft, particle detectors, and reactors. A model’s weights,…",
-     "kind": "blog"
     }
    ]
   },
@@ -102,12 +102,57 @@
    "title": "Latest company research",
    "articles": [
     {
-     "id": "acb0a8bb56e3",
-     "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+     "id": "75dfc21c480b",
+     "title": "An update on OpenAI’s approach to safety cases",
      "source": "OpenAI",
-     "date": "2026-12-21",
-     "link": "https://openai.com/index/introducing-gpt-6-2-cyber",
-     "extract": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+     "date": "2026-12-22",
+     "link": "https://openai.com/index/openai-safety-cases-update",
+     "extract": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+     "kind": "blog"
+    },
+    {
+     "id": "6bdb180cd9ce",
+     "title": "Will Claude discover dark matter? No, but it can help (a lot)",
+     "source": "Anthropic Research",
+     "date": "2026-12-22",
+     "link": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+     "extract": "In this guest post, Ben Safdi, a theoretical particle physics professor at UC Berkeley who focuses on understanding the microscopic nature of dark matter, shares how he and his collaborators are using Claude to accelerate the process of discovering dark matter by developing the Cal Axion LC (CAL)…",
+     "kind": "blog"
+    },
+    {
+     "id": "9d9f90dab0b6",
+     "title": "Bringing real-time security oversight to AI agents",
+     "source": "Google DeepMind",
+     "date": "2026-12-22",
+     "link": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+     "extract": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+     "kind": "blog"
+    },
+    {
+     "id": "1d07ddea6532",
+     "title": "It Takes Two to Match: Co-Evolving Generative Retriever with Reinforcement Learning",
+     "source": "Apple Machine Learning",
+     "date": "2026-12-22",
+     "link": "https://machinelearning.apple.com/research/co-evolving-generative-retriever",
+     "extract": "Retrieval is the first stage of modern search and advertising systems, selecting a candidate set from a large item universe for downstream ranking and auction. Recent work increasingly leverages LLMs to improve retrieval through query expansion, data synthesis, and retrieval-feedback training.…",
+     "kind": "blog"
+    },
+    {
+     "id": "58ea983629a7",
+     "title": "Embedding-free topic discovery in Google Shopping",
+     "source": "Google Research",
+     "date": "2026-12-22",
+     "link": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
+     "extract": "Machine Intelligence",
+     "kind": "blog"
+    },
+    {
+     "id": "229bae24ebcf",
+     "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+     "source": "OpenAI",
+     "date": "2026-12-22",
+     "link": "https://openai.com/index/chatgpt-financial-services-updates",
+     "extract": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
      "kind": "blog"
     },
     {
@@ -120,12 +165,12 @@
      "kind": "blog"
     },
     {
-     "id": "58ea983629a7",
-     "title": "Embedding-free topic discovery in Google Shopping",
-     "source": "Google Research",
-     "date": "2026-12-22",
-     "link": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
-     "extract": "Machine Intelligence",
+     "id": "acb0a8bb56e3",
+     "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+     "source": "OpenAI",
+     "date": "2026-12-21",
+     "link": "https://openai.com/index/introducing-gpt-6-2-cyber",
+     "extract": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
      "kind": "blog"
     },
     {
@@ -145,56 +190,9 @@
      "link": "https://openai.com/index/gpt-ada-physics",
      "extract": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
      "kind": "blog"
-    },
-    {
-     "id": "4dfe9077c780",
-     "title": "Opening an OpenAI Office in Canada",
-     "source": "OpenAI",
-     "date": "2026-12-22",
-     "link": "https://openai.com/index/opening-an-openai-office-in-canada",
-     "extract": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
-     "kind": "blog"
-    },
-    {
-     "id": "b15dea680f15",
-     "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-     "source": "Hugging Face",
-     "date": "2026-12-21",
-     "link": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "46ce3ee57717",
-     "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-     "source": "Hugging Face",
-     "date": "2026-12-21",
-     "link": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "3d4ab7874bd3",
-     "title": "Introducing OpenAI Voyager",
-     "source": "OpenAI",
-     "date": "2026-12-21",
-     "link": "https://openai.com/index/voyager",
-     "extract": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-     "kind": "blog"
-    },
-    {
-     "id": "44136111f2d1",
-     "title": "The next generation of game development",
-     "source": "OpenAI",
-     "date": "2026-12-21",
-     "link": "https://openai.com/index/next-generation-game-development",
-     "extract": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
-     "kind": "blog"
     }
    ]
   }
  ],
- "failed_sources": [
-  "Google DeepMind"
- ]
+ "failed_sources": []
 }
