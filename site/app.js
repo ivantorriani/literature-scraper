@@ -1,6 +1,7 @@
 const REPO = "ivantorriani/literature-scraper";
 const API = `https://api.github.com/repos/${REPO}`;
 const KEY = "literature-scraper-key";
+const JOB = "literature-scraper-job";
 const CHECK_EVERY = 5000;
 
 const $ = (id) => document.getElementById(id);
@@ -24,7 +25,10 @@ async function github(path, options = {}) {
     localStorage.removeItem(KEY);
     throw new Error("GitHub refused the key. Press the button again to enter a new one.");
   }
-  if (!response.ok) throw new Error(`GitHub answered with an error (${response.status}). Try again in a minute.`);
+  if (!response.ok) {
+    const error = new Error(`GitHub answered with an error (${response.status}). Try again in a minute.`);
+    throw Object.assign(error, { passing: response.status >= 500 });
+  }
   return response;
 }
 
@@ -54,26 +58,62 @@ function askForKey() {
   });
 }
 
-// Start a job on GitHub and wait for it to finish.
-async function runJob(file, inputs, label) {
-  const tag = crypto.randomUUID();
-  await github(`/actions/workflows/${file}/dispatches`, {
+// Start a job on GitHub, then follow it to the end.
+// The job is remembered in this browser, so a reloaded or reopened page can pick it up again.
+async function runJob(job) {
+  job = { ...job, tag: crypto.randomUUID(), started: Date.now() };
+  await github(`/actions/workflows/${job.file}/dispatches`, {
     method: "POST",
-    body: JSON.stringify({ ref: "main", inputs: { ...inputs, tag } }),
+    body: JSON.stringify({ ref: "main", inputs: { ...job.inputs, tag: job.tag } }),
   });
-  const started = Date.now();
+  localStorage.setItem(JOB, JSON.stringify(job));
+  await followJob(job);
+}
+
+async function followJob(job) {
+  const finished = await jobEnd(job);
+  localStorage.removeItem(JOB);
+  if (finished === "cancelled") throw new Error("The job was stopped on GitHub before it finished.");
+  if (finished !== "success") throw new Error("The job failed on GitHub. Open the repo's Actions tab to see why.");
+  await FINISH[job.file](job);
+}
+
+// Losing the connection, as when the computer sleeps, doesn't stop the job, so keep checking until it's back.
+async function jobEnd(job) {
+  let answered = Date.now();
   for (;;) {
+    const minutes = Math.floor((Date.now() - job.started) / 60000);
+    const offline = Date.now() - answered > 4 * CHECK_EVERY;
+    say(`${job.label}${minutes ? ` ${minutes} min so far.` : ""}${offline ? " No connection right now, but the job is still running on GitHub." : ""}`);
     await wait(CHECK_EVERY);
-    const minutes = Math.floor((Date.now() - started) / 60000);
-    say(`${label}${minutes ? ` ${minutes} min so far.` : ""}`);
-    const { workflow_runs: runs } = await (await github(`/actions/workflows/${file}/runs?event=workflow_dispatch&per_page=10`)).json();
-    const run = runs.find((r) => r.display_title.includes(tag));
-    if (!run && minutes >= 5) throw new Error("GitHub did not start the job. Try again in a minute.");
-    if (run?.status !== "completed") continue;
-    if (run.conclusion !== "success") throw new Error("The job failed on GitHub. Open the repo's Actions tab to see why.");
-    return;
+    let runs;
+    try {
+      const answer = await github(`/actions/workflows/${job.file}/runs?event=workflow_dispatch&per_page=30`);
+      runs = (await answer.json()).workflow_runs;
+    } catch (error) {
+      if (error instanceof TypeError || error.passing) continue;
+      throw error;
+    }
+    answered = Date.now();
+    const run = runs.find((r) => r.display_title.includes(job.tag));
+    if (!run && Date.now() - job.started > 5 * 60000) {
+      localStorage.removeItem(JOB);
+      throw new Error("GitHub did not start the job. Try again in a minute.");
+    }
+    if (run?.status === "completed") return run.conclusion;
   }
 }
+
+// What to do with the result of each kind of job.
+const FINISH = {
+  "scrape.yml": async () => showArticles(await (await savedFile("data/articles.json")).json()),
+  "digest.yml": async ({ inputs: { date } }) => {
+    const pdf = await (await savedFile(`archive/${date}.pdf`)).blob();
+    const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(pdf), download: `digest-${date}.pdf` });
+    link.click();
+    say("Your PDF has downloaded. It will be in the Archive in a minute or two.");
+  },
+};
 
 function showArticles({ topics, failed_sources: failed }) {
   $("topics").replaceChildren(...topics.map((topic) => {
@@ -128,11 +168,7 @@ async function whileBusy(work) {
 
 $("run").addEventListener("click", async () => {
   if (!(await askForKey())) return;
-  await whileBusy(async () => {
-    say("Checking every source.");
-    await runJob("scrape.yml", { date: today() }, "Checking every source.");
-    showArticles(await (await savedFile("data/articles.json")).json());
-  });
+  await whileBusy(() => runJob({ file: "scrape.yml", inputs: { date: today() }, label: "Checking every source." }));
 });
 
 $("results").addEventListener("change", updateCount);
@@ -141,14 +177,9 @@ $("results").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!(await askForKey())) return;
   const ids = chosen();
-  const date = today();
-  await whileBusy(async () => {
-    const label = `Summarizing ${ids.length} article${ids.length === 1 ? "" : "s"}. This can take up to an hour. Keep this page open to download the PDF, or find it in the Archive later.`;
-    say(label);
-    await runJob("digest.yml", { date, ids: ids.join(",") }, label);
-    const pdf = await (await savedFile(`archive/${date}.pdf`)).blob();
-    const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(pdf), download: `digest-${date}.pdf` });
-    link.click();
-    say("Your PDF has downloaded. It will be in the Archive in a minute or two.");
-  });
+  const label = `Summarizing ${ids.length} article${ids.length === 1 ? "" : "s"}. This can take up to an hour. You can close this page or your computer: the PDF will be in the Archive.`;
+  await whileBusy(() => runJob({ file: "digest.yml", inputs: { date: today(), ids: ids.join(",") }, label }));
 });
+
+const unfinished = JSON.parse(localStorage.getItem(JOB));
+if (unfinished && localStorage.getItem(KEY)) whileBusy(() => followJob(unfinished));
