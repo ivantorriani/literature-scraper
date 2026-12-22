@@ -1,10 +1,12 @@
 """Runs the two summarization models through Ollama: one for papers, one for blog posts.
 
-Ollama must be running. Each model is about 8 GB and is downloaded the first time it is used.
+Ollama must be installed and running. Each model is about 8 GB and is downloaded the first time it is used.
 """
 import json
 import re
+import time
 import urllib.request
+from functools import lru_cache
 from pathlib import Path
 
 OLLAMA = "http://127.0.0.1:11434/api"
@@ -45,12 +47,31 @@ def _shorten(text):
     return " ".join(words[:MOST_WORDS - 1000]) + "\n[...]\n" + " ".join(words[-1000:])  # keep the conclusion
 
 
+@lru_cache
+def _download(kind):
+    for attempt in range(30):  # Ollama may still be starting
+        try:
+            urllib.request.urlopen(f"{OLLAMA}/version", timeout=5).close()
+            break
+        except OSError:
+            time.sleep(2)
+    print(f"  getting {MODELS[kind]}", flush=True)
+    answer = _post("pull", {"model": MODELS[kind], "stream": False}, timeout=1800)
+    if answer.get("status") != "success":
+        raise RuntimeError(f"the model could not be downloaded: {answer}")
+
+
+def _post(path, body, timeout):
+    request = urllib.request.Request(f"{OLLAMA}/{path}", json.dumps(body).encode(), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return json.load(response)
+
+
 def _ask(kind, messages, stop=()):
+    _download(kind)
     body = {"model": MODELS[kind], "messages": messages, "stream": False, "think": False,
             "options": {"temperature": 0.2, "seed": 1, "num_ctx": CONTEXT, "num_predict": 2500, "stop": list(stop)}}
-    request = urllib.request.Request(f"{OLLAMA}/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=5400) as response:
-        answer = json.load(response)
+    answer = _post("chat", body, timeout=5400)
     seconds = {k: round(answer.get(k, 0) / 1e9) for k in ("load_duration", "prompt_eval_duration", "eval_duration")}
     print(f"  read {answer.get('prompt_eval_count')} tokens, wrote {answer.get('eval_count')}, {seconds}", flush=True)
     return answer["message"]["content"]
