@@ -2,19 +2,41 @@ Iteration 3
 December 23, 2026
 
 Grid of topics (replaces the text box)
-The home page now has a big grid of topics to pick from instead of "What do you want to read about tomorrow?"
-- 137 topics in 13 groups: artificial intelligence, software, machines, energy and climate, space and physics, chemistry, mathematics, life sciences, health, the mind, society, arts and history, and the Earth
-- Pick 1 to 20. A picked topic turns black. Save keeps the picks, and they are used every morning until I change them
+The home page now has a grid of topics to pick from instead of "What do you want to read about tomorrow?"
+- 20 broad topics:
+  Artificial intelligence
+  Computer vision
+  Latest company research
+  Software
+  Cybersecurity
+  Robotics
+  Gadgets and chips
+  Startups and business
+  Economy and markets
+  Politics and law
+  World news
+  Climate and weather
+  Energy and electric cars
+  Space
+  Physics and math
+  Animals and nature
+  Health and medicine
+  Mind and brain
+  History and archaeology
+  Movies, music and games
+- They are broad on purpose, so every one of them has something new every day
+- First built with 137 narrow topics, such as Number theory. That was too many, and some had little new, so it was cut to the 20 biggest
+- Pick as many as I like. A picked topic turns black. Save keeps the picks, and they are used every morning until I change them
 - The PDF still has 20 articles. The picked topics share them evenly, and if one has too little new, the others get its places
-- Computer vision and Latest company research are now two of the topics, and are the ones picked to begin with
+- Latest company research is always included, whatever I pick: at least 3 of the 20 articles, with Anthropic, OpenAI, Google DeepMind and Meta first. If the week was quiet it looks back up to a month
+- Computer vision is also picked to begin with
 - The repo is public, so anyone can see which topics are picked
 
 Many more sources
-From about 40 sources to 557 addresses on 277 sites
-- Kinds: news sites, university and company blogs, magazines, research journals and arXiv
-- Every new feed was tested: it had to load, have something from the last month, and have an article the scraper could read in full
-- About 100 were left out because they are gone, block automatic readers, or have gone quiet
-- Each topic has its own sources, and also takes articles about it from the general sources of its group
+From about 40 sources to 199 addresses on 144 sites
+- Kinds: major news outlets, science and technology news, university and company blogs, magazines and arXiv
+- Hundreds were tested: a new one had to load, have something from the last month, and have an article the scraper could read in full
+- Each topic has its own sources, and also takes articles about it from sites that cover many subjects
 - Only the picked topics' sources are read each morning
 - Still no paid services and no AI services
 
@@ -34,4 +56,4 @@ Fixed along the way
 
 Still to check
 - The first real morning run with all of this is December 24
-- The write-up models were chosen for computing papers and posts. They have not been tried on subjects like cooking or history
+- The write-up models were chosen for computing papers and posts. They have not been tried on subjects like history or politics

@@ -1,615 +1,102 @@
 [
  {
-  "group": "Artificial intelligence",
-  "topics": [
-   {
-    "id": "computer-vision",
-    "title": "Computer vision"
-   },
-   {
-    "id": "latest-company-research",
-    "title": "Latest company research"
-   },
-   {
-    "id": "language-models",
-    "title": "Language models"
-   },
-   {
-    "id": "ai-agents",
-    "title": "AI agents"
-   },
-   {
-    "id": "coding-with-ai",
-    "title": "Coding with AI"
-   },
-   {
-    "id": "ai-safety",
-    "title": "AI safety"
-   },
-   {
-    "id": "how-ai-models-think",
-    "title": "How AI models think"
-   },
-   {
-    "id": "machine-learning-theory",
-    "title": "Machine learning theory"
-   },
-   {
-    "id": "reinforcement-learning",
-    "title": "Reinforcement learning"
-   },
-   {
-    "id": "image-and-video-generation",
-    "title": "Image and video generation"
-   },
-   {
-    "id": "speech-and-audio-ai",
-    "title": "Speech and audio AI"
-   },
-   {
-    "id": "recommendation-and-search",
-    "title": "Recommendation and search"
-   },
-   {
-    "id": "ai-in-medicine",
-    "title": "AI in medicine"
-   },
-   {
-    "id": "ai-in-science",
-    "title": "AI in science"
-   },
-   {
-    "id": "ai-policy-and-society",
-    "title": "AI policy and society"
-   },
-   {
-    "id": "ai-evaluation",
-    "title": "AI evaluation"
-   }
-  ]
+  "id": "artificial-intelligence",
+  "title": "Artificial intelligence",
+  "always": false
  },
  {
-  "group": "Software",
-  "topics": [
-   {
-    "id": "software-engineering",
-    "title": "Software engineering"
-   },
-   {
-    "id": "programming-languages",
-    "title": "Programming languages"
-   },
-   {
-    "id": "web-development",
-    "title": "Web development"
-   },
-   {
-    "id": "mobile-apps",
-    "title": "Mobile apps"
-   },
-   {
-    "id": "databases",
-    "title": "Databases"
-   },
-   {
-    "id": "cloud-and-infrastructure",
-    "title": "Cloud and infrastructure"
-   },
-   {
-    "id": "data-engineering",
-    "title": "Data engineering"
-   },
-   {
-    "id": "cybersecurity",
-    "title": "Cybersecurity"
-   },
-   {
-    "id": "cryptography-and-privacy",
-    "title": "Cryptography and privacy"
-   },
-   {
-    "id": "operating-systems",
-    "title": "Operating systems"
-   },
-   {
-    "id": "open-source",
-    "title": "Open source"
-   },
-   {
-    "id": "game-development",
-    "title": "Game development"
-   },
-   {
-    "id": "design-and-user-experience",
-    "title": "Design and user experience"
-   },
-   {
-    "id": "algorithms",
-    "title": "Algorithms"
-   },
-   {
-    "id": "data-visualization",
-    "title": "Data visualization"
-   },
-   {
-    "id": "startups-and-product",
-    "title": "Startups and product"
-   }
-  ]
+  "id": "computer-vision",
+  "title": "Computer vision",
+  "always": false
  },
  {
-  "group": "Machines and engineering",
-  "topics": [
-   {
-    "id": "robotics",
-    "title": "Robotics"
-   },
-   {
-    "id": "self-driving-cars",
-    "title": "Self-driving cars"
-   },
-   {
-    "id": "drones-and-aviation",
-    "title": "Drones and aviation"
-   },
-   {
-    "id": "computer-chips",
-    "title": "Computer chips"
-   },
-   {
-    "id": "electronics-and-gadgets",
-    "title": "Electronics and gadgets"
-   },
-   {
-    "id": "3d-printing-and-making",
-    "title": "3D printing and making"
-   },
-   {
-    "id": "virtual-and-augmented-reality",
-    "title": "Virtual and augmented reality"
-   },
-   {
-    "id": "internet-and-networks",
-    "title": "Internet and networks"
-   },
-   {
-    "id": "quantum-computing",
-    "title": "Quantum computing"
-   },
-   {
-    "id": "brain-computer-interfaces",
-    "title": "Brain-computer interfaces"
-   },
-   {
-    "id": "civil-engineering-and-bridges",
-    "title": "Civil engineering and bridges"
-   },
-   {
-    "id": "control-and-automation",
-    "title": "Control and automation"
-   }
-  ]
+  "id": "latest-company-research",
+  "title": "Latest company research",
+  "always": true
  },
  {
-  "group": "Energy and climate",
-  "topics": [
-   {
-    "id": "climate-change",
-    "title": "Climate change"
-   },
-   {
-    "id": "solar-and-wind-power",
-    "title": "Solar and wind power"
-   },
-   {
-    "id": "batteries",
-    "title": "Batteries"
-   },
-   {
-    "id": "electric-vehicles",
-    "title": "Electric vehicles"
-   },
-   {
-    "id": "nuclear-power-and-fusion",
-    "title": "Nuclear power and fusion"
-   },
-   {
-    "id": "power-grids",
-    "title": "Power grids"
-   },
-   {
-    "id": "weather-and-storms",
-    "title": "Weather and storms"
-   },
-   {
-    "id": "water",
-    "title": "Water"
-   },
-   {
-    "id": "pollution-and-waste",
-    "title": "Pollution and waste"
-   },
-   {
-    "id": "conservation",
-    "title": "Conservation"
-   }
-  ]
+  "id": "software",
+  "title": "Software",
+  "always": false
  },
  {
-  "group": "Space and physics",
-  "topics": [
-   {
-    "id": "space-missions",
-    "title": "Space missions"
-   },
-   {
-    "id": "planets-and-exoplanets",
-    "title": "Planets and exoplanets"
-   },
-   {
-    "id": "stars-and-black-holes",
-    "title": "Stars and black holes"
-   },
-   {
-    "id": "galaxies-and-the-universe",
-    "title": "Galaxies and the universe"
-   },
-   {
-    "id": "particle-physics",
-    "title": "Particle physics"
-   },
-   {
-    "id": "quantum-physics",
-    "title": "Quantum physics"
-   },
-   {
-    "id": "gravity-and-spacetime",
-    "title": "Gravity and spacetime"
-   },
-   {
-    "id": "lasers-and-light",
-    "title": "Lasers and light"
-   },
-   {
-    "id": "fluids-and-turbulence",
-    "title": "Fluids and turbulence"
-   },
-   {
-    "id": "superconductors-and-strange-matter",
-    "title": "Superconductors and strange matter"
-   }
-  ]
+  "id": "cybersecurity",
+  "title": "Cybersecurity",
+  "always": false
  },
  {
-  "group": "Chemistry and materials",
-  "topics": [
-   {
-    "id": "chemistry",
-    "title": "Chemistry"
-   },
-   {
-    "id": "new-materials",
-    "title": "New materials"
-   },
-   {
-    "id": "nanotechnology",
-    "title": "Nanotechnology"
-   },
-   {
-    "id": "drug-discovery",
-    "title": "Drug discovery"
-   }
-  ]
+  "id": "robotics",
+  "title": "Robotics",
+  "always": false
  },
  {
-  "group": "Mathematics",
-  "topics": [
-   {
-    "id": "mathematics",
-    "title": "Mathematics"
-   },
-   {
-    "id": "statistics-and-probability",
-    "title": "Statistics and probability"
-   },
-   {
-    "id": "number-theory",
-    "title": "Number theory"
-   },
-   {
-    "id": "geometry-and-shapes",
-    "title": "Geometry and shapes"
-   },
-   {
-    "id": "game-theory",
-    "title": "Game theory"
-   },
-   {
-    "id": "chaos-and-complex-systems",
-    "title": "Chaos and complex systems"
-   }
-  ]
+  "id": "gadgets-and-chips",
+  "title": "Gadgets and chips",
+  "always": false
  },
  {
-  "group": "Life sciences",
-  "topics": [
-   {
-    "id": "genetics-and-dna",
-    "title": "Genetics and DNA"
-   },
-   {
-    "id": "gene-editing-and-biotechnology",
-    "title": "Gene editing and biotechnology"
-   },
-   {
-    "id": "proteins-and-molecules-of-life",
-    "title": "Proteins and molecules of life"
-   },
-   {
-    "id": "cells",
-    "title": "Cells"
-   },
-   {
-    "id": "bacteria-and-viruses",
-    "title": "Bacteria and viruses"
-   },
-   {
-    "id": "evolution",
-    "title": "Evolution"
-   },
-   {
-    "id": "animals",
-    "title": "Animals"
-   },
-   {
-    "id": "plants-and-forests",
-    "title": "Plants and forests"
-   },
-   {
-    "id": "oceans-and-marine-life",
-    "title": "Oceans and marine life"
-   },
-   {
-    "id": "dinosaurs-and-fossils",
-    "title": "Dinosaurs and fossils"
-   },
-   {
-    "id": "computational-biology",
-    "title": "Computational biology"
-   }
-  ]
+  "id": "startups-and-business",
+  "title": "Startups and business",
+  "always": false
  },
  {
-  "group": "Health and medicine",
-  "topics": [
-   {
-    "id": "cancer",
-    "title": "Cancer"
-   },
-   {
-    "id": "the-heart",
-    "title": "The heart"
-   },
-   {
-    "id": "brain-diseases",
-    "title": "Brain diseases"
-   },
-   {
-    "id": "infectious-diseases",
-    "title": "Infectious diseases"
-   },
-   {
-    "id": "vaccines-and-immunity",
-    "title": "Vaccines and immunity"
-   },
-   {
-    "id": "diabetes-and-weight",
-    "title": "Diabetes and weight"
-   },
-   {
-    "id": "food-and-nutrition",
-    "title": "Food and nutrition"
-   },
-   {
-    "id": "exercise-and-sport",
-    "title": "Exercise and sport"
-   },
-   {
-    "id": "sleep",
-    "title": "Sleep"
-   },
-   {
-    "id": "aging-and-longevity",
-    "title": "Aging and longevity"
-   },
-   {
-    "id": "mental-health",
-    "title": "Mental health"
-   },
-   {
-    "id": "public-health",
-    "title": "Public health"
-   },
-   {
-    "id": "medical-devices-and-surgery",
-    "title": "Medical devices and surgery"
-   },
-   {
-    "id": "pregnancy-and-children",
-    "title": "Pregnancy and children"
-   }
-  ]
+  "id": "economy-and-markets",
+  "title": "Economy and markets",
+  "always": false
  },
  {
-  "group": "Mind and behavior",
-  "topics": [
-   {
-    "id": "neuroscience",
-    "title": "Neuroscience"
-   },
-   {
-    "id": "psychology",
-    "title": "Psychology"
-   },
-   {
-    "id": "memory-and-learning",
-    "title": "Memory and learning"
-   },
-   {
-    "id": "consciousness",
-    "title": "Consciousness"
-   },
-   {
-    "id": "relationships-and-social-life",
-    "title": "Relationships and social life"
-   },
-   {
-    "id": "education",
-    "title": "Education"
-   },
-   {
-    "id": "language-and-linguistics",
-    "title": "Language and linguistics"
-   }
-  ]
+  "id": "politics-and-law",
+  "title": "Politics and law",
+  "always": false
  },
  {
-  "group": "Money and society",
-  "topics": [
-   {
-    "id": "economics",
-    "title": "Economics"
-   },
-   {
-    "id": "finance-and-markets",
-    "title": "Finance and markets"
-   },
-   {
-    "id": "crypto-and-blockchain",
-    "title": "Crypto and blockchain"
-   },
-   {
-    "id": "work-and-business",
-    "title": "Work and business"
-   },
-   {
-    "id": "politics-and-government",
-    "title": "Politics and government"
-   },
-   {
-    "id": "law-and-rights",
-    "title": "Law and rights"
-   },
-   {
-    "id": "world-affairs-and-defense",
-    "title": "World affairs and defense"
-   },
-   {
-    "id": "cities-and-transport",
-    "title": "Cities and transport"
-   },
-   {
-    "id": "inequality-and-development",
-    "title": "Inequality and development"
-   },
-   {
-    "id": "media-and-the-internet",
-    "title": "Media and the internet"
-   },
-   {
-    "id": "farming-and-food-supply",
-    "title": "Farming and food supply"
-   },
-   {
-    "id": "how-science-works",
-    "title": "How science works"
-   }
-  ]
+  "id": "world-news",
+  "title": "World news",
+  "always": false
  },
  {
-  "group": "History, ideas and the arts",
-  "topics": [
-   {
-    "id": "archaeology",
-    "title": "Archaeology"
-   },
-   {
-    "id": "history",
-    "title": "History"
-   },
-   {
-    "id": "human-origins",
-    "title": "Human origins"
-   },
-   {
-    "id": "philosophy",
-    "title": "Philosophy"
-   },
-   {
-    "id": "religion-and-myth",
-    "title": "Religion and myth"
-   },
-   {
-    "id": "books-and-writing",
-    "title": "Books and writing"
-   },
-   {
-    "id": "art-and-museums",
-    "title": "Art and museums"
-   },
-   {
-    "id": "photography",
-    "title": "Photography"
-   },
-   {
-    "id": "architecture",
-    "title": "Architecture"
-   },
-   {
-    "id": "graphic-design-and-type",
-    "title": "Graphic design and type"
-   },
-   {
-    "id": "music",
-    "title": "Music"
-   },
-   {
-    "id": "film-and-television",
-    "title": "Film and television"
-   },
-   {
-    "id": "video-games",
-    "title": "Video games"
-   },
-   {
-    "id": "cooking",
-    "title": "Cooking"
-   },
-   {
-    "id": "travel-and-places",
-    "title": "Travel and places"
-   }
-  ]
+  "id": "climate-and-weather",
+  "title": "Climate and weather",
+  "always": false
  },
  {
-  "group": "The Earth",
-  "topics": [
-   {
-    "id": "earthquakes-and-volcanoes",
-    "title": "Earthquakes and volcanoes"
-   },
-   {
-    "id": "rocks-and-geology",
-    "title": "Rocks and geology"
-   },
-   {
-    "id": "ice-and-polar-regions",
-    "title": "Ice and polar regions"
-   },
-   {
-    "id": "maps-and-satellites",
-    "title": "Maps and satellites"
-   }
-  ]
+  "id": "energy-and-electric-cars",
+  "title": "Energy and electric cars",
+  "always": false
+ },
+ {
+  "id": "space",
+  "title": "Space",
+  "always": false
+ },
+ {
+  "id": "physics-and-math",
+  "title": "Physics and math",
+  "always": false
+ },
+ {
+  "id": "animals-and-nature",
+  "title": "Animals and nature",
+  "always": false
+ },
+ {
+  "id": "health-and-medicine",
+  "title": "Health and medicine",
+  "always": false
+ },
+ {
+  "id": "mind-and-brain",
+  "title": "Mind and brain",
+  "always": false
+ },
+ {
+  "id": "history-and-archaeology",
+  "title": "History and archaeology",
+  "always": false
+ },
+ {
+  "id": "movies-music-and-games",
+  "title": "Movies, music and games",
+  "always": false
  }
 ]

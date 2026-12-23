@@ -3,23 +3,25 @@ import json
 import sys
 from pathlib import Path
 
-from .sources import TOPICS, USUAL
-
-MOST = 20  # one article each
+from .sources import ALWAYS, TOPICS, USUAL
 
 
 def save(root, picked):
     """`picked` is the ids of the topics, separated by commas."""
-    ids = [name for name in dict.fromkeys(picked.split(",")) if name in TOPICS][:MOST]
+    ids = _known(picked.split(","), TOPICS)
     if not ids:
         raise ValueError("None of those topics exist. Reload the page and pick again.")
     _file(root).write_text(json.dumps({"topics": ids}, indent=1) + "\n")
 
 
 def read(root, topics=TOPICS):
-    """The ids of the picked topics, or the usual ones if there are none."""
+    """The ids of the picked topics, or the usual ones if there are none, and always the companies' research."""
     saved = json.loads(_file(root).read_text()).get("topics", []) if _file(root).exists() else []
-    return [name for name in saved if name in topics] or USUAL
+    return _known([*(_known(saved, topics) or USUAL), ALWAYS], topics)
+
+
+def _known(names, topics):
+    return [name for name in topics if name in names]
 
 
 def _file(root):

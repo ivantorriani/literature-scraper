@@ -163,8 +163,26 @@ def test_research_ranks_above_company_announcements(tmp_path):
 
 def test_only_the_picked_topics_are_gathered(tmp_path):
     pick(tmp_path, "cooking")
-    result = run(tmp_path, {GENERAL["url"]: feed(("Bread recipes", "https://general.test/a", 0, ""))})
-    assert [t["title"] for t in result["topics"]] == ["Cooking"] and result["failed_sources"] == []
+    pages = {GENERAL["url"]: feed(("Bread recipes", "https://general.test/a", 0, "")), COMPANY["url"]: feed()}
+    result = run(tmp_path, pages)
+    assert [t["title"] for t in result["topics"]] == ["Latest company research", "Cooking"]
+    assert result["failed_sources"] == []
+
+
+def test_company_research_is_always_included_even_with_many_topics(tmp_path):
+    names = [f"t{n}" for n in range(19)]
+    own = {name: sources.feed(name, f"https://{name}.test/rss") for name in names}
+    pick(tmp_path, *names)
+    result = run(tmp_path, {COMPANY["url"]: feed(*posts(9, 0, "company")),
+                            **{own[name]["url"]: feed(*posts(5, 0, name)) for name in names}},
+                 topics={**TOPICS, **{name: subject(name, "image", [own[name]]) for name in names}})
+    assert len(topic(result, "latest-company-research")) == 3
+    assert sum(len(t["articles"]) for t in result["topics"]) == 20
+
+
+def test_company_research_looks_back_a_month_when_the_week_was_quiet(tmp_path):
+    result = run(tmp_path, {VISION["url"]: feed(), COMPANY["url"]: feed(*posts(3, 20, "company"))})
+    assert len(topic(result, "latest-company-research")) == 3
 
 
 def test_twenty_articles_are_shared_evenly_between_the_topics(tmp_path):
@@ -185,26 +203,25 @@ def test_an_article_is_shown_under_one_topic_only(tmp_path):
     pick(tmp_path, "computer-vision", "cooking")
     story = feed(("Image recognition for bread recipes", "https://vision.test/a", 0, ""))
     result = run(tmp_path, {VISION["url"]: story, GENERAL["url"]: story})
-    assert sorted(len(t["articles"]) for t in result["topics"]) == [0, 1]
+    assert sum(len(t["articles"]) for t in result["topics"]) == 1
 
 
 def test_picks_are_saved_without_unknown_topics_and_used_until_they_change(tmp_path):
     (tmp_path / "data").mkdir()
     assert request.read(tmp_path) == sources.USUAL
-    request.save(tmp_path, "cooking,nonsense,robotics,cooking")
-    assert request.read(tmp_path) == ["cooking", "robotics"]
+    request.save(tmp_path, "space,nonsense,robotics,space")
+    assert request.read(tmp_path) == ["latest-company-research", "robotics", "space"]
     with pytest.raises(ValueError):
         request.save(tmp_path, "nonsense")
-    assert request.read(tmp_path) == ["cooking", "robotics"]
+    assert request.read(tmp_path) == ["latest-company-research", "robotics", "space"]
     request.save(tmp_path, ",".join(sources.TOPICS))
-    assert len(request.read(tmp_path)) == 20
+    assert request.read(tmp_path) == list(sources.TOPICS)
 
 
 def test_the_website_shows_the_topics_there_are(tmp_path):
     sources.write_grid(tmp_path / "topics.json")
     shown = Path(__file__).parents[1] / "site" / "data" / "topics.json"
     assert shown.read_text() == (tmp_path / "topics.json").read_text(), "run python -m scraper.sources site/data/topics.json"
-    assert len(sources.TOPICS) == sum(len(topics) for _, _, topics in sources.GROUPS)  # no two share an id
 
 
 def test_every_topic_has_sources_of_its_own_and_valid_words():

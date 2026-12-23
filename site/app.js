@@ -3,7 +3,6 @@ const API = `https://api.github.com/repos/${REPO}`;
 const KEY = "literature-scraper-key";
 const JOB = "literature-scraper-job";
 const CHECK_EVERY = 5000;
-const MOST = 20; // topics
 
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $("status").textContent = text; };
@@ -93,38 +92,31 @@ async function jobEnd(job) {
   }
 }
 
-// The grid of topics, one group after another.
-function showTopics(groups, picked) {
-  $("groups").replaceChildren(...groups.map(({ group, topics }) => {
-    const section = document.createElement("fieldset");
-    const name = document.createElement("legend");
-    name.textContent = group;
-    const grid = document.createElement("div");
-    grid.className = "grid";
-    grid.append(...topics.map(({ id, title }) => {
-      const cell = document.createElement("label");
-      const box = Object.assign(document.createElement("input"), { type: "checkbox", value: id, checked: picked.includes(id) });
-      cell.append(box, title);
-      return cell;
-    }));
-    section.append(name, grid);
-    return section;
+// A topic that is always included is picked and can't be changed.
+function showTopics(topics, picked) {
+  $("grid").replaceChildren(...topics.map(({ id, title, always }) => {
+    const cell = document.createElement("label");
+    const box = Object.assign(document.createElement("input"), { type: "checkbox", value: id, checked: always || picked.includes(id) });
+    box.dataset.always = always;
+    cell.append(box, always ? `${title} (always included)` : title);
+    return cell;
   }));
   $("request").hidden = false;
   update();
 }
 
-const boxes = () => [...document.querySelectorAll("#groups input")];
+const boxes = () => [...document.querySelectorAll("#grid input")];
+const free = () => boxes().filter((box) => box.dataset.always !== "true");
 const picks = () => boxes().filter((box) => box.checked).map((box) => box.value);
 let saved = "";
 
 function update() {
   const count = picks().length;
   const changed = picks().join() !== saved;
-  $("count").textContent = `${count} topic${count === 1 ? "" : "s"} picked${count === MOST ? ", the most you can have" : ""}`;
-  boxes().forEach((box) => { box.disabled = count >= MOST && !box.checked; });
-  $("clear").disabled = !count;
-  $("save").disabled = !count || !changed;
+  $("count").textContent = `${count} topic${count === 1 ? "" : "s"} picked`;
+  boxes().forEach((box) => { box.disabled = box.dataset.always === "true"; });
+  $("clear").disabled = !free().some((box) => box.checked);
+  $("save").disabled = !changed;
   $("save").textContent = changed ? "Save" : "Saved";
 }
 
@@ -144,14 +136,14 @@ async function whileBusy(work) {
 $("request").addEventListener("change", update);
 
 $("clear").addEventListener("click", () => {
-  boxes().forEach((box) => { box.checked = false; });
+  free().forEach((box) => { box.checked = false; });
   update();
 });
 
 $("request").addEventListener("submit", async (event) => {
   event.preventDefault();
   const topics = picks().join();
-  if (!topics || !(await askForKey())) return;
+  if (!(await askForKey())) return;
   $("status").scrollIntoView({ block: "center" }); // progress is shown at the top of the page
   await whileBusy(() => runJob({ file: "request.yml", inputs: { topics }, label: "Saving your topics." }));
 });
@@ -168,8 +160,8 @@ const unfinished = JSON.parse(localStorage.getItem(JOB));
 const resuming = unfinished?.inputs.topics && localStorage.getItem(KEY);
 
 try {
-  const [groups, request, digest] = await Promise.all(["topics", "request", "digest"].map((name) => publicFile(`data/${name}.json`)));
-  showTopics(groups, resuming ? unfinished.inputs.topics.split(",") : request.topics);
+  const [topics, request, digest] = await Promise.all(["topics", "request", "digest"].map((name) => publicFile(`data/${name}.json`)));
+  showTopics(topics, resuming ? unfinished.inputs.topics.split(",") : request.topics);
   saved = boxes().map((box) => box.value).filter((id) => request.topics.includes(id)).join(); // in the grid's order
   update();
   if (digest?.failed_sources.length) $("note").textContent = `Could not read: ${digest.failed_sources.join(", ")}.`;

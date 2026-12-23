@@ -22,9 +22,9 @@
     </div>
   </div>
   <form id="request" hidden>
-    <h1>What do you want to read about?</h1>
-    <p>Pick up to 20 topics. They share 20 articles every morning until you change them. Anyone can see your picks.</p>
-    <div id="groups"></div>
+    <h1 id="question">What do you want to read about?</h1>
+    <p>Pick as many topics as you like. They share 20 articles every morning until you change them. Anyone can see your picks.</p>
+    <div id="grid" role="group" aria-labelledby="question"></div>
     <div id="picked">
       <span id="count" role="status"></span>
       <button type="button" id="clear" class="light">Clear</button>

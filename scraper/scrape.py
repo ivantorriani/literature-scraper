@@ -14,10 +14,11 @@ import feedparser
 import trafilatura
 
 from . import request
-from .sources import TOPICS
+from .sources import ALWAYS, TOPICS
 from .web import fetch as fetch_from_web
 
 TOTAL = 20  # articles a day, shared between the picked topics
+LEAST = 3  # of them are always companies' research, however many topics are picked
 EXTRACT = 300  # characters of each article's own description that may be saved
 PAGE_ARTICLES = 12  # newest links to open on a site without a feed
 
@@ -43,7 +44,11 @@ def scrape(root, fetch, now, today, topics=TOPICS):
     for name in picked:
         words = topics[name]["words"]
         articles = new(topics[name]["own"]) + [a for a in new(topics[name]["general"]) if _about(a, words) >= 2]
-        ranked[name] = _choose(articles, now, words, TOTAL // len(picked))
+        share = TOTAL // len(picked)
+        if name == ALWAYS:
+            ranked[name] = _choose(articles, now, words, max(share, LEAST), (1, 7, 30))
+        else:
+            ranked[name] = _choose(articles, now, words, share)
     chosen = _deal(ranked)
     for articles in chosen.values():
         for article in articles:
@@ -64,14 +69,18 @@ def _save(path, value):
 def _deal(ranked):
     """Give each topic its best article in turn until there are enough, so a quiet topic's places go to the others."""
     chosen, taken, waiting = {name: [] for name in ranked}, set(), {name: iter(a) for name, a in ranked.items()}
+    turns = [ALWAYS] * (LEAST - TOTAL // len(ranked)) if ALWAYS in ranked else []
     while waiting and len(taken) < TOTAL:
-        for name in list(waiting):
+        for name in turns + list(waiting):
+            if name not in waiting:
+                continue
             article = next((a for a in waiting[name] if a["id"] not in taken), None)
             if article is None:
                 del waiting[name]
             elif len(taken) < TOTAL:
                 taken.add(article["id"])
                 chosen[name].append(article)
+        turns = []
     return chosen
 
 
@@ -168,19 +177,19 @@ def _about(article, words):
     return 2 * used(article["title"]) + used(article["text"])
 
 
-def _choose(articles, now, words, enough):
-    """The best articles, best first. Those older than a day only count if there aren't enough without them."""
+def _choose(articles, now, words, enough, days=(1, 7)):
+    """The best articles, best first. It looks back as few of the given days as it can to find enough."""
     merged = {}
     for article in articles:
         same = merged.setdefault(article["id"], dict(article))
         same["interest"] = max(same["interest"], article["interest"])
         same["trust"] = max(same["trust"], article["trust"])
 
-    def newer_than(days):
-        return [a for a in merged.values() if date.fromisoformat(a["date"]) >= now.date() - timedelta(days=days)]
-
-    recent = newer_than(1)
-    return _rank(recent if len(recent) >= enough else newer_than(7), now.date(), words)
+    for back in days:
+        recent = [a for a in merged.values() if date.fromisoformat(a["date"]) >= now.date() - timedelta(days=back)]
+        if len(recent) >= enough:
+            break
+    return _rank(recent, now.date(), words)
 
 
 def _rank(articles, today, words):
