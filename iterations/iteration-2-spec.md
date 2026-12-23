@@ -1,5 +1,7 @@
 # Spec: Literature Scraper, iteration 2
 
+Iteration 3 replaced the text box described here with a grid of topics. See iteration-3.txt.
+
 Status: built and running. Items marked **(assumed)** were not discussed and are Claude's choice.
 
 ## Problem Statement

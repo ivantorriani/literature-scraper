@@ -3,6 +3,7 @@ const API = `https://api.github.com/repos/${REPO}`;
 const KEY = "literature-scraper-key";
 const JOB = "literature-scraper-job";
 const CHECK_EVERY = 5000;
+const MOST = 20; // topics
 
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $("status").textContent = text; };
@@ -62,7 +63,8 @@ async function followJob(job) {
   localStorage.removeItem(JOB);
   if (finished === "cancelled") throw new Error("The job was stopped on GitHub before it finished.");
   if (finished !== "success") throw new Error("The job failed on GitHub. Open the repo's Actions tab to see why.");
-  say("Saved. The next morning's PDF will use it.");
+  saved = job.inputs.topics;
+  say("Saved. The next morning's PDF will be about these topics.");
 }
 
 // Losing the connection, as when the computer sleeps, doesn't stop the job, so keep checking until it's back.
@@ -91,17 +93,43 @@ async function jobEnd(job) {
   }
 }
 
-// Anything the reader should know about the latest PDF.
-function showNote({ note, searched_for: terms, failed_sources: failed }) {
-  $("note").textContent = [
-    note,
-    terms.length && !note ? `Searched for: ${terms.join(", ")}.` : "",
-    failed.length ? `Could not read: ${failed.join(", ")}.` : "",
-  ].filter(Boolean).join(" ");
+// The grid of topics, one group after another.
+function showTopics(groups, picked) {
+  $("groups").replaceChildren(...groups.map(({ group, topics }) => {
+    const section = document.createElement("fieldset");
+    const name = document.createElement("legend");
+    name.textContent = group;
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    grid.append(...topics.map(({ id, title }) => {
+      const cell = document.createElement("label");
+      const box = Object.assign(document.createElement("input"), { type: "checkbox", value: id, checked: picked.includes(id) });
+      cell.append(box, title);
+      return cell;
+    }));
+    section.append(name, grid);
+    return section;
+  }));
+  $("request").hidden = false;
+  update();
+}
+
+const boxes = () => [...document.querySelectorAll("#groups input")];
+const picks = () => boxes().filter((box) => box.checked).map((box) => box.value);
+let saved = "";
+
+function update() {
+  const count = picks().length;
+  const changed = picks().join() !== saved;
+  $("count").textContent = `${count} topic${count === 1 ? "" : "s"} picked${count === MOST ? ", the most you can have" : ""}`;
+  boxes().forEach((box) => { box.disabled = count >= MOST && !box.checked; });
+  $("clear").disabled = !count;
+  $("save").disabled = !count || !changed;
+  $("save").textContent = changed ? "Save" : "Saved";
 }
 
 async function whileBusy(work) {
-  const controls = document.querySelectorAll("main button");
+  const controls = document.querySelectorAll("main button, main input");
   controls.forEach((c) => { c.disabled = true; });
   try {
     await work();
@@ -109,16 +137,26 @@ async function whileBusy(work) {
     say(error instanceof TypeError ? "Could not reach GitHub. Check your connection and try again." : error.message);
   } finally {
     controls.forEach((c) => { c.disabled = false; });
+    update();
   }
 }
 
-$("request").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!(await askForKey())) return;
-  await whileBusy(() => runJob({ file: "request.yml", inputs: { text: $("text").value.trim() }, label: "Saving your request." }));
+$("request").addEventListener("change", update);
+
+$("clear").addEventListener("click", () => {
+  boxes().forEach((box) => { box.checked = false; });
+  update();
 });
 
-// The public site's own copies: what was asked for, and the latest PDF's notes. Neither exists at first.
+$("request").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const topics = picks().join();
+  if (!topics || !(await askForKey())) return;
+  $("status").scrollIntoView({ block: "center" }); // progress is shown at the top of the page
+  await whileBusy(() => runJob({ file: "request.yml", inputs: { topics }, label: "Saving your topics." }));
+});
+
+// The public site's own copies. There is no digest before the first run.
 async function publicFile(path) {
   const response = await fetch(path, { cache: "no-store" });
   return response.ok ? response.json() : null;
@@ -126,13 +164,17 @@ async function publicFile(path) {
 
 $("photo").addEventListener("error", () => { $("photo").style.visibility = "hidden"; });
 
+const unfinished = JSON.parse(localStorage.getItem(JOB));
+const resuming = unfinished?.inputs.topics && localStorage.getItem(KEY);
+
 try {
-  const [request, digest] = await Promise.all([publicFile("data/request.json"), publicFile("data/digest.json")]);
-  if (request) $("text").value = request.text;
-  if (digest) showNote(digest);
+  const [groups, request, digest] = await Promise.all(["topics", "request", "digest"].map((name) => publicFile(`data/${name}.json`)));
+  showTopics(groups, resuming ? unfinished.inputs.topics.split(",") : request.topics);
+  saved = boxes().map((box) => box.value).filter((id) => request.topics.includes(id)).join(); // in the grid's order
+  update();
+  if (digest?.failed_sources.length) $("note").textContent = `Could not read: ${digest.failed_sources.join(", ")}.`;
 } catch {
-  say("Your saved request could not be loaded. Refresh to try again.");
+  say("The topics could not be loaded. Refresh to try again.");
 }
 
-const unfinished = JSON.parse(localStorage.getItem(JOB));
-if (unfinished?.file === "request.yml" && localStorage.getItem(KEY)) whileBusy(() => followJob(unfinished));
+if (resuming) whileBusy(() => followJob(unfinished));

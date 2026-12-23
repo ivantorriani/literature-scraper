@@ -7,12 +7,29 @@ main { max-width: 44rem; min-height: 100vh; margin: 0 auto; padding: 3rem 1.25re
 #above { align-self: end; }
 #photo { display: block; max-width: 100%; max-height: 40vh; }
 #below { width: 100%; }
-#request { display: grid; gap: .4rem; max-width: 38rem; margin: 0 auto; }
-#request label { font-weight: 600; }
-#request div { display: flex; gap: .5rem; }
-#request button { padding: .5rem 1.25rem; }
-#about-text { margin: 0; font-size: .85rem; color: #444; }
-textarea { flex: 1; min-width: 0; padding: .6rem; border: 1px solid #000; font: inherit; resize: vertical; }
+#request { width: min(76rem, 100vw - 2.5rem); margin: 4rem 0 0 50%; transform: translateX(-50%); }
+#request h1, #request > p { text-align: center; }
+fieldset { margin: 2rem 0 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0 0 .6rem; font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .5rem; }
+.grid label {
+  position: relative; display: grid; place-items: center; min-height: 4rem; padding: .6rem; border-radius: 6px;
+  background: rgb(0 0 0 / 4%); text-align: center; line-height: 1.25; cursor: pointer;
+}
+.grid label:hover { background: rgb(0 0 0 / 9%); }
+.grid label:has(:checked) { background: #000; color: #fff; }
+.grid label:has(:disabled) { cursor: default; }
+.grid label:has(:disabled:not(:checked)) { color: #767676; }
+.grid label:has(:focus-visible) { outline: 3px solid #06f; outline-offset: 2px; }
+.grid input { position: absolute; opacity: 0; pointer-events: none; }
+#picked {
+  position: sticky; bottom: 0; display: flex; gap: .75rem; align-items: center; justify-content: center;
+  margin-top: 2rem; padding: .9rem 0; background: #fff; border-top: 1px solid #ddd;
+}
+#picked button { padding: .5rem 1.25rem; }
+.light { background: #fff; color: #000; }
+.light:hover { background: #eee; }
+.light:disabled { background: #fff; color: #767676; }
 a { color: #000; }
 h1, h2 { line-height: 1.2; }
 .buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }

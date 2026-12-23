@@ -1,17 +1,31 @@
 """Runs the whole scrape job with the outside world replaced, then checks the article list it saves."""
 import json
+import re
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import pytest
 
-from scraper import request
+from scraper import request, sources
 from scraper.scrape import scrape
 
 NOW = datetime(2026, 12, 22, 16, 0, tzinfo=timezone.utc)
 TODAY = "2026-12-22"
 
-VISION = {"name": "Vision Blog", "topic": "computer-vision", "type": "feed", "url": "https://vision.test/rss"}
-COMPANY = {"name": "Company", "topic": "company-research", "type": "feed", "url": "https://company.test/rss"}
+VISION = sources.feed("Vision Blog", "https://vision.test/rss")
+COMPANY = sources.feed("Company", "https://company.test/rss")
+GENERAL = sources.feed("General News", "https://general.test/rss")
+
+
+def subject(title, words, own, general=()):
+    return {"title": title, "words": words, "own": own, "general": list(general)}
+
+
+TOPICS = {  # the two usual ones, and one more
+    "computer-vision": subject("Computer vision", "computer vision|object detection|segmentation|image", [VISION]),
+    "latest-company-research": subject("Latest company research", "research|benchmark|model", [COMPANY]),
+    "cooking": subject("Cooking", r"bread|recipe|bak\w+", [], [GENERAL]),
+}
 
 
 def feed(*posts):
@@ -36,8 +50,8 @@ def web(pages):
     return fetch
 
 
-def run(root, pages, sources=(VISION, COMPANY), today=TODAY, ask=None):
-    scrape(root, web(pages), NOW, today, list(sources), ask)
+def run(root, pages, today=TODAY, topics=TOPICS):
+    scrape(root, web(pages), NOW, today, topics)
     return json.loads((root / "data" / "articles.json").read_text())
 
 
@@ -45,28 +59,37 @@ def topic(result, name):
     return next(t for t in result["topics"] if t["id"] == name)["articles"]
 
 
+def with_sources(*own):
+    return {**TOPICS, "computer-vision": {**TOPICS["computer-vision"], "own": list(own)}}
+
+
+def pick(root, *names):
+    (root / "data").mkdir(exist_ok=True)
+    (root / "data" / "request.json").write_text(json.dumps({"topics": names}))
+
+
 def test_shows_ten_articles_for_each_topic(tmp_path):
     result = run(tmp_path, {VISION["url"]: feed(*posts(14, 0)), COMPANY["url"]: feed(*posts(14, 0, "company"))})
-    assert [t["id"] for t in result["topics"]] == ["computer-vision", "company-research"]
+    assert [t["id"] for t in result["topics"]] == ["computer-vision", "latest-company-research"]
     assert len(topic(result, "computer-vision")) == 10
-    assert len(topic(result, "company-research")) == 10
+    assert len(topic(result, "latest-company-research")) == 10
     first = topic(result, "computer-vision")[0]
     assert (first["source"], first["date"]) == ("Vision Blog", "2026-12-22")
     assert first["link"].startswith("https://vision.test/")
 
 
-def test_older_articles_are_ignored_when_there_are_ten_new_ones(tmp_path):
+def test_older_articles_are_ignored_when_there_are_enough_new_ones(tmp_path):
     result = run(tmp_path, {VISION["url"]: feed(*posts(5, 4), *posts(10, 0)), COMPANY["url"]: feed()})
     assert {a["date"] for a in topic(result, "computer-vision")} == {"2026-12-22"}
 
 
-def test_looks_back_a_week_but_no_further_when_there_are_fewer_than_ten(tmp_path):
+def test_looks_back_a_week_but_no_further_when_there_are_too_few(tmp_path):
     result = run(tmp_path, {VISION["url"]: feed(*posts(3, 0), *posts(2, 6), *posts(4, 9)), COMPANY["url"]: feed()})
     assert [a["date"] for a in topic(result, "computer-vision")] == ["2026-12-22"] * 3 + ["2026-12-16"] * 2
 
 
 def test_articles_shown_on_an_earlier_day_are_left_out(tmp_path):
-    pages = {VISION["url"]: feed(*posts(12, 0)), COMPANY["url"]: feed()}
+    pages = {VISION["url"]: feed(*posts(22, 0)), COMPANY["url"]: feed()}
     monday = {a["link"] for a in topic(run(tmp_path, pages, today="2026-12-21"), "computer-vision")}
     tuesday = {a["link"] for a in topic(run(tmp_path, pages), "computer-vision")}
     assert len(tuesday) == 2 and not monday & tuesday
@@ -83,7 +106,7 @@ def test_the_same_story_from_two_sources_appears_once(tmp_path):
         VISION["url"]: feed(("Detecting Objects Fast", "https://vision.test/a", 0, "computer vision")),
         other["url"]: feed(("Detecting objects fast!", "https://other.test/b", 0, "computer vision")),
         COMPANY["url"]: feed(),
-    }, [VISION, other, COMPANY])
+    }, topics=with_sources(VISION, other))
     assert len(topic(result, "computer-vision")) == 1
 
 
@@ -98,29 +121,27 @@ def test_fails_when_every_source_is_broken(tmp_path):
         run(tmp_path, {})
 
 
-def test_general_sources_only_add_vision_articles_to_computer_vision(tmp_path):
-    mixed = {**VISION, "filter": True}
-    result = run(tmp_path, {
-        mixed["url"]: feed(("Better object detection", "https://vision.test/a", 0, "Boxes in images"),
-                           ("Quarterly tax advice", "https://vision.test/b", 0, "Spreadsheets")),
-        COMPANY["url"]: feed(),
-    }, [mixed, COMPANY])
-    assert [a["title"] for a in topic(result, "computer-vision")] == ["Better object detection"]
+def test_general_sources_only_add_articles_about_the_topic(tmp_path):
+    pick(tmp_path, "cooking")
+    result = run(tmp_path, {GENERAL["url"]: feed(
+        ("Better bread at home", "https://general.test/a", 0, "Flour and water"),
+        ("Quarterly tax advice", "https://general.test/b", 0, "Spreadsheets"),
+        ("A year in politics", "https://general.test/c", 0, "Their recipe for winning"))})
+    assert [a["title"] for a in topic(result, "cooking")] == ["Better bread at home"]
 
 
 def test_reads_sites_that_have_no_feed(tmp_path):
-    page = {"name": "No Feed Inc", "topic": "company-research", "type": "page",
-            "url": "https://nofeed.test/research", "links": r"/research/[^/]+$"}
+    page = sources.page("No Feed Inc", "https://nofeed.test/research", r"/research/[^/]+$")
     body = "<p>" + "We studied how models plan ahead in long tasks. " * 30 + "</p>"
     article = (f"<html><head><title>How models plan</title><meta property='og:title' content='How models plan'>"
                f"<meta property='article:published_time' content='2026-12-22'></head>"
                f"<body><article><h1>How models plan</h1>{body}</article></body></html>").encode()
     result = run(tmp_path, {
-        VISION["url"]: feed(),
+        COMPANY["url"]: feed(),
         page["url"]: b"<a href='/research/planning'>Read</a> <a href='/careers'>Jobs</a>",
         "https://nofeed.test/research/planning": article,
-    }, [VISION, page])
-    [found] = topic(result, "company-research")
+    }, topics=with_sources(page))
+    [found] = topic(result, "computer-vision")
     assert (found["title"], found["date"], found["link"]) == (
         "How models plan", "2026-12-22", "https://nofeed.test/research/planning")
 
@@ -135,84 +156,58 @@ def test_research_ranks_above_company_announcements(tmp_path):
     result = run(tmp_path, {VISION["url"]: feed(), COMPANY["url"]: feed(
         ("Opening an office in Canada", "https://company.test/a", 0, "We are hiring locally."),
         ("A new benchmark for reasoning models", "https://company.test/b", 1, "We evaluate long tasks."))})
-    assert topic(result, "company-research")[0]["title"] == "A new benchmark for reasoning models"
+    assert topic(result, "latest-company-research")[0]["title"] == "A new benchmark for reasoning models"
 
 
-# --- With a request ---
+# --- With picked topics ---
 
-OTHER = {"name": "Other", "topic": "other", "type": "feed", "url": "https://other.test/rss"}
-AUDIO = ("Cloning a voice in seconds", "https://other.test/a", 0, "Speech synthesis from a short recording.")
-PAGES = {VISION["url"]: feed(*posts(12, 0)), COMPANY["url"]: feed(("Speech models get faster", "https://company.test/s", 3, "")),
-         OTHER["url"]: feed(AUDIO, ("Bread recipes", "https://other.test/b", 0, "Flour and water."))}
-
-
-def asked(root, text, pages=PAGES, model=lambda text: ["speech synthesis", "speech model"], **more):
-    (root / "data").mkdir(exist_ok=True)
-    request.save(root, text)
-    return run(root, pages, [VISION, COMPANY, OTHER], ask=model, **more)
+def test_only_the_picked_topics_are_gathered(tmp_path):
+    pick(tmp_path, "cooking")
+    result = run(tmp_path, {GENERAL["url"]: feed(("Bread recipes", "https://general.test/a", 0, ""))})
+    assert [t["title"] for t in result["topics"]] == ["Cooking"] and result["failed_sources"] == []
 
 
-def test_a_request_gives_one_list_of_matching_articles_from_all_sources(tmp_path):
-    result = asked(tmp_path, "I want to hear about making computers talk")
-    assert [t["id"] for t in result["topics"]] == ["request"]
-    assert {a["title"] for a in topic(result, "request")} == {"Cloning a voice in seconds", "Speech models get faster"}
-    assert result["searched_for"] == ["speech synthesis", "speech model"]
+def test_twenty_articles_are_shared_evenly_between_the_topics(tmp_path):
+    names = [f"t{n}" for n in range(3)]
+    own = {name: sources.feed(name, f"https://{name}.test/rss") for name in names}
+    pick(tmp_path, *names)
+    result = run(tmp_path, {own[name]["url"]: feed(*posts(15, 0, name)) for name in names},
+                 topics={name: subject(name, "image", [own[name]]) for name in names})
+    assert [len(t["articles"]) for t in result["topics"]] == [7, 7, 6]
 
 
-def test_a_request_gives_ten_articles_at_most(tmp_path):
-    assert len(topic(asked(tmp_path, "segmentation", model=lambda text: ["image segmentation"]), "request")) == 10
+def test_places_a_quiet_topic_cannot_fill_go_to_the_others(tmp_path):
+    result = run(tmp_path, {VISION["url"]: feed(*posts(30, 0)), COMPANY["url"]: feed(*posts(3, 0, "company"))})
+    assert len(topic(result, "latest-company-research")) == 3 and len(topic(result, "computer-vision")) == 17
 
 
-def test_an_empty_request_gives_the_usual_topics_and_uses_no_model(tmp_path):
-    def model(text):
-        raise AssertionError("not needed")
-    result = asked(tmp_path, "  ", model=model)
-    assert [t["id"] for t in result["topics"]] == ["computer-vision", "company-research"]
-    assert "Other" not in result["failed_sources"]
+def test_an_article_is_shown_under_one_topic_only(tmp_path):
+    pick(tmp_path, "computer-vision", "cooking")
+    story = feed(("Image recognition for bread recipes", "https://vision.test/a", 0, ""))
+    result = run(tmp_path, {VISION["url"]: story, GENERAL["url"]: story})
+    assert sorted(len(t["articles"]) for t in result["topics"]) == [0, 1]
 
 
-def test_a_request_is_used_every_day_until_it_changes(tmp_path):
-    asked(tmp_path, "speech")
-    pages = {**PAGES, OTHER["url"]: feed(("Speech synthesis again", "https://other.test/c", 0, ""))}
-    result = run(tmp_path, pages, [VISION, COMPANY, OTHER], "2026-12-23", lambda text: ["speech synthesis"])
-    assert [a["title"] for a in topic(result, "request")] == ["Speech synthesis again"]
-
-
-def test_the_usual_topics_come_with_a_note_when_nothing_matches(tmp_path):
-    result = asked(tmp_path, "medieval pottery", model=lambda text: ["medieval pottery"])
-    assert [t["id"] for t in result["topics"]] == ["computer-vision", "company-research"] and result["note"]
-
-
-def test_the_readers_own_words_are_used_when_the_model_fails(tmp_path):
-    def model(text):
-        raise OSError("no model")
-    result = asked(tmp_path, "I'd like something about speech please", model=model)
-    assert result["searched_for"] == ["speech"] and len(topic(result, "request")) == 2
-
-
-def test_subjects_the_reader_does_not_want_are_left_out(tmp_path):
-    result = asked(tmp_path, "speech but no cloning", model=lambda text: ["- Speech synthesis", "speech model", "NOT cloning"])
-    assert [a["title"] for a in topic(result, "request")] == ["Speech models get faster"]
-    result = asked(tmp_path, "nothing about speech", model=lambda text: ["NOT speech"])
-    assert [t["id"] for t in result["topics"]] == ["computer-vision", "company-research"]
-    assert topic(result, "company-research") == []
-
-
-def test_a_request_searches_all_of_arxiv(tmp_path):
-    arxiv = {"name": "arXiv", "topic": "computer-vision", "type": "arxiv", "url": "https://export.arxiv.org/api/query?cs.CV"}
-    seen = []
-
-    def fetch(url):
-        seen.append(url)
-        return feed(AUDIO)
+def test_picks_are_saved_without_unknown_topics_and_used_until_they_change(tmp_path):
     (tmp_path / "data").mkdir()
-    request.save(tmp_path, "speech")
-    scrape(tmp_path, fetch, NOW, TODAY, [arxiv], lambda text: ["speech synthesis"])
-    assert len(seen) == 1 and "all%3A%22speech%20synthesis%22" in seen[0]
+    assert request.read(tmp_path) == sources.USUAL
+    request.save(tmp_path, "cooking,nonsense,robotics,cooking")
+    assert request.read(tmp_path) == ["cooking", "robotics"]
+    with pytest.raises(ValueError):
+        request.save(tmp_path, "nonsense")
+    assert request.read(tmp_path) == ["cooking", "robotics"]
+    request.save(tmp_path, ",".join(sources.TOPICS))
+    assert len(request.read(tmp_path)) == 20
 
 
-def test_every_subject_in_a_request_gets_a_place(tmp_path):
-    many = [(f"Speech synthesis {i}", f"https://other.test/s{i}", 0, "speech synthesis, speech model") for i in range(20)]
-    pages = {**PAGES, OTHER["url"]: feed(*many, ("A walking robot", "https://other.test/r", 1, ""))}
-    result = asked(tmp_path, "speech and robots", pages, lambda text: ["speech synthesis", "speech model", "walking robot"])
-    assert "A walking robot" in {a["title"] for a in topic(result, "request")}
+def test_the_website_shows_the_topics_there_are(tmp_path):
+    sources.write_grid(tmp_path / "topics.json")
+    shown = Path(__file__).parents[1] / "site" / "data" / "topics.json"
+    assert shown.read_text() == (tmp_path / "topics.json").read_text(), "run python -m scraper.sources site/data/topics.json"
+    assert len(sources.TOPICS) == sum(len(topics) for _, _, topics in sources.GROUPS)  # no two share an id
+
+
+def test_every_topic_has_sources_of_its_own_and_valid_words():
+    for topic in sources.TOPICS.values():
+        assert topic["own"], topic["title"]
+        re.compile(topic["words"])

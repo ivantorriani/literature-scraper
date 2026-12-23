@@ -5,7 +5,7 @@ A personal reading tool that gathers recent writing on chosen subjects.
 ## Language
 
 **Topic**:
-A subject the literature scrape gathers. The first two are Computer vision and Latest company research, run together by one button.
+A subject in the grid on the website, such as Computer vision or Archaeology, with its own sources. The ones I pick share the 20 articles of each morning.
 _Avoid_: Category, source
 
 **Archive**:
@@ -20,9 +20,9 @@ The one PDF for a day, holding the title, source, date, link and Write-up of eac
 _Avoid_: Conglomerated PDF, report
 
 **Write-up**:
-One article explained for a reader with no computer science background, in three parts: background and context, the main idea, the specifics.
+One article explained for a reader with no background in the subject, in three parts: background and context, the main idea, the specifics.
 _Avoid_: Summary, except for the technical draft it is made from
 
 **Request**:
-What I typed on the website that I want to read about. It is used every morning until I change it, and replaces the Topics while it isn't empty.
+The Topics I picked on the website. They are used every morning until I change them.
 _Avoid_: Prompt, search

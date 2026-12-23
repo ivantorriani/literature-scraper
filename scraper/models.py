@@ -1,7 +1,7 @@
 """Runs the models through Ollama, on this machine: nothing is sent to an AI service.
 
 A specialist model drafts an accurate summary, one for papers and one for blog posts. Then a general model
-rewrites the draft for someone with no computer science background. It also turns the reader's request into search terms.
+rewrites the draft for someone who is new to the subject.
 Ollama must be installed. Each model is 7 to 9 GB and is downloaded the first time it is used.
 """
 import json
@@ -35,7 +35,7 @@ Article:
 
 
 PARTS = {"background": "BACKGROUND", "idea": "MAIN IDEA", "specifics": "SPECIFICS"}
-WRITER_PROMPT = """You explain research to a smart reader who has no computer science background.
+WRITER_PROMPT = """You explain research to a smart reader who has no background in the subject.
 Below are notes on one article, the article's opening, and extracts from pages it refers to.
 Write three parts. Put each of these headings on a line of its own, exactly as shown:
 
@@ -54,17 +54,6 @@ Rules:
 - Use the extracts only for the background, and never credit the authors with someone else's work.
 - Short, plain sentences. No lists, no bold, no "this article", nothing before or after the three parts.
 """
-TERMS_PROMPT = """Someone described what they want to read about today. List search terms for finding matching research papers and tech blog posts.
-Give 5 to 12 terms, one per line, lowercase, 1 to 3 words each: every subject they named, and other common names for those same subjects.
-Each term must make sense on its own. Keep phrases whole: "speech recognition", never just "recognition".
-Leave out words that fit almost any article, such as "ai", "model", "research" or "technology".
-If they say they do not want a subject, put it on its own line starting with NOT.
-Do not add subjects they did not ask for. Write nothing except the terms.
-
-What they wrote:
-"""
-
-
 def write_up(kind, text, related):
     """The article explained in three parts: {"background": [paragraphs], "idea": [...], "specifics": [...]}.
 
@@ -81,10 +70,6 @@ def write_up(kind, text, related):
             return parts
     print("  the rewrite was incomplete, so the draft is used", flush=True)
     return {"background": context, "idea": [], "specifics": draft}
-
-
-def search_terms(request):
-    return re.sub(r"<think>.*?</think>", "", _ask("writer", TERMS_PROMPT + request, think=False), flags=re.S).splitlines()
 
 
 def _parts(text):

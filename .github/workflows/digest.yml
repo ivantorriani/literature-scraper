@@ -42,8 +42,6 @@ jobs:
       - uses: actions/setup-python@v7
         with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements*.txt }
       - run: pip install -q -r requirements.txt
-      - name: Install Ollama, if there is a request to read
-        run: if jq -e '.text != ""' site/data/request.json; then ./.github/ollama.sh; fi
       - run: python -m scraper.scrape site "$(TZ=America/Los_Angeles date +%F)"
       - id: save
         run: ./.github/save.sh "Scrape" && echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

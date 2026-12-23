@@ -11,23 +11,26 @@
   <div id="top">
     <div id="above">
       <div class="buttons">
+        <a class="button" href="#request">Choose topics</a>
         <a class="button" href="archive.html">Archive</a>
       </div>
     </div>
     <img id="photo" src="photo.jpg" alt="A black and white photograph of a city">
     <div id="below">
-      <form id="request">
-        <label for="text">What do you want to read about tomorrow?</label>
-        <div>
-          <textarea id="text" rows="2" maxlength="1000" aria-describedby="about-text"></textarea>
-          <button>Save</button>
-        </div>
-        <p id="about-text">Used every morning until you change it. Leave it empty for the usual topics. Anyone can see it.</p>
-      </form>
       <p id="status" role="status"></p>
       <p id="note"></p>
     </div>
   </div>
+  <form id="request" hidden>
+    <h1>What do you want to read about?</h1>
+    <p>Pick up to 20 topics. They share 20 articles every morning until you change them. Anyone can see your picks.</p>
+    <div id="groups"></div>
+    <div id="picked">
+      <span id="count" role="status"></span>
+      <button type="button" id="clear" class="light">Clear</button>
+      <button id="save">Save</button>
+    </div>
+  </form>
 </main>
 <dialog id="key-dialog">
   <form method="dialog">
