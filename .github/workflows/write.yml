@@ -1,0 +1,41 @@
+# Writes up each article on its own machine. GitHub allows 20 at once: 18 here leaves room for the other jobs.
+name: Write
+on:
+  workflow_call:
+    inputs:
+      site: { type: string, required: true }
+      commit: { type: string, required: false, description: "The commit holding the articles, if not the latest" }
+permissions: { contents: read }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { ids: "${{ steps.list.outputs.ids }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "${{ inputs.commit }}" }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements*.txt }
+      - run: pip install -q -r requirements-digest.txt
+      - id: list
+        run: IDS=$(python -m scraper.digest list "$SITE") && echo "ids=$IDS" >> "$GITHUB_OUTPUT"
+        env: { SITE: "${{ inputs.site }}" }
+  article:
+    needs: list
+    if: ${{ needs.list.outputs.ids != '[]' }}
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { id: "${{ fromJSON(needs.list.outputs.ids) }}" } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    continue-on-error: true  # one article failing should not lose the others
+    env: { SITE: "${{ inputs.site }}", ID: "${{ matrix.id }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: "${{ inputs.commit }}" }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements*.txt }
+      - run: pip install -q -r requirements-digest.txt
+      - run: sudo rm -rf /usr/local/lib/android  # makes room on GitHub's machine for two models
+      - run: ./.github/ollama.sh
+      - run: python -m scraper.digest write "$SITE" "$ID" write-ups || python -m scraper.digest write "$SITE" "$ID" write-ups
+      - run: cat write-ups/*.json
+      - uses: actions/upload-artifact@v7
+        with: { name: "article-${{ matrix.id }}", path: write-ups, retention-days: 1 }

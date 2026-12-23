@@ -3,6 +3,7 @@
 type:   feed (RSS/Atom), page (a listing page; `links` matches its article addresses),
         arxiv (arXiv API) or hf-papers (Hugging Face Daily Papers)
 filter: True keeps only articles that mention the Topic, for sources that cover many subjects
+topic:  OTHER sources are only checked when the reader has asked for something
 trust:  adds to the ranking; 1 = company or well-known site, 0 = anyone can post
 """
 
@@ -16,7 +17,7 @@ def _source(topic, name, type, url, trust=1, **more):
     return {"topic": topic, "name": name, "type": type, "url": url, "trust": trust, **more}
 
 
-CV, CO = "computer-vision", "company-research"
+CV, CO, OTHER = "computer-vision", "company-research", "other"
 SOURCES = [
     _source(CV, "arXiv", "arxiv", "https://export.arxiv.org/api/query?search_query=cat:cs.CV"
             "&sortBy=submittedDate&sortOrder=descending&max_results=100", trust=0.5),
@@ -43,4 +44,20 @@ SOURCES = [
     _source(CO, "Hugging Face", "feed", "https://huggingface.co/blog/feed.xml"),
     _source(CO, "NVIDIA", "feed", "https://developer.nvidia.com/blog/feed/"),
     _source(CO, "Ai2", "page", "https://allenai.org/blog", links=r"/blog/[^/]{6,}$"),
+    _source(OTHER, "Claude", "page", "https://claude.com/blog", links=r"/blog/[^/]{6,}$"),
+    _source(OTHER, "Cursor", "page", "https://cursor.com/blog", links=r"/blog/[^/]{6,}$"),
+    _source(OTHER, "Cognition", "page", "https://cognition.ai/blog", links=r"/blog/[^/]{6,}$"),
+    _source(OTHER, "GitHub", "feed", "https://github.blog/feed/"),
+    _source(OTHER, "Simon Willison", "feed", "https://simonwillison.net/atom/everything/"),
+    _source(OTHER, "Armin Ronacher", "feed", "https://lucumr.pocoo.org/feed.atom"),
+    _source(OTHER, "Addy Osmani", "feed", "https://addyosmani.com/rss.xml"),
+    _source(OTHER, "Hamel Husain", "feed", "https://hamel.dev/index.xml"),
+    _source(OTHER, "Pragmatic Engineer", "feed", "https://newsletter.pragmaticengineer.com/feed"),
+    _source(OTHER, "Sebastian Raschka", "feed", "https://magazine.sebastianraschka.com/feed"),
+    _source(OTHER, "Interconnects", "feed", "https://www.interconnects.ai/feed"),
+    _source(OTHER, "Latent Space", "feed", "https://www.latent.space/feed"),
+    _source(OTHER, "Eugene Yan", "feed", "https://eugeneyan.com/rss/"),
+    _source(OTHER, "Lil'Log", "feed", "https://lilianweng.github.io/index.xml"),
+    _source(OTHER, "Medium: AI agents", "feed", "https://medium.com/feed/tag/ai-agents", trust=0),
+    _source(OTHER, "Hacker News", "feed", "https://hnrss.org/best", trust=0),
 ]

@@ -2,7 +2,17 @@
 [hidden] { display: none !important; }
 body { margin: 0; background: #fff; color: #000; font: 16px/1.5 system-ui, sans-serif; }
 main { max-width: 44rem; min-height: 100vh; margin: 0 auto; padding: 3rem 1.25rem; }
-main:has(#results[hidden]) { display: flex; flex-direction: column; justify-content: center; }
+/* The photo sits in the very middle of the first screen: the rows above and below it are equally tall. */
+#top { display: grid; grid-template-rows: 1fr auto 1fr; gap: 1.5rem; min-height: calc(100vh - 6rem); justify-items: center; }
+#above { align-self: end; }
+#photo { display: block; max-width: 100%; max-height: 40vh; }
+#below { width: 100%; }
+#request { display: grid; gap: .4rem; max-width: 38rem; margin: 0 auto; }
+#request label { font-weight: 600; }
+#request div { display: flex; gap: .5rem; }
+#request button { padding: .5rem 1.25rem; }
+#about-text { margin: 0; font-size: .85rem; color: #444; }
+textarea { flex: 1; min-width: 0; padding: .6rem; border: 1px solid #000; font: inherit; resize: vertical; }
 a { color: #000; }
 h1, h2 { line-height: 1.2; }
 .buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }

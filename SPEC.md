@@ -63,8 +63,8 @@ A public website with a white screen and two black buttons.
 - **The key:** the buttons start those jobs using a GitHub key that I paste into my browser. It is stored only in that browser, never in the code or the repo. It is limited to this one repo and to running its jobs. The jobs save files with GitHub's own temporary key, so mine needs no permission to change code.
 - **No schedule:** nothing runs automatically.
 - **Sources:** each source is described in one list with its name, Topic, address, and type (feed, API or page). Adding a source should only mean adding to that list, except for page sources, which also need their own reader.
-  - Computer vision: the computer vision blogs and tags in the ideas file, arXiv's computer vision feed, and Hugging Face Daily Papers filtered to vision.
-  - Latest company research: the company blogs in the ideas file.
+  - Computer vision: the computer vision blogs and tags in `iterations/iteration-1.txt`, arXiv's computer vision feed, and Hugging Face Daily Papers filtered to vision.
+  - Latest company research: the company blogs in `iterations/iteration-1.txt`.
 - **Choosing articles:** gather from all sources, drop anything already shown, merge duplicates, keep the last 24 hours, widen to 7 days if a Topic has fewer than 10, then rank by recency, Topic match, trusted source and community interest. If a week still gives fewer than 10, show what there is.
 - **Already shown:** the repo keeps a record of shown articles so later scrapes can leave them out.
 - **Summaries:** Paper-Summarizer-Qwen3-14B (trained on 110,000 research papers) for papers and Gemma 4 12B Faithful (tuned to add nothing to its source) for blog posts. Each reads the whole article and writes about a page. They replace `allenai/led-large-16384-arxiv` and `facebook/bart-large-cnn`, which invented and garbled text when tested.

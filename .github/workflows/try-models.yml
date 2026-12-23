@@ -1,8 +1,8 @@
-# Summarizes four known articles so the results can be read and timed. Saves nothing to the site.
+# Writes up four known articles so the results can be read and timed. Saves nothing to the site.
 name: Try models
 on: workflow_dispatch
 permissions: { contents: read }
 jobs:
-  summaries:
-    uses: ./.github/workflows/summaries.yml
-    with: { site: tests/four-articles, ids: "p1,p2,b1,b2" }
+  write:
+    uses: ./.github/workflows/write.yml
+    with: { site: tests/four-articles }

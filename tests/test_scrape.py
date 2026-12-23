@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from scraper import request
 from scraper.scrape import scrape
 
 NOW = datetime(2026, 12, 22, 16, 0, tzinfo=timezone.utc)
@@ -35,8 +36,8 @@ def web(pages):
     return fetch
 
 
-def run(root, pages, sources=(VISION, COMPANY), today=TODAY):
-    scrape(root, web(pages), NOW, today, list(sources))
+def run(root, pages, sources=(VISION, COMPANY), today=TODAY, ask=None):
+    scrape(root, web(pages), NOW, today, list(sources), ask)
     return json.loads((root / "data" / "articles.json").read_text())
 
 
@@ -135,3 +136,83 @@ def test_research_ranks_above_company_announcements(tmp_path):
         ("Opening an office in Canada", "https://company.test/a", 0, "We are hiring locally."),
         ("A new benchmark for reasoning models", "https://company.test/b", 1, "We evaluate long tasks."))})
     assert topic(result, "company-research")[0]["title"] == "A new benchmark for reasoning models"
+
+
+# --- With a request ---
+
+OTHER = {"name": "Other", "topic": "other", "type": "feed", "url": "https://other.test/rss"}
+AUDIO = ("Cloning a voice in seconds", "https://other.test/a", 0, "Speech synthesis from a short recording.")
+PAGES = {VISION["url"]: feed(*posts(12, 0)), COMPANY["url"]: feed(("Speech models get faster", "https://company.test/s", 3, "")),
+         OTHER["url"]: feed(AUDIO, ("Bread recipes", "https://other.test/b", 0, "Flour and water."))}
+
+
+def asked(root, text, pages=PAGES, model=lambda text: ["speech synthesis", "speech model"], **more):
+    (root / "data").mkdir(exist_ok=True)
+    request.save(root, text)
+    return run(root, pages, [VISION, COMPANY, OTHER], ask=model, **more)
+
+
+def test_a_request_gives_one_list_of_matching_articles_from_all_sources(tmp_path):
+    result = asked(tmp_path, "I want to hear about making computers talk")
+    assert [t["id"] for t in result["topics"]] == ["request"]
+    assert {a["title"] for a in topic(result, "request")} == {"Cloning a voice in seconds", "Speech models get faster"}
+    assert result["searched_for"] == ["speech synthesis", "speech model"]
+
+
+def test_a_request_gives_ten_articles_at_most(tmp_path):
+    assert len(topic(asked(tmp_path, "segmentation", model=lambda text: ["image segmentation"]), "request")) == 10
+
+
+def test_an_empty_request_gives_the_usual_topics_and_uses_no_model(tmp_path):
+    def model(text):
+        raise AssertionError("not needed")
+    result = asked(tmp_path, "  ", model=model)
+    assert [t["id"] for t in result["topics"]] == ["computer-vision", "company-research"]
+    assert "Other" not in result["failed_sources"]
+
+
+def test_a_request_is_used_every_day_until_it_changes(tmp_path):
+    asked(tmp_path, "speech")
+    pages = {**PAGES, OTHER["url"]: feed(("Speech synthesis again", "https://other.test/c", 0, ""))}
+    result = run(tmp_path, pages, [VISION, COMPANY, OTHER], "2026-12-23", lambda text: ["speech synthesis"])
+    assert [a["title"] for a in topic(result, "request")] == ["Speech synthesis again"]
+
+
+def test_the_usual_topics_come_with_a_note_when_nothing_matches(tmp_path):
+    result = asked(tmp_path, "medieval pottery", model=lambda text: ["medieval pottery"])
+    assert [t["id"] for t in result["topics"]] == ["computer-vision", "company-research"] and result["note"]
+
+
+def test_the_readers_own_words_are_used_when_the_model_fails(tmp_path):
+    def model(text):
+        raise OSError("no model")
+    result = asked(tmp_path, "I'd like something about speech please", model=model)
+    assert result["searched_for"] == ["speech"] and len(topic(result, "request")) == 2
+
+
+def test_subjects_the_reader_does_not_want_are_left_out(tmp_path):
+    result = asked(tmp_path, "speech but no cloning", model=lambda text: ["- Speech synthesis", "speech model", "NOT cloning"])
+    assert [a["title"] for a in topic(result, "request")] == ["Speech models get faster"]
+    result = asked(tmp_path, "nothing about speech", model=lambda text: ["NOT speech"])
+    assert [t["id"] for t in result["topics"]] == ["computer-vision", "company-research"]
+    assert topic(result, "company-research") == []
+
+
+def test_a_request_searches_all_of_arxiv(tmp_path):
+    arxiv = {"name": "arXiv", "topic": "computer-vision", "type": "arxiv", "url": "https://export.arxiv.org/api/query?cs.CV"}
+    seen = []
+
+    def fetch(url):
+        seen.append(url)
+        return feed(AUDIO)
+    (tmp_path / "data").mkdir()
+    request.save(tmp_path, "speech")
+    scrape(tmp_path, fetch, NOW, TODAY, [arxiv], lambda text: ["speech synthesis"])
+    assert len(seen) == 1 and "all%3A%22speech%20synthesis%22" in seen[0]
+
+
+def test_every_subject_in_a_request_gets_a_place(tmp_path):
+    many = [(f"Speech synthesis {i}", f"https://other.test/s{i}", 0, "speech synthesis, speech model") for i in range(20)]
+    pages = {**PAGES, OTHER["url"]: feed(*many, ("A walking robot", "https://other.test/r", 1, ""))}
+    result = asked(tmp_path, "speech and robots", pages, lambda text: ["speech synthesis", "speech model", "walking robot"])
+    assert "A walking robot" in {a["title"] for a in topic(result, "request")}

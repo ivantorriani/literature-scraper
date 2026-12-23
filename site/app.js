@@ -8,9 +8,6 @@ const $ = (id) => document.getElementById(id);
 const say = (text) => { $("status").textContent = text; };
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-// The reader's own date, as YYYY-MM-DD.
-const today = () => new Date().toLocaleDateString("en-CA");
-
 async function github(path, options = {}) {
   const response = await fetch(API + path, {
     cache: "no-store",
@@ -106,34 +103,45 @@ async function jobEnd(job) {
 
 // What to do with the result of each kind of job.
 const FINISH = {
-  "scrape.yml": async () => showArticles(await (await savedFile("data/articles.json")).json()),
-  "digest.yml": async ({ inputs: { date } }) => {
-    const pdf = await (await savedFile(`archive/${date}.pdf`)).blob();
-    const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(pdf), download: `digest-${date}.pdf` });
-    link.click();
-    say("Your PDF has downloaded. It will be in the Archive in a minute or two.");
-  },
+  "digest.yml": downloadDigest,
+  "remake.yml": downloadDigest,
+  "request.yml": async () => say("Saved. The next morning's PDF will use it."),
 };
 
-function showArticles({ topics, failed_sources: failed }) {
+async function downloadDigest() {
+  const digest = await (await savedFile("data/digest.json")).json();
+  const { date } = digest;
+  showArticles(digest);
+  const pdf = await (await savedFile(`archive/${date}.pdf`)).blob();
+  const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(pdf), download: `digest-${date}.pdf` });
+  link.click();
+  say("Your PDF has downloaded. It will be in the Archive in a minute or two.");
+}
+
+function showArticles({ date, note, topics, chosen: kept, searched_for: terms, failed_sources: failed }) {
+  $("day").textContent = `PDF for ${date}`;
+  $("note").textContent = [
+    note,
+    terms.length && !note ? `Searched for: ${terms.join(", ")}.` : "",
+    failed.length ? `Could not read: ${failed.join(", ")}.` : "",
+  ].filter(Boolean).join(" ");
   $("topics").replaceChildren(...topics.map((topic) => {
     const section = document.createElement("section");
     const heading = document.createElement("h2");
     heading.textContent = topic.title;
     section.append(heading);
     if (!topic.articles.length) section.append("Nothing new in the past week.");
-    for (const article of topic.articles) section.append(articleRow(article));
+    for (const article of topic.articles) section.append(articleRow(article, kept.includes(article.id)));
     return section;
   }));
   $("results").hidden = !topics.some((topic) => topic.articles.length);
   updateCount();
-  say(failed.length ? `Could not read: ${failed.join(", ")}.` : "");
 }
 
-function articleRow(article) {
+function articleRow(article, checked) {
   const row = document.createElement("div");
   row.className = "article";
-  const box = Object.assign(document.createElement("input"), { type: "checkbox", id: article.id, value: article.id, checked: true });
+  const box = Object.assign(document.createElement("input"), { type: "checkbox", id: article.id, value: article.id, checked });
   const label = Object.assign(document.createElement("label"), { htmlFor: article.id, textContent: article.title });
   const about = document.createElement("p");
   const link = Object.assign(document.createElement("a"), { href: article.link, target: "_blank", rel: "noopener", textContent: "Open" });
@@ -149,26 +157,33 @@ const chosen = () => [...document.querySelectorAll(".article input:checked")].ma
 
 function updateCount() {
   const count = chosen().length;
-  $("make").textContent = `Make PDF (${count})`;
+  $("make").textContent = `Remake PDF (${count})`;
   $("make").disabled = !count;
 }
 
 async function whileBusy(work) {
-  const controls = [...document.querySelectorAll("main button, .article input")];
-  controls.forEach((c) => { c.disabled = true; });
+  const controls = () => document.querySelectorAll("main button, .article input");
+  controls().forEach((c) => { c.disabled = true; });
   try {
     await work();
   } catch (error) {
     say(error instanceof TypeError ? "Could not reach GitHub. Check your connection and try again." : error.message);
   } finally {
-    document.querySelectorAll("main button, .article input").forEach((c) => { c.disabled = false; });
+    controls().forEach((c) => { c.disabled = false; });
     updateCount();
   }
 }
 
 $("run").addEventListener("click", async () => {
   if (!(await askForKey())) return;
-  await whileBusy(() => runJob({ file: "scrape.yml", inputs: { date: today() }, label: "Checking every source." }));
+  const label = "Finding and writing up today's articles. This can take two hours or more. You can close this page or your computer: the PDF will be in the Archive.";
+  await whileBusy(() => runJob({ file: "digest.yml", inputs: {}, label }));
+});
+
+$("request").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!(await askForKey())) return;
+  await whileBusy(() => runJob({ file: "request.yml", inputs: { text: $("text").value.trim() }, label: "Saving your request." }));
 });
 
 $("results").addEventListener("change", updateCount);
@@ -176,10 +191,25 @@ $("results").addEventListener("change", updateCount);
 $("results").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!(await askForKey())) return;
-  const ids = chosen();
-  const label = `Summarizing ${ids.length} article${ids.length === 1 ? "" : "s"}. This can take up to an hour. You can close this page or your computer: the PDF will be in the Archive.`;
-  await whileBusy(() => runJob({ file: "digest.yml", inputs: { date: today(), ids: ids.join(",") }, label }));
+  const ids = chosen().join(",");
+  await whileBusy(() => runJob({ file: "remake.yml", inputs: { ids }, label: "Remaking the PDF." }));
 });
 
+// The public site's own copies: what was asked for, and the latest articles. Neither exists at first.
+async function publicFile(path) {
+  const response = await fetch(path, { cache: "no-store" });
+  return response.ok ? response.json() : null;
+}
+
+$("photo").addEventListener("error", () => { $("photo").style.visibility = "hidden"; });
+
+try {
+  const [request, digest] = await Promise.all([publicFile("data/request.json"), publicFile("data/digest.json")]);
+  if (request) $("text").value = request.text;
+  if (digest) showArticles(digest);
+} catch {
+  say("The latest articles could not be loaded. Refresh to try again.");
+}
+
 const unfinished = JSON.parse(localStorage.getItem(JOB));
-if (unfinished && localStorage.getItem(KEY)) whileBusy(() => followJob(unfinished));
+if (unfinished && FINISH[unfinished.file] && localStorage.getItem(KEY)) whileBusy(() => followJob(unfinished));

@@ -1,89 +1,194 @@
-"""The digest job: summarize each chosen article, then put them in one PDF in the Archive."""
+"""The digest job: write up every article, then put them in one PDF in the Archive.
+
+The write-ups are kept in data/digest.json, so the PDF can be remade with fewer articles in a minute.
+"""
 import io
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
+import feedparser
+import lxml.html
 import trafilatura
 from fpdf import FPDF
 from pypdf import PdfReader
 
+from . import photos
 from .web import fetch as fetch_from_web
 
 FONTS = Path(__file__).parent / "fonts"
 UNREADABLE = "This article could not be read automatically. Use the link above to open it."
-MOST_WORDS = 750  # in one summary, which comes to 2 printed pages at most
+# The parts of a write-up, with the most words each may have. Together they fit on 2 printed pages.
+PARTS = [("background", "Background and context", 230), ("idea", "The main idea", 200),
+         ("specifics", "The specifics", 310)]
+RELATED = 3  # pages to read for the background, and the same number of cited papers
+RELATED_WORDS = 130  # from each
+NOT_ARTICLES = r"(^|\.)(x|twitter|facebook|linkedin|youtube|youtu|instagram|reddit|discord|t|bsky|threads)\.\w+$"
+PHOTO_BOX = 130  # mm
 
 
-def summarize_article(root, fetch, model, article_id, folder):
-    """Summarize one article and save the result, or the fact that it couldn't be read, in `folder`.
+def write_up_article(root, fetch, model, article_id, folder):
+    """Write up one article and save the result, or the fact that it couldn't be read, in `folder`.
 
-    model(kind, text) returns a summary of `text` as a list of paragraphs. kind is "paper" or "blog".
+    model(kind, text, related) returns {"background": [paragraphs], "idea": [...], "specifics": [...]}.
+    kind is "paper" or "blog". `related` holds extracts from pages the article refers to.
     If the model itself fails, this raises, so the job can be tried again.
     """
-    [article] = _chosen(root, [article_id])
-    print(f"Summarizing: {article['title']}", flush=True)
+    article = next(a for a in _articles(_load(Path(root) / "data" / "articles.json")) if a["id"] == article_id)
+    print(f"Writing up: {article['title']}", flush=True)
     try:
-        text = _full_text(article, fetch)
+        text, page = _full_text(article, fetch)
     except Exception as error:
         print(f"  could not read it: {type(error).__name__}: {error}", file=sys.stderr)
-        summary = None
+        parts = None
     else:
-        summary = _limit(model(article["kind"], text))
+        related = _related(article, page, fetch)
+        print(f"  {len(text.split())} words, and {len(related)} related pages", flush=True)
+        parts = model(article["kind"], text, related)
+        parts = {name: _limit(parts.get(name) or [], most) for name, _, most in PARTS}
+        if not any(parts.values()):
+            raise ValueError("the write-up was empty")
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{article_id}.json").write_text(json.dumps(summary, ensure_ascii=False))
+    (folder / f"{article_id}.json").write_text(json.dumps(parts, ensure_ascii=False))
 
 
-def build_digest(root, ids, folder, today, articles=None):
-    """Save archive/<today>.pdf under root from the summaries in `folder`, and add it to archive/index.json.
+def build_digest(root, folder, fetch, articles=None):
+    """Make the day's PDF from the write-ups in `folder`, choose its photos, and add it to the Archive.
 
-    `articles` is the articles file the ids were chosen from, in case a newer scrape has replaced it since.
+    `articles` is the articles file the write-ups were made from, in case a newer scrape has replaced it since.
     """
-    chosen = _chosen(root, ids, articles)
-    entries = []
+    data = Path(root) / "data"
+    digest = _load(articles or data / "articles.json")
+    chosen = _articles(digest)
     for article in chosen:
         file = Path(folder) / f"{article['id']}.json"
-        entries.append((article, json.loads(file.read_text()) if file.exists() else None))
-    if not any(summary for _, summary in entries):
-        raise RuntimeError("None of the articles could be summarized.")
+        article["parts"] = _load(file) if file.exists() else None
+    if not any(article["parts"] for article in chosen):
+        raise RuntimeError("None of the articles could be written up.")
 
+    used_file = data / "photos.json"
+    used = _load(used_file) if used_file.exists() else []
+    found = photos.choose(fetch, len(chosen) + 1, used)
+    if found:  # the first is for the website
+        (Path(root) / "photo.jpg").write_bytes(found[0][1])
+        _save(used_file, list(dict.fromkeys(used + [address for address, _ in found])))
+    for article, (address, _) in zip(chosen, found[1:]):
+        article["photo"] = address
+    digest["chosen"] = [article["id"] for article in chosen]
+    _finish(root, digest, dict(found))
+
+
+def remake_digest(root, ids, fetch):
+    """Make the latest PDF again with only the articles in `ids`."""
+    digest = _load(Path(root) / "data" / "digest.json")
+    if not ids or not set(ids) <= {article["id"] for article in _articles(digest)}:
+        raise ValueError("Those articles are not in the latest PDF. Reload the page and choose again.")
+    digest["chosen"] = ids
+    addresses = [a["photo"] for a in _articles(digest) if a["id"] in ids and a.get("photo")]
+    _finish(root, digest, {address: photos.load(fetch, address) for address in addresses})
+
+
+def _finish(root, digest, pictures):
+    """Save the PDF, list it in archive/index.json, and save digest.json."""
+    today, chosen = digest["date"], [a for a in _articles(digest) if a["id"] in digest["chosen"]]
     archive = Path(root) / "archive"
     archive.mkdir(parents=True, exist_ok=True)
-    _write_pdf(archive / f"{today}.pdf", entries, today)
+    _write_pdf(archive / f"{today}.pdf", chosen, pictures, today)
     index_file = archive / "index.json"
-    index = json.loads(index_file.read_text()) if index_file.exists() else []
-    index = [entry for entry in index if entry["date"] != today]
+    index = [entry for entry in _load(index_file) if entry["date"] != today] if index_file.exists() else []
     index.append({"date": today, "file": f"{today}.pdf", "titles": [a["title"] for a in chosen]})
     index.sort(key=lambda entry: entry["date"], reverse=True)
-    index_file.write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
+    _save(index_file, index)
+    _save(Path(root) / "data" / "digest.json", digest)
 
 
-def _chosen(root, ids, articles=None):
-    saved = json.loads(Path(articles or Path(root) / "data" / "articles.json").read_text())
-    known = {a["id"]: a for topic in saved["topics"] for a in topic["articles"]}
-    if not ids or any(i not in known for i in ids):
-        raise ValueError("Those articles are not in the latest scrape. Run it again and choose from the new list.")
-    return [a for i, a in known.items() if i in ids]
+def _load(path):
+    return json.loads(Path(path).read_text())
+
+
+def _save(path, value):
+    path.write_text(json.dumps(value, indent=1, ensure_ascii=False) + "\n")
+
+
+def _articles(saved):
+    return [article for topic in saved["topics"] for article in topic["articles"]]
 
 
 def _full_text(article, fetch):
-    """The article's words. Used to write the summary, never saved."""
+    """The article's words, and its web page if it has one. Used for the write-up, never saved."""
+    page = None
     if article["kind"] == "paper":
         number = article["link"].rsplit("/", 1)[1]
         try:
-            text = _from_page(fetch(f"https://arxiv.org/html/{number}"))
+            page = fetch(f"https://arxiv.org/html/{number}")
+            text = _from_page(page)
         except Exception:  # not every paper has a web version
+            page = None
             pdf = PdfReader(io.BytesIO(fetch(f"https://arxiv.org/pdf/{number}")))
             text = "\n".join(page.extract_text() for page in pdf.pages)
         text = re.split(r"\n\W*(?:\d+\.?\s*)?(?:References|Bibliography|Acknowledge?ments?)\W*\n", text, flags=re.I)[0]
     else:
-        text = _from_page(fetch(article["link"]))
+        page = fetch(article["link"])
+        text = _from_page(page)
     if len(text.split()) < 80:
         raise ValueError("too little text on the page")
-    return text
+    return text, page
+
+
+def _related(article, page, fetch):
+    """Short extracts from pages and papers the article refers to. Used for the background, never saved."""
+    if not page:
+        return []
+    try:
+        links, papers = _references(article, page)
+    except Exception as error:
+        print(f"  could not read its links: {type(error).__name__}: {error}", file=sys.stderr)
+        return []
+    found = []
+    for link in links[:RELATED * 2]:
+        if len(found) == RELATED:
+            break
+        try:
+            found.append(f"{urlsplit(link).netloc}: {_start(_from_page(fetch(link)))}")
+        except Exception:  # a page that can't be read only means less background
+            continue
+    if papers:
+        try:
+            answer = feedparser.parse(fetch(
+                f"https://export.arxiv.org/api/query?max_results={RELATED}&id_list={','.join(papers[:RELATED])}"))
+            found += [f"Earlier paper, {_start(e.title)}: {_start(e.summary)}" for e in answer.entries if e.get("summary")]
+        except Exception as error:
+            print(f"  could not read the papers it cites: {type(error).__name__}: {error}", file=sys.stderr)
+    return found
+
+
+def _references(article, page):
+    """(web addresses, arXiv numbers) the article refers to, in the order it mentions them."""
+    page = page.decode("utf-8", "replace")
+    own = article["link"].rsplit("/", 1)[1]
+    links, papers = [], []
+    # Only links in the article's own text, not in menus.
+    text = trafilatura.extract(page, include_links=True, include_tables=False, include_comments=False) or ""
+    for link in re.findall(r"\]\((https?://[^)\s#]+)", text):
+        paper = re.search(r"arxiv\.org/\w+/(\d{4}\.\d{4,5})", link)
+        if paper:
+            papers.append(paper.group(1))
+        elif not re.search(NOT_ARTICLES, urlsplit(link).netloc) and "arxiv.org" not in link \
+                and link.rstrip("/") != article["link"].rstrip("/") and urlsplit(link).path.strip("/"):
+            links.append(link)
+    if article["kind"] == "paper":  # arXiv pages point to a numbered list of references
+        tree = lxml.html.fromstring(page)
+        for number in dict.fromkeys(re.findall(r"#(bib\.bib\d+)\b", page)):
+            for entry in tree.xpath("//*[@id=$id]", id=number):
+                papers += re.findall(r"arxiv[^\d]{0,12}(\d{4}\.\d{4,5})", lxml.html.tostring(entry).decode(), re.I)
+    return list(dict.fromkeys(links)), [p for p in dict.fromkeys(papers) if not own.startswith(p)]
+
+
+def _start(text):
+    return " ".join(text.split()[:RELATED_WORDS])
 
 
 def _from_page(html):
@@ -93,9 +198,9 @@ def _from_page(html):
     return text
 
 
-def _limit(paragraphs):
-    """Drop whole sentences from the end until the summary fits on two pages."""
-    kept, room = [], MOST_WORDS
+def _limit(paragraphs, most):
+    """Drop whole sentences from the end until there are at most `most` words."""
+    kept, room = [], most
     for paragraph in paragraphs:
         sentences = []
         for sentence in re.split(r"(?<=[.!?])\s+", paragraph):
@@ -107,12 +212,10 @@ def _limit(paragraphs):
             kept.append(" ".join(sentences))
         if room < 0:
             break
-    if not kept:
-        raise ValueError("the summary was empty")
     return kept
 
 
-def _write_pdf(path, entries, today):
+def _write_pdf(path, articles, pictures, today):
     pdf = FPDF(format="A4")
     pdf.set_margins(22, 20)
     pdf.set_auto_page_break(True, 18)
@@ -125,24 +228,48 @@ def _write_pdf(path, entries, today):
         pdf.multi_cell(0, height, text, align="L", new_x="LMARGIN", new_y="NEXT", **more)
         pdf.ln(gap)
 
-    for article, summary in entries:
+    for article in articles:
+        _photo_page(pdf, article["title"], pictures.get(article.get("photo")))
         pdf.add_page()
         write(article["title"], 15, 7, "B", 2)
         write(f"{article['source']}  ·  {article['date']}", 9, 5)
-        write(article["link"], 9, 5, gap=5, link=article["link"])
-        for paragraph in summary or [UNREADABLE]:
-            write(paragraph, 10, 5.4, gap=2.5)
+        write(article["link"], 9, 5, gap=4, link=article["link"])
+        if not article["parts"]:
+            write(UNREADABLE, 10, 5.4)
+            continue
+        for name, heading, _ in PARTS:
+            if article["parts"][name]:
+                write(heading, 11.5, 6.5, "B", 1)
+                for paragraph in article["parts"][name]:
+                    write(paragraph, 10, 5.4, gap=2)
+                pdf.ln(1.5)
     pdf.output(path)
+
+
+def _photo_page(pdf, title, picture):
+    """The title above a photo in the middle of an otherwise empty page."""
+    pdf.add_page()
+    pdf.set_font("Serif", "B", 15)
+    top = pdf.h / 2
+    if picture:
+        width, height = photos.size(picture)
+        scale = PHOTO_BOX / max(width, height)
+        top = (pdf.h - height * scale) / 2
+        pdf.image(io.BytesIO(picture), (pdf.w - width * scale) / 2, top, width * scale, height * scale)
+    lines = pdf.multi_cell(0, 7.5, title, align="C", dry_run=True, output="LINES")
+    pdf.set_xy(pdf.l_margin, max(pdf.t_margin, top - 10 - 7.5 * len(lines)))
+    pdf.multi_cell(0, 7.5, title, align="C")
 
 
 if __name__ == "__main__":
     command, site, *rest = sys.argv[1:]
-    if command == "check":  # prints the chosen ids as a list GitHub can hand out to separate machines
-        print(json.dumps([a["id"] for a in _chosen(site, rest[0].split(","))]))
-    elif command == "summarize":
-        from .models import summarize
-        summarize_article(site, fetch_from_web, summarize, *rest)
+    if command == "list":  # prints the ids for GitHub to hand out to separate machines, slowest first
+        articles = _articles(_load(Path(site) / "data" / "articles.json"))
+        print(json.dumps([a["id"] for a in sorted(articles, key=lambda a: a["kind"] != "paper")]))
+    elif command == "write":
+        from .models import write_up
+        write_up_article(site, fetch_from_web, write_up, *rest)
     elif command == "build":
-        chosen_ids, summaries, reader_date, articles_file = rest
-        date.fromisoformat(reader_date)
-        build_digest(site, chosen_ids.split(","), summaries, reader_date, articles_file)
+        build_digest(site, rest[0], fetch_from_web, rest[1])
+    elif command == "remake":
+        remake_digest(site, rest[0].split(","), fetch_from_web)

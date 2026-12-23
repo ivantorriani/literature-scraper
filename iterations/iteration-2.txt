@@ -1,0 +1,51 @@
+Iteration 2
+
+Background and context section
+Every paper and blog we write up should also include a background and context section, at a very high level:
+- Why the problem is important
+- Why they are solving it
+- What market gap there was
+- The justification for solving it
+Remember: the missing background and context is a problem.
+
+Plain-language summaries
+Right now the summaries are full of jargon and technical detail. Write for a layman, so anybody reading can understand the technology:
+- Explain it at a high level first
+- Then go into the specifics
+Ideas for how to do it:
+- Find models that explain things at a higher level
+- Prompt the models we use now to write at a higher level
+- Alternative: train our own model made to explain things at a higher level
+For the future, when we develop this:
+- Explore a lot of options, including prompting and using different models from Hugging Face or elsewhere
+- Don't use any APIs: I don't want to be charged, and I don't like how they use it
+
+Topic text box (separate feature)
+A little text box where I can type what I'm interested in today, to guide the topic (right now there is only computer vision and latest company research).
+- What I list out gets translated into what is searched for
+- Prefer a text box
+- If it's easier without a model, lots of filter buttons instead
+
+Possibly training our own Hugging Face model (summarize academic articles at a higher level)
+Doable; the data is the hard part, not the training. Rough steps:
+1. Pick a small open model, e.g. a small Qwen or Llama (BART and Flan-T5 only read short inputs, and BART already garbled text when we tested it)
+2. Get pairs of papers and plain-language summaries, e.g. the public eLife and PLOS lay-summary datasets (these are biomedical, so we'd likely need AI and computer vision examples too)
+3. Fine-tune with LoRA, a cheap method; a free Colab GPU can handle small models
+4. Test on our own articles, then run it ourselves with no API
+
+Planning decisions so far
+- Run automatically at 7 a.m. every morning, so I don't have to click and wait
+- I type what I want; a model (Qwen is fine) pulls out the keywords and finds matching papers from the sources listed in iteration 1
+- This iteration covers background and context, plain language and the text box; model training is later
+- Each write-up: background and context, then the big idea in plain words, then specifics, within 2 pages
+- Reader: a smart person with no computer science background
+- "No APIs" means no AI or paid services; free public lookups like arXiv's are fine
+- Start the run around 4 a.m. Pacific so the PDF is ready by 7
+- Summarize all 20 with no picking first; I can untick afterwards and remake the PDF
+- I type what I want the night before; it is saved and used until I change it
+- A typed request replaces the two topics with up to 10 matching articles; an empty box gives the usual two
+
+Black and white photography (visual only)
+- Find a large archive of black and white photography
+- In the PDF, before each new article or paper: a blank page with its title and a perfectly square picture centered in the middle
+- On the website: a picture from the same archive in the very middle, with the buttons just above it

@@ -1,0 +1,28 @@
+# Makes the latest PDF again with only the articles the reader kept.
+name: Remake
+run-name: Remake ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "Article ids, separated by commas", required: true }
+      tag: { description: "Leave empty", required: false }
+permissions: { contents: read }
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write }
+    concurrency: { group: save-digest }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements*.txt }
+      - run: pip install -q -r requirements-digest.txt
+      - run: python -m scraper.digest remake site "$IDS"
+        env: { IDS: "${{ inputs.ids }}" }
+      - run: ./.github/save.sh "Remake digest"
+  publish:
+    needs: save
+    permissions: { contents: read, pages: write, id-token: write }
+    uses: ./.github/workflows/publish.yml

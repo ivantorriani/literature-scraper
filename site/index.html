@@ -8,14 +8,31 @@
 </head>
 <body>
 <main>
-  <div class="buttons" id="buttons">
-    <button id="run">Run literature scrape</button>
-    <a class="button" href="archive.html">Archive</a>
+  <div id="top">
+    <div id="above">
+      <div class="buttons">
+        <button id="run">Run literature scrape</button>
+        <a class="button" href="archive.html">Archive</a>
+      </div>
+    </div>
+    <img id="photo" src="photo.jpg" alt="A black and white photograph of a city">
+    <div id="below">
+      <form id="request">
+        <label for="text">What do you want to read about tomorrow?</label>
+        <div>
+          <textarea id="text" rows="2" maxlength="1000" aria-describedby="about-text"></textarea>
+          <button>Save</button>
+        </div>
+        <p id="about-text">Used every morning until you change it. Leave it empty for the usual topics. Anyone can see it.</p>
+      </form>
+      <p id="status" role="status"></p>
+    </div>
   </div>
-  <p id="status" role="status"></p>
   <form id="results" hidden>
+    <h1 id="day"></h1>
+    <p id="note"></p>
     <div id="topics"></div>
-    <button id="make">Make PDF</button>
+    <button id="make">Remake PDF</button>
   </form>
 </main>
 <dialog id="key-dialog">
