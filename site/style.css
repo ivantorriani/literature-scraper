@@ -28,7 +28,11 @@ button:disabled { background: #767676; border-color: #767676; cursor: default; }
 .article input { width: 1.2rem; height: 1.2rem; margin: .2rem 0 0; accent-color: #000; }
 .article label { font-weight: 600; overflow-wrap: anywhere; }
 .article p { margin: .15rem 0 0; font-size: .9rem; color: #444; overflow-wrap: anywhere; }
-#make { position: sticky; bottom: 1rem; display: block; margin: 1.5rem auto 0; }
+#all { padding: .4rem 1rem; background: #fff; color: #000; }
+#all:hover { background: #eee; }
+#all:disabled { color: #767676; }
+#make { display: block; margin: 1.5rem auto 0; }
+#make:enabled { position: sticky; bottom: 1rem; }
 dialog { max-width: 26rem; border: 2px solid #000; padding: 1.5rem; }
 dialog label { font-weight: 600; }
 dialog input { width: 100%; padding: .6rem; margin-bottom: 1rem; border: 1px solid #000; font: inherit; }

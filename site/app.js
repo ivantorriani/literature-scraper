@@ -119,22 +119,24 @@ async function downloadDigest() {
 }
 
 function showArticles({ date, note, topics, chosen: kept, searched_for: terms, failed_sources: failed }) {
-  $("day").textContent = `PDF for ${date}`;
+  $("day").textContent = `Articles for ${date}`;
   $("note").textContent = [
     note,
     terms.length && !note ? `Searched for: ${terms.join(", ")}.` : "",
     failed.length ? `Could not read: ${failed.join(", ")}.` : "",
   ].filter(Boolean).join(" ");
+  // A PDF with everything in it starts with nothing ticked, so picking a few takes only a few clicks.
+  const everything = topics.every((topic) => topic.articles.every((article) => kept.includes(article.id)));
   $("topics").replaceChildren(...topics.map((topic) => {
     const section = document.createElement("section");
     const heading = document.createElement("h2");
     heading.textContent = topic.title;
     section.append(heading);
     if (!topic.articles.length) section.append("Nothing new in the past week.");
-    for (const article of topic.articles) section.append(articleRow(article, kept.includes(article.id)));
+    for (const article of topic.articles) section.append(articleRow(article, !everything && kept.includes(article.id)));
     return section;
   }));
-  $("results").hidden = !topics.some((topic) => topic.articles.length);
+  $("results").hidden = $("choose").hidden = !topics.some((topic) => topic.articles.length);
   updateCount();
 }
 
@@ -153,12 +155,14 @@ function articleRow(article, checked) {
   return row;
 }
 
-const chosen = () => [...document.querySelectorAll(".article input:checked")].map((box) => box.value);
+const boxes = () => [...document.querySelectorAll(".article input")];
+const chosen = () => boxes().filter((box) => box.checked).map((box) => box.value);
 
 function updateCount() {
   const count = chosen().length;
-  $("make").textContent = `Remake PDF (${count})`;
+  $("make").textContent = count ? `Make PDF with ${count} article${count === 1 ? "" : "s"}` : "Make PDF";
   $("make").disabled = !count;
+  $("all").textContent = count === boxes().length ? "Untick all" : "Tick all";
 }
 
 async function whileBusy(work) {
@@ -188,11 +192,18 @@ $("request").addEventListener("submit", async (event) => {
 
 $("results").addEventListener("change", updateCount);
 
+$("all").addEventListener("click", () => {
+  const tick = chosen().length < boxes().length;
+  boxes().forEach((box) => { box.checked = tick; });
+  updateCount();
+});
+
 $("results").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!(await askForKey())) return;
   const ids = chosen().join(",");
-  await whileBusy(() => runJob({ file: "remake.yml", inputs: { ids }, label: "Remaking the PDF." }));
+  $("status").scrollIntoView({ block: "center" }); // progress is shown at the top of the page
+  await whileBusy(() => runJob({ file: "remake.yml", inputs: { ids }, label: "Making a PDF with only the articles you chose. This takes a minute or two." }));
 });
 
 // The public site's own copies: what was asked for, and the latest articles. Neither exists at first.

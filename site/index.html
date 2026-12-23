@@ -12,6 +12,7 @@
     <div id="above">
       <div class="buttons">
         <button id="run">Run literature scrape</button>
+        <a class="button" id="choose" href="#results" hidden>Choose articles</a>
         <a class="button" href="archive.html">Archive</a>
       </div>
     </div>
@@ -30,9 +31,11 @@
   </div>
   <form id="results" hidden>
     <h1 id="day"></h1>
+    <p>Tick the articles you want to read, then make a PDF with only those. It replaces this day's PDF in the Archive. You can come back and choose again.</p>
     <p id="note"></p>
+    <button type="button" id="all"></button>
     <div id="topics"></div>
-    <button id="make">Remake PDF</button>
+    <button id="make">Make PDF</button>
   </form>
 </main>
 <dialog id="key-dialog">

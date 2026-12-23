@@ -1,10 +1,13 @@
 # Every morning: find the day's articles, write them all up, and put them in one PDF.
-# GitHub often starts scheduled jobs late and the write-ups can take two hours, so it starts at 4 to be ready by 7.
+# It takes about an hour and a quarter and should be ready by 7. GitHub starts scheduled jobs late, and sometimes not
+# at all, most of all on the hour. So it starts early, and a second start does the work if the first never came.
 name: Digest
 run-name: Digest ${{ inputs.tag }}
 on:
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "17 3 * * *"
+      timezone: "America/Los_Angeles"
+    - cron: "47 4 * * *"
       timezone: "America/Los_Angeles"
   workflow_dispatch:
     inputs:
@@ -12,7 +15,23 @@ on:
 permissions: { contents: read }
 concurrency: { group: digest }
 jobs:
+  needed:
+    runs-on: ubuntu-latest
+    outputs: { needed: "${{ steps.check.outputs.needed }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - id: check
+        run: |
+          if [ "$EVENT" = schedule ] && [ -f "site/archive/$(TZ=America/Los_Angeles date +%F).pdf" ]; then
+            echo "Today's PDF is already made."
+          else
+            echo "needed=yes" >> "$GITHUB_OUTPUT"
+          fi
+        env: { EVENT: "${{ github.event_name }}" }
   scrape:
+    needs: needed
+    if: ${{ needs.needed.outputs.needed == 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions: { contents: write }
