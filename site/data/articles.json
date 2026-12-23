@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "note": "",
  "searched_for": [],
  "left_out": [],
@@ -10,94 +10,94 @@
    "title": "Computer vision",
    "articles": [
     {
-     "id": "d57c450d8cf1",
-     "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
+     "id": "3e8daf8bc376",
+     "title": "7 Vision Transformer Models Pitfalls That Break Production Deployments",
+     "source": "dev.to",
+     "date": "2026-12-23",
+     "link": "https://dev.to/dorjamie/7-vision-transformer-models-pitfalls-that-break-production-deployments-3kch",
+     "extract": "Why Strong ViT Demos Fail After Deployment A vision prototype can look convincing in a controlled evaluation and still become unreliable the moment it encounters a new lens, seasonal lighting, packaging redesign, or upstream crop change. The gap is rarely caused by one bad layer in the network; it…",
+     "kind": "blog"
+    },
+    {
+     "id": "0ab7125b8b36",
+     "title": "MedTrace: Step-Verifiable Data and Reinforcement Learning for Medical Image Reasoning",
      "source": "Hugging Face Daily Papers",
      "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.36781",
-     "extract": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of…",
+     "link": "https://arxiv.org/abs/2612.36561",
+     "extract": "Reinforcement learning with verifiable rewards (RLVR) has advanced medical vision-language models (Med-VLMs), yet outcome-only supervision leaves intermediate visual reasoning unverified. Reliable diagnosis demands a rigorous clinical trajectory before reaching a conclusion; collapsing this…",
      "kind": "paper"
     },
     {
-     "id": "096e24738568",
-     "title": "Scene-to-Scene Translation in 3D with Video Generative Priors",
+     "id": "1382a42428b9",
+     "title": "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations",
      "source": "arXiv",
      "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.36757v1",
-     "extract": "Scene-to-scene translation seeks to alter a 3D scene's appearance consistently across viewpoints, yet collecting paired multi-view editing data at scale remains a bottleneck. We present S2S3D, a unified framework that pairs an image editor for editing sparse anchor views with a shared video…",
+     "link": "https://arxiv.org/abs/2612.37754v1",
+     "extract": "In an egocentric video, the wearer's motion shapes both the camera trajectory and the visual observations, inherently coupling video, camera, and full-body motion. We present EgoUniVerse, a unified egocentric world model that jointly models video, metric head-camera trajectory, and gravity-aligned…",
      "kind": "paper"
     },
     {
-     "id": "137365db975e",
-     "title": "Vision AI on Edge Systems with MosChip and Renesas",
-     "source": "Medium",
+     "id": "c6569116c674",
+     "title": "Nano Banana 3 for Automatic Annotation",
+     "source": "LearnOpenCV",
      "date": "2026-12-23",
-     "link": "https://medium.com/@moschiptech/vision-ai-on-edge-systems-with-moschip-and-renesas-a44b2317b590?source=rss------computer_vision-5",
-     "extract": "Computer Vision, a term once primarily associated with capabilities like image classification, object detection, image segmentation, etc… Continue reading on Medium »",
+     "link": "https://learnopencv.com/nano-banana-3-automatic-annotation/",
+     "extract": "Use Nano Banana 3 for automatic annotation across six images and six categories. Review masks and export COCO labels in a reproducible Jupyter notebook. The post Nano Banana 3 for Automatic Annotation first appeared on LearnOpenCV .",
      "kind": "blog"
     },
     {
-     "id": "703abd0f96af",
-     "title": "Why a Face Symmetry Test Can Change When You Crop a Selfie",
+     "id": "d201f430dadd",
+     "title": "Vision Transformer Models vs CNNs: Choosing a Backbone for Enterprise Vision",
      "source": "dev.to",
      "date": "2026-12-23",
-     "link": "https://dev.to/river_jiang_670cccce7d97d/why-a-face-symmetry-test-can-change-when-you-crop-a-selfie-ea",
-     "extract": "Take a portrait, add some blank space above the head, and run your face symmetry test again. Should the line through the pupils suddenly look more level? I got 6.84°, 5.14° and 9.09° from the same eye positions with three different canvas sizes. You can reproduce it without a camera or a face…",
+     "link": "https://dev.to/jasperstewart/vision-transformer-models-vs-cnns-choosing-a-backbone-for-enterprise-vision-18hp",
+     "extract": "Choosing Between CNN and Transformer Vision Backbones Architecture debates become less abstract when a model has to meet a service-level objective, survive a new camera installation, and give reviewers evidence they can act on. The best backbone is the one that produces acceptable errors, latency,…",
      "kind": "blog"
     },
     {
-     "id": "7c8d9a62c6a3",
-     "title": "Upgrading to MediaPipe 1.4.0 Without Breaking Production Inference",
-     "source": "dev.to",
-     "date": "2026-12-23",
-     "link": "https://dev.to/techamit95ch/upgrading-to-mediapipe-140-without-breaking-production-inference-5ea",
-     "extract": "Say you are a lead engineer at a fitness-tech startup. Your application relies on MediaPipe’s Pose Landmarker to track user form in real-time. You see the 1.4.0 release, published on 11 December 2026, and decide to upgrade to take advantage of the improved \"Google AI Edge\" optimisations for newer…",
-     "kind": "blog"
-    },
-    {
-     "id": "32170e89aaa4",
-     "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+     "id": "eadd5df2d17a",
+     "title": "Camsistency: Consistent Multi-Trajectory Video Re-Rendering via Training-Free Attention Routing",
      "source": "arXiv",
      "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.37602v1",
-     "extract": "We introduce AlienLab, a benchmark for evaluating whether AI agents can discover new scientific laws through their own experiments. AlienLab consists of 116 ray-traced 3D laboratories built from university-level experiments in physics, chemistry, biology and earth science, with three instances each…",
+     "link": "https://arxiv.org/abs/2612.37715v1",
+     "extract": "Camera-controlled video diffusion models re-render a monocular video of a dynamic scene along a novel camera trajectory. Along multiple trajectories, however, they generate each view independently, and the views are inconsistent in the unobserved regions, those not visible in the input video.…",
      "kind": "paper"
     },
     {
-     "id": "048a29b24135",
-     "title": "Slow Object Detection on Edge Devices: Find the Bottleneck",
+     "id": "f3226e4497d4",
+     "title": "How I packaged 17 YOLO models into standalone Windows exes (and what broke)",
+     "source": "dev.to",
+     "date": "2026-12-23",
+     "link": "https://dev.to/omnivision/how-i-packaged-17-yolo-models-into-standalone-windows-exes-and-what-broke-2fci",
+     "extract": "Everyone who has shipped a YOLO model to a non-developer knows the real bottleneck isn't the model — it's the environment. CUDA version, PyTorch version, Python version. Miss one and the whole thing dies with a stack trace nobody wants to read. I spent the last few months turning 17 detection…",
+     "kind": "blog"
+    },
+    {
+     "id": "ddde3444c9df",
+     "title": "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
+     "source": "Hugging Face Daily Papers",
+     "date": "2026-12-22",
+     "link": "https://arxiv.org/abs/2612.36271",
+     "extract": "Universal feature upsamplers recover high-resolution (HR) features from arbitrary vision foundation models (VFMs), which is done by aggregating low-resolution (LR) features with a predicted kernel. Here, the kernel alone determines how LR features are aggregated, making it a key component in…",
+     "kind": "paper"
+    },
+    {
+     "id": "17e9ee4b020c",
+     "title": "MORSE: Moving-Object Segmentation and Metric Localization via Radar-Visual Bundle Adjustment",
+     "source": "arXiv",
+     "date": "2026-12-22",
+     "link": "https://arxiv.org/abs/2612.37628v1",
+     "extract": "In this work we propose MORSE, a real-time pipeline for simultaneous moving object segmentation (MOS), ego motion estimation and mapping that utilizes radar, stereo images and an optional IMU. Radar Doppler measures metric ego velocity independently of vision, so ego motion and object velocities…",
+     "kind": "paper"
+    },
+    {
+     "id": "18d6e81d8723",
+     "title": "Ultralytics YOLO License for University Research Projects",
      "source": "Ultralytics",
      "date": "2026-12-22",
-     "link": "https://www.ultralytics.com/blog/why-object-detection-slow-edge-device",
-     "extract": "Find out why object detection is slow on your edge device. Time video reading, preprocessing, inference and postprocessing, then check tracking and output.",
+     "link": "https://www.ultralytics.com/blog/yolo-license-university-industry-research",
+     "extract": "Ultralytics YOLO licensing for university and industry research: what our licensing page, Enterprise terms and R&D terms say, quoted word for word.",
      "kind": "blog"
-    },
-    {
-     "id": "f1a29fd1aade",
-     "title": "Detection, Classification and Re-Identification: A Terminology Primer for Pet Vision",
-     "source": "dev.to",
-     "date": "2026-12-23",
-     "link": "https://dev.to/videostrong_liu_df527f3bb/detection-classification-and-re-identification-a-terminology-primer-for-pet-vision-1p5p",
-     "extract": "Why Three Words Collide in Pet Vision Conversations A product brief lands on a shared drive with one sentence about the camera recognizing the household cat. The hardware engineer reads it as a detection request and pictures a box drawn around the animal. The app developer reads it as…",
-     "kind": "blog"
-    },
-    {
-     "id": "1e74d81abc36",
-     "title": "VOVR: Effective Vision-Only Video Restoration",
-     "source": "arXiv",
-     "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.37737v1",
-     "extract": "Most existing generative video super-resolution (VSR) or video restoration (VR) methods are adapted from text-to-image (T2I) or text-to-video (T2V) diffusion models pretrained on large-scale text-visual data. However, these models often suffer from issues of temporal consistency (e.g., T2I-based…",
-     "kind": "paper"
-    },
-    {
-     "id": "abc7565f7878",
-     "title": "Frontier Models are Strong Closed-Loop Drivers",
-     "source": "arXiv",
-     "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.37685v1",
-     "extract": "Recent advances in frontier vision-language models (VLMs) have demonstrated their potential for embodied decision-making, yet their capabilities in closed-loop driving remain largely unexplored. In this work, we systematically evaluate frontier generalist VLMs such as GPT-6.2-Astra and Claude Fable…",
-     "kind": "paper"
     }
    ]
   },
@@ -106,93 +106,93 @@
    "title": "Latest company research",
    "articles": [
     {
-     "id": "75dfc21c480b",
-     "title": "An update on OpenAI’s approach to safety cases",
+     "id": "e58c1cee8662",
+     "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
      "source": "OpenAI",
-     "date": "2026-12-22",
-     "link": "https://openai.com/index/openai-safety-cases-update",
-     "extract": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+     "date": "2026-12-21",
+     "link": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+     "extract": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
      "kind": "blog"
     },
     {
-     "id": "6bdb180cd9ce",
-     "title": "Will Claude discover dark matter? No, but it can help (a lot)",
-     "source": "Anthropic Research",
-     "date": "2026-12-22",
-     "link": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
-     "extract": "In this guest post, Ben Safdi, a theoretical particle physics professor at UC Berkeley who focuses on understanding the microscopic nature of dark matter, shares how he and his collaborators are using Claude to accelerate the process of discovering dark matter by developing the Cal Axion LC (CAL)…",
-     "kind": "blog"
-    },
-    {
-     "id": "9d9f90dab0b6",
-     "title": "Bringing real-time security oversight to AI agents",
-     "source": "Google DeepMind",
-     "date": "2026-12-22",
-     "link": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-     "extract": "An early assessment of Google DeepMind’s built-in security oversight agent.",
-     "kind": "blog"
-    },
-    {
-     "id": "1d07ddea6532",
-     "title": "It Takes Two to Match: Co-Evolving Generative Retriever with Reinforcement Learning",
-     "source": "Apple Machine Learning",
-     "date": "2026-12-22",
-     "link": "https://machinelearning.apple.com/research/co-evolving-generative-retriever",
-     "extract": "Retrieval is the first stage of modern search and advertising systems, selecting a candidate set from a large item universe for downstream ranking and auction. Recent work increasingly leverages LLMs to improve retrieval through query expansion, data synthesis, and retrieval-feedback training.…",
-     "kind": "blog"
-    },
-    {
-     "id": "58ea983629a7",
-     "title": "Embedding-free topic discovery in Google Shopping",
+     "id": "0b3614fe8a5d",
+     "title": "Mathematical proof discovery with Gemini",
      "source": "Google Research",
-     "date": "2026-12-22",
-     "link": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/",
-     "extract": "Machine Intelligence",
+     "date": "2026-12-18",
+     "link": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+     "extract": "Algorithms & Theory",
      "kind": "blog"
     },
     {
-     "id": "229bae24ebcf",
-     "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+     "id": "5564a202199d",
+     "title": "Scaling Laws for Speech-Only Language Models",
+     "source": "Apple Machine Learning",
+     "date": "2026-12-18",
+     "link": "https://machinelearning.apple.com/research/scaling-laws-speech-models",
+     "extract": "Recent unified speech tokenisers are designed to capture paralinguistic and acoustic cues alongside linguistic content, allowing speech-only language models (spoken LMs) to model not only what is said but also how it is spoken, without text supervision. Yet when one next-token objective must…",
+     "kind": "blog"
+    },
+    {
+     "id": "819b11830a5d",
+     "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
      "source": "OpenAI",
-     "date": "2026-12-22",
-     "link": "https://openai.com/index/chatgpt-financial-services-updates",
-     "extract": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+     "date": "2026-12-18",
+     "link": "https://openai.com/index/human-oversight-of-ai-research",
+     "extract": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
      "kind": "blog"
     },
     {
-     "id": "84c5472bf3ff",
-     "title": "Sharing our current approach to aligning Claude",
+     "id": "2ec1b5dfdc3b",
+     "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+     "source": "Hugging Face",
+     "date": "2026-12-18",
+     "link": "https://huggingface.co/blog/qwen4-harness-adapters",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "c05138ec4d6e",
+     "title": "Progress on FlashProve: New features and improved efficiency",
      "source": "Anthropic Research",
-     "date": "2026-12-21",
-     "link": "https://www.anthropic.com/research/aligning-claude",
-     "extract": "We’re publishing two technical reports on our process for alignment. One provides an overview of our alignment training methods, and the other describes our alignment evaluations.",
+     "date": "2026-12-17",
+     "link": "https://www.anthropic.com/research/progress-on-flashprove",
+     "extract": "FlashProve is our open-source research prototype for proving that an AI provider's replies are consistent with the model it committed to. This release adds a faster prover, longer contexts, architecture hiding, and steps toward floating-point proofs.",
      "kind": "blog"
     },
     {
-     "id": "acb0a8bb56e3",
-     "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+     "id": "5505fd392f5a",
+     "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+     "source": "Google Research",
+     "date": "2026-12-18",
+     "link": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+     "extract": "Health & Bioscience",
+     "kind": "blog"
+    },
+    {
+     "id": "5f6ee648e939",
+     "title": "Ground Agents in Business Context with NVIDIA Auto-Ontology",
+     "source": "NVIDIA",
+     "date": "2026-12-17",
+     "link": "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/",
+     "extract": "An analytics agent can combine data from finance, sales, and operations and still misjudge whether your business is on track to meet its goals. It needs the...",
+     "kind": "blog"
+    },
+    {
+     "id": "db2564c13285",
+     "title": "From better models to faster inference with Etched",
      "source": "OpenAI",
-     "date": "2026-12-21",
-     "link": "https://openai.com/index/introducing-gpt-6-2-cyber",
-     "extract": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+     "date": "2026-12-18",
+     "link": "https://openai.com/index/faster-inference-with-etched",
+     "extract": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
      "kind": "blog"
     },
     {
-     "id": "bb562db4a670",
-     "title": "How AI is changing AI research",
-     "source": "Anthropic Research",
-     "date": "2026-12-21",
-     "link": "https://www.anthropic.com/research/ai-changing-ai-research",
-     "extract": "We share new data on how research work is changing at Anthropic. Humans increasingly act as managers of AI agents, and no area of our research is fully automated.",
-     "kind": "blog"
-    },
-    {
-     "id": "539f352dbafd",
-     "title": "GPT-Ada helps physicists make progress on decades-old problems",
-     "source": "OpenAI",
-     "date": "2026-12-21",
-     "link": "https://openai.com/index/gpt-ada-physics",
-     "extract": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+     "id": "9601ece5235c",
+     "title": "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search",
+     "source": "Apple Machine Learning",
+     "date": "2026-12-17",
+     "link": "https://machinelearning.apple.com/research/relevance-gated-personalization",
+     "extract": "Music search queries are often ambiguous: “red” could be a song, an album, or an artist, depending on the user’s intent. We present a relevance-gated personalization mechanism for Apple Music search. A lightweight user embedding, mean-pooled from the item embeddings in each user’s history, requires…",
      "kind": "blog"
     }
    ]
