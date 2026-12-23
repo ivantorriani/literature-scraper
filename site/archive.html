@@ -14,21 +14,80 @@
   <p><a href="./">Back</a></p>
 </main>
 <script type="module">
-const status = document.getElementById("status");
+const $ = (id) => document.getElementById(id);
+const make = (tag, properties, ...children) => {
+  const element = Object.assign(document.createElement(tag), properties);
+  element.append(...children);
+  return element;
+};
+const count = (number) => `${number} article${number === 1 ? "" : "s"}`;
+
+// A day's PDF, with a dropdown to leave articles out of it.
+function dayRow(day) {
+  const boxes = day.titles.map((_, i) => make("input", { type: "checkbox", id: `${day.date}-${i}`, checked: true }));
+  const all = make("button", { type: "button", className: "small" });
+  const shorten = make("button", {});
+  const progress = make("p", { role: "status" });
+  const form = make("form", {}, all,
+    ...boxes.map((box, i) => make("div", { className: "article" }, box, make("label", { htmlFor: box.id }, day.titles[i]))),
+    shorten, progress);
+
+  const kept = () => boxes.flatMap((box, i) => (box.checked ? [i] : []));
+  const update = () => {
+    const number = kept().length;
+    all.textContent = number ? "Untick all" : "Tick all";
+    shorten.textContent = number && number < boxes.length ? `Shorten PDF to ${count(number)}` : "Shorten PDF";
+    shorten.disabled = !number || number === boxes.length;
+  };
+  update();
+  form.addEventListener("change", update);
+  all.addEventListener("click", () => {
+    const tick = !kept().length;
+    boxes.forEach((box) => { box.checked = tick; });
+    update();
+  });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const articles = kept();
+    shorten.disabled = true;
+    progress.textContent = "Shortening the PDF.";
+    try {
+      const file = await shortened(day, articles);
+      make("a", { href: URL.createObjectURL(file), download: `digest-${day.date}-${articles.length}-of-${boxes.length}.pdf` }).click();
+      progress.textContent = `Your PDF with ${count(articles.length)} has downloaded.`;
+    } catch (error) {
+      console.error(error);
+      progress.textContent = "The PDF could not be shortened. Refresh the page and try again.";
+    }
+    update();
+  });
+  return make("li", {}, make("a", { href: `archive/${day.file}` }, day.date), ` ${count(boxes.length)}`,
+    make("details", {}, make("summary", {}, "Choose articles"), form));
+}
+
+// Copy only the pages of the articles to keep. This happens in the browser, and the PDF in the Archive stays whole.
+async function shortened(day, articles) {
+  const { PDFDocument } = await import("./pdf-lib/pdf-lib-1.17.1.js");
+  const response = await fetch(`archive/${day.file}`, { cache: "no-store" });
+  if (!response.ok) throw new Error(`The PDF could not be loaded (${response.status}).`);
+  const whole = await PDFDocument.load(await response.arrayBuffer());
+  const short = await PDFDocument.create();
+  short.setTitle(`Digest ${day.date}`);
+  const pages = articles.flatMap((i) => {
+    const start = day.starts[i], end = day.starts[i + 1] ?? whole.getPageCount() + 1;
+    return Array.from({ length: end - start }, (_, n) => start - 1 + n);
+  });
+  for (const page of await short.copyPages(whole, pages)) short.addPage(page);
+  return new Blob([await short.save()], { type: "application/pdf" });
+}
+
 try {
   const response = await fetch("archive/index.json", { cache: "no-store" });
   const days = response.status === 404 ? [] : await response.json();
-  if (!days.length) status.textContent = "No PDFs yet.";
-  for (const day of days) {
-    const link = document.createElement("a");
-    link.href = `archive/${day.file}`;
-    link.textContent = day.date;
-    const item = document.createElement("li");
-    item.append(link, ` ${day.titles.length} article${day.titles.length === 1 ? "" : "s"}`);
-    document.getElementById("days").append(item);
-  }
+  if (!days.length) $("status").textContent = "No PDFs yet.";
+  $("days").append(...days.map(dayRow));
 } catch {
-  status.textContent = "The archive could not be loaded. Refresh to try again.";
+  $("status").textContent = "The archive could not be loaded. Refresh to try again.";
 }
 </script>
 </body>

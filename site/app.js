@@ -104,77 +104,37 @@ async function jobEnd(job) {
 // What to do with the result of each kind of job.
 const FINISH = {
   "digest.yml": downloadDigest,
-  "remake.yml": downloadDigest,
   "request.yml": async () => say("Saved. The next morning's PDF will use it."),
 };
 
 async function downloadDigest() {
   const digest = await (await savedFile("data/digest.json")).json();
   const { date } = digest;
-  showArticles(digest);
+  showNote(digest);
   const pdf = await (await savedFile(`archive/${date}.pdf`)).blob();
   const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(pdf), download: `digest-${date}.pdf` });
   link.click();
   say("Your PDF has downloaded. It will be in the Archive in a minute or two.");
 }
 
-function showArticles({ date, note, topics, chosen: kept, searched_for: terms, failed_sources: failed }) {
-  $("day").textContent = `Articles for ${date}`;
+// Anything the reader should know about the latest PDF.
+function showNote({ note, searched_for: terms, failed_sources: failed }) {
   $("note").textContent = [
     note,
     terms.length && !note ? `Searched for: ${terms.join(", ")}.` : "",
     failed.length ? `Could not read: ${failed.join(", ")}.` : "",
   ].filter(Boolean).join(" ");
-  // A PDF with everything in it starts with nothing ticked, so picking a few takes only a few clicks.
-  const everything = topics.every((topic) => topic.articles.every((article) => kept.includes(article.id)));
-  $("topics").replaceChildren(...topics.map((topic) => {
-    const section = document.createElement("section");
-    const heading = document.createElement("h2");
-    heading.textContent = topic.title;
-    section.append(heading);
-    if (!topic.articles.length) section.append("Nothing new in the past week.");
-    for (const article of topic.articles) section.append(articleRow(article, !everything && kept.includes(article.id)));
-    return section;
-  }));
-  $("results").hidden = $("choose").hidden = !topics.some((topic) => topic.articles.length);
-  updateCount();
-}
-
-function articleRow(article, checked) {
-  const row = document.createElement("div");
-  row.className = "article";
-  const box = Object.assign(document.createElement("input"), { type: "checkbox", id: article.id, value: article.id, checked });
-  const label = Object.assign(document.createElement("label"), { htmlFor: article.id, textContent: article.title });
-  const about = document.createElement("p");
-  const link = Object.assign(document.createElement("a"), { href: article.link, target: "_blank", rel: "noopener", textContent: "Open" });
-  about.append(`${article.source} · ${article.date} · `, link);
-  const extract = Object.assign(document.createElement("p"), { textContent: article.extract });
-  const text = document.createElement("div");
-  text.append(label, about, extract);
-  row.append(box, text);
-  return row;
-}
-
-const boxes = () => [...document.querySelectorAll(".article input")];
-const chosen = () => boxes().filter((box) => box.checked).map((box) => box.value);
-
-function updateCount() {
-  const count = chosen().length;
-  $("make").textContent = count ? `Make PDF with ${count} article${count === 1 ? "" : "s"}` : "Make PDF";
-  $("make").disabled = !count;
-  $("all").textContent = count === boxes().length ? "Untick all" : "Tick all";
 }
 
 async function whileBusy(work) {
-  const controls = () => document.querySelectorAll("main button, .article input");
-  controls().forEach((c) => { c.disabled = true; });
+  const controls = document.querySelectorAll("main button");
+  controls.forEach((c) => { c.disabled = true; });
   try {
     await work();
   } catch (error) {
     say(error instanceof TypeError ? "Could not reach GitHub. Check your connection and try again." : error.message);
   } finally {
-    controls().forEach((c) => { c.disabled = false; });
-    updateCount();
+    controls.forEach((c) => { c.disabled = false; });
   }
 }
 
@@ -190,23 +150,7 @@ $("request").addEventListener("submit", async (event) => {
   await whileBusy(() => runJob({ file: "request.yml", inputs: { text: $("text").value.trim() }, label: "Saving your request." }));
 });
 
-$("results").addEventListener("change", updateCount);
-
-$("all").addEventListener("click", () => {
-  const tick = chosen().length < boxes().length;
-  boxes().forEach((box) => { box.checked = tick; });
-  updateCount();
-});
-
-$("results").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!(await askForKey())) return;
-  const ids = chosen().join(",");
-  $("status").scrollIntoView({ block: "center" }); // progress is shown at the top of the page
-  await whileBusy(() => runJob({ file: "remake.yml", inputs: { ids }, label: "Making a PDF with only the articles you chose. This takes a minute or two." }));
-});
-
-// The public site's own copies: what was asked for, and the latest articles. Neither exists at first.
+// The public site's own copies: what was asked for, and the latest PDF's notes. Neither exists at first.
 async function publicFile(path) {
   const response = await fetch(path, { cache: "no-store" });
   return response.ok ? response.json() : null;
@@ -217,9 +161,9 @@ $("photo").addEventListener("error", () => { $("photo").style.visibility = "hidd
 try {
   const [request, digest] = await Promise.all([publicFile("data/request.json"), publicFile("data/digest.json")]);
   if (request) $("text").value = request.text;
-  if (digest) showArticles(digest);
+  if (digest) showNote(digest);
 } catch {
-  say("The latest articles could not be loaded. Refresh to try again.");
+  say("Your saved request could not be loaded. Refresh to try again.");
 }
 
 const unfinished = JSON.parse(localStorage.getItem(JOB));

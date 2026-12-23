@@ -24,15 +24,13 @@ button:hover, .button:hover { background: #333; }
 button:disabled { background: #767676; border-color: #767676; cursor: default; }
 :focus-visible { outline: 3px solid #06f; outline-offset: 2px; }
 #status { min-height: 1.5rem; text-align: center; }
-.article { display: grid; grid-template-columns: auto 1fr; gap: .75rem; padding: .75rem 0; border-top: 1px solid #ddd; }
-.article input { width: 1.2rem; height: 1.2rem; margin: .2rem 0 0; accent-color: #000; }
-.article label { font-weight: 600; overflow-wrap: anywhere; }
-.article p { margin: .15rem 0 0; font-size: .9rem; color: #444; overflow-wrap: anywhere; }
-#all { padding: .4rem 1rem; background: #fff; color: #000; }
-#all:hover { background: #eee; }
-#all:disabled { color: #767676; }
-#make { display: block; margin: 1.5rem auto 0; }
-#make:enabled { position: sticky; bottom: 1rem; }
+#note { text-align: center; font-size: .9rem; color: #444; }
+summary { width: fit-content; margin-top: .4rem; cursor: pointer; text-decoration: underline; }
+details form { padding: .75rem 0; }
+.article { display: grid; grid-template-columns: auto 1fr; gap: .75rem; padding: .6rem 0; }
+.article input { width: 1.2rem; height: 1.2rem; margin: .15rem 0 0; accent-color: #000; }
+.article label { overflow-wrap: anywhere; }
+.small { padding: .4rem 1rem; }
 dialog { max-width: 26rem; border: 2px solid #000; padding: 1.5rem; }
 dialog label { font-weight: 600; }
 dialog input { width: 100%; padding: .6rem; margin-bottom: 1rem; border: 1px solid #000; font: inherit; }

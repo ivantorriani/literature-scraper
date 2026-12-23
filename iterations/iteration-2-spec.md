@@ -27,7 +27,7 @@ Every morning a Digest is already waiting. Each article starts with background a
 10. As the reader, I want the run to start by itself, so that I never have to click and wait.
 11. As the reader, I want the Digest ready by 7 a.m. Pacific, so that I can read it in the morning.
 12. As the reader, I want all the day's articles summarized without picking first, so that nothing waits on me.
-13. As the reader, I want a button that lets me choose which articles to read and makes a PDF with only those, so that the PDF is shorter.
+13. As the reader, I want a dropdown next to each PDF in the Archive where I untick articles and shorten that PDF, so that I keep only what I want to read.
 14. As the reader, I want the Digest saved to the Archive, so that I can come back to it.
 15. As the reader, I want to still be able to run it by hand, so that a missed morning can be recovered. **(assumed)**
 
@@ -52,7 +52,7 @@ Every morning a Digest is already waiting. Each article starts with background a
 - **Background and context:** drawn first from the article itself. The paper model already has a research context field, which is currently cut off; keep it. A retrieval step adds related public sources, such as the authors' own announcement and cited work. If nothing supports a point, leave it out. Sentences with numbers that the notes don't contain are dropped.
 - **Copyright:** text fetched for context is used and discarded, never stored, as with articles today.
 - **Schedule:** one daily run that starts at 3:17 a.m. Pacific, following daylight saving, with a second start at 4:47 that only does the work if the first never came. It scrapes, summarizes everything and builds the Digest. This replaces the earlier "no schedule" decision.
-- **Remaking:** the run keeps its summaries, so choosing articles only rebuilds the PDF. "Choose articles" leads to the list, which starts with nothing ticked. The shorter PDF replaces that day's PDF, and the other articles can be brought back.
+- **Shortening:** the browser cuts the unticked articles' pages out of the PDF and downloads the result. Nothing is generated again, no job runs, and the PDF in the Archive stays whole. The Archive's index holds the page each article starts on.
 - **Saved request:** the site starts a small job that saves the request in the repo, so the browser key needs no new permission. **(assumed)** The repo is public, so the request is visible to anyone.
 - **Matching a request:** a local Qwen model pulls keywords from the request, and those filter and rank the articles from all the sources listed in iteration 1, including the ones no Topic uses. arXiv is searched in every field. If nothing matches, the usual two Topics are shown with a note.
 - **Photographs:** black and white city photographs from anywhere in the world, taken from Wikimedia Commons, public domain or CC0 only. **(assumed)** They are not cropped to a square. No picture repeats within a Digest.
@@ -61,7 +61,7 @@ Every morning a Digest is already waiting. Each article starts with background a
 
 - Good tests check what comes out, such as the article list or the Digest, and not how the code gets there.
 - **Seam (existing):** run each job from its starting command with the outside world replaced: saved source and photo responses, a fixed clock and stand-in models.
-- Cases to cover: a request and an empty box, a request with few matches, write-up section order and 2-page limit, a photo page before every article, a photo source that is down (the Digest is still made), rebuilding after unticking, and no fetched article text saved.
+- Cases to cover: a request and an empty box, a request with few matches, write-up section order and 2-page limit, a photo page before every article, a photo source that is down (the Digest is still made), the page each article starts on, and no fetched article text saved.
 - Plain language and truthfulness are judged by reading real output, not by automated tests.
 
 ## Out of Scope

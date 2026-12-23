@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
+      # Browsers keep old copies of these files for 10 minutes. A new address after every change makes them load the new ones.
+      - run: sed -i -E "s/\"(app\.js|style\.css)\"/\"\1?v=$(git rev-parse --short HEAD)\"/" site/*.html
       - uses: actions/upload-pages-artifact@v5
         with: { path: site }
       - uses: actions/deploy-pages@v5

@@ -1,6 +1,6 @@
 """The digest job: write up every article, then put them in one PDF in the Archive.
 
-The write-ups are kept in data/digest.json, so the PDF can be remade with fewer articles in a minute.
+archive/index.json holds the page each article starts on, so the Archive can cut articles out of the PDF in the browser.
 """
 import io
 import json
@@ -77,32 +77,16 @@ def build_digest(root, folder, fetch, articles=None):
         _save(used_file, list(dict.fromkeys(used + [address for address, _ in found])))
     for article, (address, _) in zip(chosen, found[1:]):
         article["photo"] = address
-    digest["chosen"] = [article["id"] for article in chosen]
-    _finish(root, digest, dict(found))
-
-
-def remake_digest(root, ids, fetch):
-    """Make the latest PDF again with only the articles in `ids`."""
-    digest = _load(Path(root) / "data" / "digest.json")
-    if not ids or not set(ids) <= {article["id"] for article in _articles(digest)}:
-        raise ValueError("Those articles are not in the latest PDF. Reload the page and choose again.")
-    digest["chosen"] = ids
-    addresses = [a["photo"] for a in _articles(digest) if a["id"] in ids and a.get("photo")]
-    _finish(root, digest, {address: photos.load(fetch, address) for address in addresses})
-
-
-def _finish(root, digest, pictures):
-    """Save the PDF, list it in archive/index.json, and save digest.json."""
-    today, chosen = digest["date"], [a for a in _articles(digest) if a["id"] in digest["chosen"]]
     archive = Path(root) / "archive"
     archive.mkdir(parents=True, exist_ok=True)
-    _write_pdf(archive / f"{today}.pdf", chosen, pictures, today)
+    today = digest["date"]
+    starts = _write_pdf(archive / f"{today}.pdf", chosen, dict(found), today)
     index_file = archive / "index.json"
     index = [entry for entry in _load(index_file) if entry["date"] != today] if index_file.exists() else []
-    index.append({"date": today, "file": f"{today}.pdf", "titles": [a["title"] for a in chosen]})
+    index.append({"date": today, "file": f"{today}.pdf", "titles": [a["title"] for a in chosen], "starts": starts})
     index.sort(key=lambda entry: entry["date"], reverse=True)
     _save(index_file, index)
-    _save(Path(root) / "data" / "digest.json", digest)
+    _save(data / "digest.json", digest)
 
 
 def _load(path):
@@ -216,6 +200,7 @@ def _limit(paragraphs, most):
 
 
 def _write_pdf(path, articles, pictures, today):
+    """Write the PDF and return the page each article starts on, counting from 1."""
     pdf = FPDF(format="A4")
     pdf.set_margins(22, 20)
     pdf.set_auto_page_break(True, 18)
@@ -228,7 +213,9 @@ def _write_pdf(path, articles, pictures, today):
         pdf.multi_cell(0, height, text, align="L", new_x="LMARGIN", new_y="NEXT", **more)
         pdf.ln(gap)
 
+    starts = []
     for article in articles:
+        starts.append(pdf.page_no() + 1)
         _photo_page(pdf, article["title"], pictures.get(article.get("photo")))
         pdf.add_page()
         write(article["title"], 15, 7, "B", 2)
@@ -244,6 +231,7 @@ def _write_pdf(path, articles, pictures, today):
                     write(paragraph, 10, 5.4, gap=2)
                 pdf.ln(1.5)
     pdf.output(path)
+    return starts
 
 
 def _photo_page(pdf, title, picture):
@@ -271,5 +259,3 @@ if __name__ == "__main__":
         write_up_article(site, fetch_from_web, write_up, *rest)
     elif command == "build":
         build_digest(site, rest[0], fetch_from_web, rest[1])
-    elif command == "remake":
-        remake_digest(site, rest[0].split(","), fetch_from_web)

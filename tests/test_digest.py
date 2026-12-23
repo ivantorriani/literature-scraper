@@ -8,7 +8,7 @@ import pytest
 from PIL import Image
 from pypdf import PdfReader
 
-from scraper.digest import build_digest, remake_digest, write_up_article
+from scraper.digest import build_digest, write_up_article
 
 TODAY = "2026-12-22"
 SENTENCE = "Zebra crossings confuse the detector in heavy rain. "
@@ -162,24 +162,13 @@ def test_archive_lists_days_newest_first(site):
     assert index[0]["file"] == "2026-12-22.pdf" and index[0]["titles"] == ["Article number 1"]
 
 
-def test_remaking_leaves_out_articles_without_writing_anything_up_again(site):
-    make_digest(site, fetch, fake_model)
-    before = photo_sizes(pdf(site))
-    remake_digest(site, ["id1", "id3"], fetch)
-    words = text(pdf(site))
-    assert "Article number 1" in words and "Article number 3" in words and "Article number 2" not in words
-    assert photo_sizes(pdf(site)) == [before[0], before[2]]
-    index = json.loads((site / "archive" / "index.json").read_text())
-    assert len(index) == 1 and index[0]["titles"] == ["Article number 1", "Article number 3"]
-    remake_digest(site, ["id2"], fetch)  # an article that was left out can come back
-    assert "Article number 2" in text(pdf(site))
-
-
-def test_remaking_with_unknown_articles_is_refused(site):
-    make_digest(site, fetch, fake_model)
-    for ids in (["nope"], []):
-        with pytest.raises(ValueError):
-            remake_digest(site, ids, fetch)
+def test_the_archive_knows_the_page_each_article_starts_on(site):
+    make_digest(site, fetch, long_model)
+    [entry] = json.loads((site / "archive" / "index.json").read_text())
+    pages = pdf(site).pages
+    assert entry["starts"][0] == 1 and len(entry["starts"]) == 3
+    for title, start in zip(entry["titles"], entry["starts"]):
+        assert " ".join(pages[start - 1].extract_text().split()) == title  # its photo page
 
 
 def test_the_model_is_given_the_pages_and_papers_an_article_refers_to(site):
