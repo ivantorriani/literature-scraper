@@ -24,11 +24,6 @@ figcaption { position: absolute; top: 100%; left: 0; margin-top: .35rem; font: 1
 #grid label:has(:disabled) { cursor: default; }
 #grid label:has(:focus-visible) { outline: 3px solid #06f; outline-offset: 2px; }
 #grid input { position: absolute; opacity: 0; pointer-events: none; }
-#picked { display: flex; gap: .75rem; align-items: center; justify-content: center; margin-top: 1.5rem; }
-#picked button { padding: .5rem 1.25rem; }
-.light { background: #fff; color: #000; }
-.light:hover { background: #eee; }
-.light:disabled { background: #fff; color: #767676; }
 a { color: #000; }
 h1, h2 { line-height: 1.2; }
 .buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }

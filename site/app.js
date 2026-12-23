@@ -2,7 +2,9 @@ const REPO = "ivantorriani/literature-scraper";
 const API = `https://api.github.com/repos/${REPO}`;
 const KEY = "literature-scraper-key";
 const JOB = "literature-scraper-job";
+const PICKED = "literature-scraper-picked"; // topics that are picked but not known to be saved yet
 const CHECK_EVERY = 5000;
+const SETTLE = 1500; // after the last click, so that several clicks are saved together
 
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $("status").textContent = text; };
@@ -20,7 +22,7 @@ async function github(path, options = {}) {
   });
   if (response.status === 401 || response.status === 403) {
     localStorage.removeItem(KEY);
-    throw new Error("GitHub refused the key. Press the button again to enter a new one.");
+    throw new Error("GitHub refused the key. Click a topic to enter a new one.");
   }
   if (!response.ok) {
     const error = new Error(`GitHub answered with an error (${response.status}). Try again in a minute.`);
@@ -45,108 +47,91 @@ function askForKey() {
   });
 }
 
-// Start a job on GitHub, then follow it to the end.
+// Start the job on GitHub that saves the topics, then follow it to the end.
 // The job is remembered in this browser, so a reloaded or reopened page can pick it up again.
-async function runJob(job) {
-  job = { ...job, tag: crypto.randomUUID(), started: Date.now() };
-  await github(`/actions/workflows/${job.file}/dispatches`, {
+async function runJob(topics) {
+  const job = { topics, tag: crypto.randomUUID(), started: Date.now() };
+  await github("/actions/workflows/request.yml/dispatches", {
     method: "POST",
-    body: JSON.stringify({ ref: "main", inputs: { ...job.inputs, tag: job.tag } }),
+    keepalive: true, // finishes even if the page is being closed
+    body: JSON.stringify({ ref: "main", inputs: { topics, tag: job.tag } }),
   });
   localStorage.setItem(JOB, JSON.stringify(job));
-  await followJob(job);
+  return followJob(job);
 }
 
+// Whether the job worked.
 async function followJob(job) {
   const finished = await jobEnd(job);
   localStorage.removeItem(JOB);
-  if (finished === "cancelled") throw new Error("The job was stopped on GitHub before it finished.");
-  if (finished !== "success") throw new Error("The job failed on GitHub. Open the repo's Actions tab to see why.");
-  saved = job.inputs.topics;
-  say("Saved. The next morning's PDF will be about these topics.");
+  if (finished === "success") saved = job.topics;
+  return finished === "success";
 }
 
 // Losing the connection, as when the computer sleeps, doesn't stop the job, so keep checking until it's back.
 async function jobEnd(job) {
-  let answered = Date.now();
   for (;;) {
-    const minutes = Math.floor((Date.now() - job.started) / 60000);
-    const offline = Date.now() - answered > 4 * CHECK_EVERY;
-    say(`${job.label}${minutes ? ` ${minutes} min so far.` : ""}${offline ? " No connection right now, but the job is still running on GitHub." : ""}`);
     await wait(CHECK_EVERY);
     let runs;
     try {
-      const answer = await github(`/actions/workflows/${job.file}/runs?event=workflow_dispatch&per_page=30`);
+      const answer = await github("/actions/workflows/request.yml/runs?event=workflow_dispatch&per_page=30");
       runs = (await answer.json()).workflow_runs;
     } catch (error) {
       if (error instanceof TypeError || error.passing) continue;
       throw error;
     }
-    answered = Date.now();
     const run = runs.find((r) => r.display_title.includes(job.tag));
-    if (!run && Date.now() - job.started > 5 * 60000) {
-      localStorage.removeItem(JOB);
-      throw new Error("GitHub did not start the job. Try again in a minute.");
-    }
     if (run?.status === "completed") return run.conclusion;
+    if (!run && Date.now() - job.started > 5 * 60000) return "never started";
   }
 }
 
 // A topic that is always included is picked and can't be changed.
-function showTopics(topics, picked) {
+function showTopics(topics) {
   $("grid").replaceChildren(...topics.map(({ id, title, always }) => {
     const cell = document.createElement("label");
-    const box = Object.assign(document.createElement("input"), { type: "checkbox", value: id, checked: always || picked.includes(id) });
-    box.dataset.always = always;
-    cell.append(box, always ? `${title} (always included)` : title);
+    cell.append(Object.assign(document.createElement("input"), { type: "checkbox", value: id, disabled: always }),
+      always ? `${title} (always included)` : title);
     return cell;
   }));
   $("request").hidden = false;
-  update();
 }
 
 const boxes = () => [...document.querySelectorAll("#grid input")];
-const free = () => boxes().filter((box) => box.dataset.always !== "true");
-const picks = () => boxes().filter((box) => box.checked).map((box) => box.value);
+const picks = () => boxes().filter((box) => box.checked).map((box) => box.value).join();
+const pick = (topics) => boxes().forEach((box) => { box.checked = box.disabled || topics.split(",").includes(box.value); });
 let saved = "";
+let saving = false;
+let settling;
 
-function update() {
-  const count = picks().length;
-  const changed = picks().join() !== saved;
-  $("count").textContent = `${count} topic${count === 1 ? "" : "s"} picked`;
-  boxes().forEach((box) => { box.disabled = box.dataset.always === "true"; });
-  $("clear").disabled = !free().some((box) => box.checked);
-  $("save").disabled = !changed;
-  $("save").textContent = changed ? "Save" : "Saved";
-}
+$("grid").addEventListener("change", async () => {
+  if (!(await askForKey())) return pick(saved);
+  localStorage.setItem(PICKED, picks());
+  clearTimeout(settling);
+  settling = setTimeout(save, SETTLE);
+});
 
-async function whileBusy(work) {
-  const controls = document.querySelectorAll("main button, main input");
-  controls.forEach((c) => { c.disabled = true; });
+addEventListener("pagehide", save);
+
+// Save what is picked, one job at a time. Topics clicked in the meantime are saved right after.
+async function save() {
+  if (saving) return;
+  saving = true;
+  say("");
   try {
-    await work();
+    const unfinished = JSON.parse(localStorage.getItem(JOB));
+    if (unfinished) await followJob(unfinished);
+    for (let failures = 0; (localStorage.getItem(PICKED) ?? saved) !== saved;) {
+      if (await runJob(localStorage.getItem(PICKED))) failures = 0;
+      else if (++failures === 3) throw new Error("GitHub could not save them. Click a topic to try again.");
+    }
+    localStorage.removeItem(PICKED);
   } catch (error) {
-    say(error instanceof TypeError ? "Could not reach GitHub. Check your connection and try again." : error.message);
+    say(`Your topics are not saved. ${error instanceof TypeError ? "Check your connection, then refresh." : error.message}`);
   } finally {
-    controls.forEach((c) => { c.disabled = false; });
-    update();
+    saving = false;
   }
 }
-
-$("request").addEventListener("change", update);
-
-$("clear").addEventListener("click", () => {
-  free().forEach((box) => { box.checked = false; });
-  update();
-});
-
-$("request").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const topics = picks().join();
-  if (!(await askForKey())) return;
-  $("status").scrollIntoView({ block: "center" }); // progress is shown at the top of the page
-  await whileBusy(() => runJob({ file: "request.yml", inputs: { topics }, label: "Saving your topics." }));
-});
 
 // The public site's own copies. There is no digest before the first run.
 async function publicFile(path) {
@@ -156,17 +141,16 @@ async function publicFile(path) {
 
 $("photo").addEventListener("error", () => { $("photo").style.visibility = "hidden"; });
 
-const unfinished = JSON.parse(localStorage.getItem(JOB));
-const resuming = unfinished?.inputs.topics && localStorage.getItem(KEY);
-
 try {
   const [topics, request, digest] = await Promise.all(["topics", "request", "digest"].map((name) => publicFile(`data/${name}.json`)));
-  showTopics(topics, resuming ? unfinished.inputs.topics.split(",") : request.topics);
-  saved = boxes().map((box) => box.value).filter((id) => request.topics.includes(id)).join(); // in the grid's order
-  update();
+  showTopics(topics);
+  pick(request.topics.join());
+  saved = picks();
   if (digest?.failed_sources.length) $("note").textContent = `Could not read: ${digest.failed_sources.join(", ")}.`;
+  if (localStorage.getItem(PICKED) && localStorage.getItem(KEY)) { // the page was closed before they were saved
+    pick(localStorage.getItem(PICKED));
+    save();
+  }
 } catch {
   say("The topics could not be loaded. Refresh to try again.");
 }
-
-if (resuming) whileBusy(() => followJob(unfinished));

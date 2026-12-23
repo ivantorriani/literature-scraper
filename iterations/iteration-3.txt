@@ -26,7 +26,7 @@ The home page now has a grid of topics to pick from instead of "What do you want
   Movies, music and games
 - They are broad on purpose, so every one of them has something new every day
 - First built with 137 narrow topics, such as Number theory. That was too many, and some had little new, so it was cut to the 20 biggest
-- Pick as many as I like. A picked topic turns black. Save keeps the picks, and they are used every morning until I change them
+- Pick as many as I like. A picked topic turns black and is saved by itself. The picks are used every morning until I change them
 - The PDF still has 20 articles. The picked topics share them evenly, and if one has too little new, the others get its places
 - Latest company research is always included, whatever I pick: at least 3 of the 20 articles, with Anthropic, OpenAI, Google DeepMind and Meta first. If the week was quiet it looks back up to a month
 - Computer vision is also picked to begin with
