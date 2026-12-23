@@ -29,7 +29,7 @@ Every morning a Digest is already waiting. Each article starts with background a
 12. As the reader, I want all the day's articles summarized without picking first, so that nothing waits on me.
 13. As the reader, I want a dropdown next to each PDF in the Archive where I untick articles and shorten that PDF, so that I keep only what I want to read.
 14. As the reader, I want the Digest saved to the Archive, so that I can come back to it.
-15. As the reader, I want to still be able to run it by hand, so that a missed morning can be recovered. **(assumed)**
+15. As the reader, I want no Run button on the website, so that I can't start a run by accident. A missed morning can be recovered from GitHub's Actions page.
 
 ### Saying what I want
 16. As the reader, I want a text box where I describe my interests in my own words, so that I can guide the day's articles.
@@ -53,6 +53,7 @@ Every morning a Digest is already waiting. Each article starts with background a
 - **Copyright:** text fetched for context is used and discarded, never stored, as with articles today.
 - **Schedule:** one daily run that starts at 3:17 a.m. Pacific, following daylight saving, with a second start at 4:47 that only does the work if the first never came. It scrapes, summarizes everything and builds the Digest. This replaces the earlier "no schedule" decision.
 - **Shortening:** the browser cuts the unticked articles' pages out of the PDF and downloads the result. Nothing is generated again, no job runs, and the PDF in the Archive stays whole. The Archive's index holds the page each article starts on.
+- **Archive list:** each article shows its title, one sentence about it (the first of its main idea), and on the right a small picture from the article itself if it has one. Only a thumbnail of up to 320 px is kept. Logos, banners and portraits of authors are skipped.
 - **Saved request:** the site starts a small job that saves the request in the repo, so the browser key needs no new permission. **(assumed)** The repo is public, so the request is visible to anyone.
 - **Matching a request:** a local Qwen model pulls keywords from the request, and those filter and rank the articles from all the sources listed in iteration 1, including the ones no Topic uses. arXiv is searched in every field. If nothing matches, the usual two Topics are shown with a note.
 - **Photographs:** black and white city photographs from anywhere in the world, taken from Wikimedia Commons, public domain or CC0 only. **(assumed)** They are not cropped to a square. No picture repeats within a Digest.

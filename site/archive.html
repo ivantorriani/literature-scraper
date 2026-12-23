@@ -22,14 +22,23 @@ const make = (tag, properties, ...children) => {
 };
 const count = (number) => `${number} article${number === 1 ? "" : "s"}`;
 
+// Pressing anywhere in the box ticks or unticks the article.
+function articleBox(box, { title, about, picture }) {
+  const words = make("span", { className: "words" }, make("strong", {}, title));
+  if (about) words.append(make("span", { className: "about" }, about));
+  const article = make("label", { className: "article" }, box, words);
+  if (picture) article.append(make("img", { src: `archive/${picture}`, alt: "", loading: "lazy" }));
+  return article;
+}
+
 // A day's PDF, with a dropdown to leave articles out of it.
 function dayRow(day) {
-  const boxes = day.titles.map((_, i) => make("input", { type: "checkbox", id: `${day.date}-${i}`, checked: true }));
+  const boxes = day.articles.map((_, i) => make("input", { type: "checkbox", id: `${day.date}-${i}`, checked: true }));
   const all = make("button", { type: "button", className: "small" });
   const shorten = make("button", {});
   const progress = make("p", { role: "status" });
   const form = make("form", {}, all,
-    ...boxes.map((box, i) => make("div", { className: "article" }, box, make("label", { htmlFor: box.id }, day.titles[i]))),
+    ...boxes.map((box, i) => articleBox(box, day.articles[i])),
     shorten, progress);
 
   const kept = () => boxes.flatMap((box, i) => (box.checked ? [i] : []));
@@ -48,13 +57,13 @@ function dayRow(day) {
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const articles = kept();
+    const chosen = kept();
     shorten.disabled = true;
     progress.textContent = "Shortening the PDF.";
     try {
-      const file = await shortened(day, articles);
-      make("a", { href: URL.createObjectURL(file), download: `digest-${day.date}-${articles.length}-of-${boxes.length}.pdf` }).click();
-      progress.textContent = `Your PDF with ${count(articles.length)} has downloaded.`;
+      const file = await shortened(day, chosen);
+      make("a", { href: URL.createObjectURL(file), download: `digest-${day.date}-${chosen.length}-of-${boxes.length}.pdf` }).click();
+      progress.textContent = `Your PDF with ${count(chosen.length)} has downloaded.`;
     } catch (error) {
       console.error(error);
       progress.textContent = "The PDF could not be shortened. Refresh the page and try again.";
@@ -66,15 +75,15 @@ function dayRow(day) {
 }
 
 // Copy only the pages of the articles to keep. This happens in the browser, and the PDF in the Archive stays whole.
-async function shortened(day, articles) {
+async function shortened(day, chosen) {
   const { PDFDocument } = await import("./pdf-lib/pdf-lib-1.17.1.js");
   const response = await fetch(`archive/${day.file}`, { cache: "no-store" });
   if (!response.ok) throw new Error(`The PDF could not be loaded (${response.status}).`);
   const whole = await PDFDocument.load(await response.arrayBuffer());
   const short = await PDFDocument.create();
   short.setTitle(`Digest ${day.date}`);
-  const pages = articles.flatMap((i) => {
-    const start = day.starts[i], end = day.starts[i + 1] ?? whole.getPageCount() + 1;
+  const pages = chosen.flatMap((i) => {
+    const { start } = day.articles[i], end = day.articles[i + 1]?.start ?? whole.getPageCount() + 1;
     return Array.from({ length: end - start }, (_, n) => start - 1 + n);
   });
   for (const page of await short.copyPages(whole, pages)) short.addPage(page);

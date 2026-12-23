@@ -29,16 +29,6 @@ async function github(path, options = {}) {
   return response;
 }
 
-// Files are read from the repo itself, because the public site updates a little later.
-// They are public, so the key isn't sent and needs no permission to read them.
-async function savedFile(path) {
-  const response = await fetch(`${API}/contents/site/${path}?ref=main`, {
-    cache: "no-store", headers: { Accept: "application/vnd.github.raw" },
-  });
-  if (!response.ok) throw new Error(`The job finished, but its result could not be loaded (${response.status}). Try again in a minute.`);
-  return response;
-}
-
 function askForKey() {
   if (localStorage.getItem(KEY)) return Promise.resolve(true);
   const dialog = $("key-dialog");
@@ -72,7 +62,7 @@ async function followJob(job) {
   localStorage.removeItem(JOB);
   if (finished === "cancelled") throw new Error("The job was stopped on GitHub before it finished.");
   if (finished !== "success") throw new Error("The job failed on GitHub. Open the repo's Actions tab to see why.");
-  await FINISH[job.file](job);
+  say("Saved. The next morning's PDF will use it.");
 }
 
 // Losing the connection, as when the computer sleeps, doesn't stop the job, so keep checking until it's back.
@@ -101,22 +91,6 @@ async function jobEnd(job) {
   }
 }
 
-// What to do with the result of each kind of job.
-const FINISH = {
-  "digest.yml": downloadDigest,
-  "request.yml": async () => say("Saved. The next morning's PDF will use it."),
-};
-
-async function downloadDigest() {
-  const digest = await (await savedFile("data/digest.json")).json();
-  const { date } = digest;
-  showNote(digest);
-  const pdf = await (await savedFile(`archive/${date}.pdf`)).blob();
-  const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(pdf), download: `digest-${date}.pdf` });
-  link.click();
-  say("Your PDF has downloaded. It will be in the Archive in a minute or two.");
-}
-
 // Anything the reader should know about the latest PDF.
 function showNote({ note, searched_for: terms, failed_sources: failed }) {
   $("note").textContent = [
@@ -137,12 +111,6 @@ async function whileBusy(work) {
     controls.forEach((c) => { c.disabled = false; });
   }
 }
-
-$("run").addEventListener("click", async () => {
-  if (!(await askForKey())) return;
-  const label = "Finding and writing up today's articles. This can take two hours or more. You can close this page or your computer: the PDF will be in the Archive.";
-  await whileBusy(() => runJob({ file: "digest.yml", inputs: {}, label }));
-});
 
 $("request").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -167,4 +135,4 @@ try {
 }
 
 const unfinished = JSON.parse(localStorage.getItem(JOB));
-if (unfinished && FINISH[unfinished.file] && localStorage.getItem(KEY)) whileBusy(() => followJob(unfinished));
+if (unfinished?.file === "request.yml" && localStorage.getItem(KEY)) whileBusy(() => followJob(unfinished));

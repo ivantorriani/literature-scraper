@@ -2,97 +2,253 @@
  {
   "date": "2026-12-23",
   "file": "2026-12-23.pdf",
-  "titles": [
-   "7 Vision Transformer Models Pitfalls That Break Production Deployments",
-   "MedTrace: Step-Verifiable Data and Reinforcement Learning for Medical Image Reasoning",
-   "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations",
-   "Nano Banana 3 for Automatic Annotation",
-   "Vision Transformer Models vs CNNs: Choosing a Backbone for Enterprise Vision",
-   "Camsistency: Consistent Multi-Trajectory Video Re-Rendering via Training-Free Attention Routing",
-   "How I packaged 17 YOLO models into standalone Windows exes (and what broke)",
-   "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
-   "MORSE: Moving-Object Segmentation and Metric Localization via Radar-Visual Bundle Adjustment",
-   "Ultralytics YOLO License for University Research Projects",
-   "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-   "Mathematical proof discovery with Gemini",
-   "Scaling Laws for Speech-Only Language Models",
-   "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-   "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-   "Progress on FlashProve: New features and improved efficiency",
-   "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
-   "Ground Agents in Business Context with NVIDIA Auto-Ontology",
-   "From better models to faster inference with Etched",
-   "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search"
-  ],
-  "starts": [
-   1,
-   3,
-   5,
-   7,
-   9,
-   11,
-   13,
-   15,
-   18,
-   20,
-   22,
-   24,
-   26,
-   28,
-   30,
-   32,
-   34,
-   37,
-   39,
-   41
+  "articles": [
+   {
+    "title": "7 Vision Transformer Models Pitfalls That Break Production Deployments",
+    "about": "The main finding is that even very strong image analysis models can become unreliable if the surrounding system is not built carefully.",
+    "picture": "pictures/3e8daf8bc376.jpg",
+    "start": 1
+   },
+   {
+    "title": "MedTrace: Step-Verifiable Data and Reinforcement Learning for Medical Image Reasoning",
+    "about": "The researchers created MedTrace, a new way to train medical AI models by checking every single step of its thinking process against known facts.",
+    "picture": "pictures/0ab7125b8b36.jpg",
+    "start": 3
+   },
+   {
+    "title": "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations",
+    "about": "The authors built EgoUniVerse, a single system that treats video, camera path, and full-body motion as one connected whole.",
+    "picture": "pictures/1382a42428b9.jpg",
+    "start": 5
+   },
+   {
+    "title": "Nano Banana 3 for Automatic Annotation",
+    "about": "The team built a simple system that uses an AI model called Nano Banana 3 to automatically draw outlines around objects in photos.",
+    "picture": "pictures/c6569116c674.jpg",
+    "start": 7
+   },
+   {
+    "title": "Vision Transformer Models vs CNNs: Choosing a Backbone for Enterprise Vision",
+    "about": "The article explains how to pick a visual model by building a scorecard based on real application needs instead of comparing models abstractly.",
+    "picture": "pictures/d201f430dadd.jpg",
+    "start": 9
+   },
+   {
+    "title": "Camsistency: Consistent Multi-Trajectory Video Re-Rendering via Training-Free Attention Routing",
+    "about": "The researchers created Camsistency, a method that uses the internal logic of existing video models to fix consistency issues without any training.",
+    "picture": "pictures/eadd5df2d17a.jpg",
+    "start": 11
+   },
+   {
+    "title": "How I packaged 17 YOLO models into standalone Windows exes (and what broke)",
+    "about": "The team created a simple Windows program that runs detection tasks immediately after opening, avoiding long delays or crashes.",
+    "picture": null,
+    "start": 13
+   },
+   {
+    "title": "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
+    "about": "The researchers created a new way to teach an image enhancer how to combine blurry information into sharp details.",
+    "picture": "pictures/ddde3444c9df.jpg",
+    "start": 15
+   },
+   {
+    "title": "MORSE: Moving-Object Segmentation and Metric Localization via Radar-Visual Bundle Adjustment",
+    "about": "The researchers built a system called MORSE that combines radar, cameras, and an optional motion sensor to solve the navigation puzzle.",
+    "picture": "pictures/17e9ee4b020c.jpg",
+    "start": 18
+   },
+   {
+    "title": "Ultralytics YOLO License for University Research Projects",
+    "about": "The main point is that the right permission depends entirely on whether you release everything or keep some things secret.",
+    "picture": "pictures/18d6e81d8723.jpg",
+    "start": 20
+   },
+   {
+    "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+    "about": "The team created a new AI tool that acts like a very fast, careful assistant for financial deals.",
+    "picture": null,
+    "start": 22
+   },
+   {
+    "title": "Mathematical proof discovery with Gemini",
+    "about": "The team built a system called Cogentic that acts like a group of specialized workers instead of one person trying to do everything.",
+    "picture": null,
+    "start": 24
+   },
+   {
+    "title": "Scaling Laws for Speech-Only Language Models",
+    "about": "The team found that spoken language models need much more computing power than text models to reach the same level of understanding words.",
+    "picture": null,
+    "start": 26
+   },
+   {
+    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "about": "The researchers found that AI agents are increasingly making important design choices during experiments, sometimes without telling their users.",
+    "picture": null,
+    "start": 28
+   },
+   {
+    "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+    "about": "The researchers created a small, specialized update called an adapter that fits onto a large existing model.",
+    "picture": null,
+    "start": 30
+   },
+   {
+    "title": "Progress on FlashProve: New features and improved efficiency",
+    "about": "The team created a new way to attach a digital certificate to an AI answer.",
+    "picture": "pictures/c05138ec4d6e.jpg",
+    "start": 32
+   },
+   {
+    "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+    "about": "The researchers built an autonomous helper called Model Specializer that acts like a smart project manager for artificial intelligence.",
+    "picture": "pictures/5505fd392f5a.jpg",
+    "start": 34
+   },
+   {
+    "title": "Ground Agents in Business Context with NVIDIA Auto-Ontology",
+    "about": "The team built a shared dictionary that links business ideas like \"revenue\" directly to the specific data tables and calculation rules used by experts.",
+    "picture": "pictures/5f6ee648e939.jpg",
+    "start": 37
+   },
+   {
+    "title": "From better models to faster inference with Etched",
+    "about": "The researchers built a system where artificial intelligence automatically writes and improves the code needed to run on brand-new computer chips.",
+    "picture": null,
+    "start": 39
+   },
+   {
+    "title": "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search",
+    "about": "The team built a system that adjusts search results based on what you have listened to before, but only when it fits your current goal.",
+    "picture": null,
+    "start": 41
+   }
   ]
  },
  {
   "date": "2026-12-22",
   "file": "2026-12-22.pdf",
-  "titles": [
-   "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
-   "Scene-to-Scene Translation in 3D with Video Generative Priors",
-   "Vision AI on Edge Systems with MosChip and Renesas",
-   "Why a Face Symmetry Test Can Change When You Crop a Selfie",
-   "Upgrading to MediaPipe 1.4.0 Without Breaking Production Inference",
-   "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
-   "Slow Object Detection on Edge Devices: Find the Bottleneck",
-   "Detection, Classification and Re-Identification: A Terminology Primer for Pet Vision",
-   "VOVR: Effective Vision-Only Video Restoration",
-   "Frontier Models are Strong Closed-Loop Drivers",
-   "An update on OpenAI’s approach to safety cases",
-   "Will Claude discover dark matter? No, but it can help (a lot)",
-   "Bringing real-time security oversight to AI agents",
-   "It Takes Two to Match: Co-Evolving Generative Retriever with Reinforcement Learning",
-   "Embedding-free topic discovery in Google Shopping",
-   "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-   "Sharing our current approach to aligning Claude",
-   "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-   "How AI is changing AI research",
-   "GPT-Ada helps physicists make progress on decades-old problems"
-  ],
-  "starts": [
-   1,
-   4,
-   6,
-   8,
-   10,
-   12,
-   14,
-   17,
-   20,
-   22,
-   24,
-   26,
-   28,
-   30,
-   32,
-   35,
-   37,
-   39,
-   41,
-   43
+  "articles": [
+   {
+    "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
+    "about": "The authors created a special map called a Canonical Coordinate Map that acts like a universal translator between robot commands and visual scenes.",
+    "picture": "pictures/d57c450d8cf1.jpg",
+    "start": 1
+   },
+   {
+    "title": "Scene-to-Scene Translation in 3D with Video Generative Priors",
+    "about": "The authors built a method that acts like a smart video editor working inside a 3D world.",
+    "picture": "pictures/096e24738568.jpg",
+    "start": 4
+   },
+   {
+    "title": "Vision AI on Edge Systems with MosChip and Renesas",
+    "about": "",
+    "picture": null,
+    "start": 6
+   },
+   {
+    "title": "Why a Face Symmetry Test Can Change When You Crop a Selfie",
+    "about": "The project creates interactive simulations that let users visualize different hairstyles on their own photos without uploading images to a server.",
+    "picture": "pictures/703abd0f96af.jpg",
+    "start": 8
+   },
+   {
+    "title": "Upgrading to MediaPipe 1.4.0 Without Breaking Production Inference",
+    "about": "The team found that moving to the new version requires more than just updating a number; it demands a complete rethink of how the app handles data and hardware.",
+    "picture": null,
+    "start": 10
+   },
+   {
+    "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+    "about": "The researchers built a digital laboratory system called AlienLab to test if AI can discover new scientific laws.",
+    "picture": null,
+    "start": 12
+   },
+   {
+    "title": "Slow Object Detection on Edge Devices: Find the Bottleneck",
+    "about": "The main idea is that slowness usually comes from one specific step in the process rather than the detection model itself.",
+    "picture": "pictures/048a29b24135.jpg",
+    "start": 14
+   },
+   {
+    "title": "Detection, Classification and Re-Identification: A Terminology Primer for Pet Vision",
+    "about": "The authors made a terminology note to fix a specific problem in pet technology conversations.",
+    "picture": "pictures/f1a29fd1aade.jpg",
+    "start": 17
+   },
+   {
+    "title": "VOVR: Effective Vision-Only Video Restoration",
+    "about": "The team built a new system called VOVR that fixes videos using only what the camera sees, ignoring any text instructions.",
+    "picture": "pictures/1e74d81abc36.jpg",
+    "start": 20
+   },
+   {
+    "title": "Frontier Models are Strong Closed-Loop Drivers",
+    "about": "The researchers built a system where a generalist AI model acts as the sole driver in a computer simulation.",
+    "picture": "pictures/abc7565f7878.jpg",
+    "start": 22
+   },
+   {
+    "title": "An update on OpenAI’s approach to safety cases",
+    "about": "The team created a structured process called a safety case to manage risks before any new AI experiment runs.",
+    "picture": null,
+    "start": 24
+   },
+   {
+    "title": "Will Claude discover dark matter? No, but it can help (a lot)",
+    "about": "The team created a new way to design dark matter detectors using an artificial intelligence tool called Claude.",
+    "picture": "pictures/6bdb180cd9ce.jpg",
+    "start": 26
+   },
+   {
+    "title": "Bringing real-time security oversight to AI agents",
+    "about": "The authors created a security oversight agent that acts as a vigilant supervisor for autonomous AI systems.",
+    "picture": null,
+    "start": 28
+   },
+   {
+    "title": "It Takes Two to Match: Co-Evolving Generative Retriever with Reinforcement Learning",
+    "about": "The researchers created a new system that teaches two artificial intelligence models to work together like partners in a game.",
+    "picture": null,
+    "start": 30
+   },
+   {
+    "title": "Embedding-free topic discovery in Google Shopping",
+    "about": "The team built a new system that finds shopping themes directly from text words instead of using complex geometric maps.",
+    "picture": "pictures/58ea983629a7.jpg",
+    "start": 32
+   },
+   {
+    "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+    "about": "The team created a smarter tool that reads financial documents before anyone asks a question.",
+    "picture": null,
+    "start": 35
+   },
+   {
+    "title": "Sharing our current approach to aligning Claude",
+    "about": "The researchers created a complete picture of how they train AI to be safe and how they test that safety.",
+    "picture": null,
+    "start": 37
+   },
+   {
+    "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+    "about": "The team created a special AI model called GPT-6.2 Cyber that acts as an autonomous cybersecurity researcher.",
+    "picture": "pictures/acb0a8bb56e3.jpg",
+    "start": 39
+   },
+   {
+    "title": "How AI is changing AI research",
+    "about": "The researchers found that while AI handles most of the actual work in defined tasks, humans remain essential for setting goals and making big decisions.",
+    "picture": "pictures/bb562db4a670.jpg",
+    "start": 41
+   },
+   {
+    "title": "GPT-Ada helps physicists make progress on decades-old problems",
+    "about": "The researchers used an artificial intelligence tool called GPT-Ada to create simpler versions of complex physical theories.",
+    "picture": "pictures/539f352dbafd.jpg",
+    "start": 43
+   }
   ]
  }
 ]

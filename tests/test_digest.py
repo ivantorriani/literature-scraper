@@ -24,7 +24,7 @@ def make_digest(root, fetch, model):
             except RuntimeError:
                 pass
         for file in Path(folder).iterdir():
-            assert "Zebra" not in file.read_text()
+            assert b"Zebra" not in file.read_bytes()
         build_digest(root, folder, fetch)
 
 
@@ -159,16 +159,51 @@ def test_archive_lists_days_newest_first(site):
         make_digest(site, fetch, fake_model)
     index = json.loads((site / "archive" / "index.json").read_text())
     assert [entry["date"] for entry in index] == ["2026-12-22", "2026-12-21", "2026-12-20"]
-    assert index[0]["file"] == "2026-12-22.pdf" and index[0]["titles"] == ["Article number 1"]
+    assert index[0]["file"] == "2026-12-22.pdf" and [a["title"] for a in index[0]["articles"]] == ["Article number 1"]
 
 
 def test_the_archive_knows_the_page_each_article_starts_on(site):
     make_digest(site, fetch, long_model)
     [entry] = json.loads((site / "archive" / "index.json").read_text())
     pages = pdf(site).pages
-    assert entry["starts"][0] == 1 and len(entry["starts"]) == 3
-    for title, start in zip(entry["titles"], entry["starts"]):
-        assert " ".join(pages[start - 1].extract_text().split()) == title  # its photo page
+    assert entry["articles"][0]["start"] == 1 and len(entry["articles"]) == 3
+    for a in entry["articles"]:
+        assert " ".join(pages[a["start"] - 1].extract_text().split()) == a["title"]  # its photo page
+
+
+def picture(width, height=400):
+    file = io.BytesIO()
+    Image.new("RGB", (width, height), "blue").save(file, "PNG")
+    return file.getvalue()
+
+
+def test_the_archive_describes_each_article_and_shows_a_picture_from_it(site):
+    text = "<p>" + SENTENCE * 40 + "</p>"
+    def fetch_pages(url):
+        if "wikimedia.org" in url:
+            return commons(url)
+        if url.endswith(".png"):
+            return picture(90, 90) if "author" in url else picture(900)
+        return {
+            "https://blog.test/1": f"<body><img src='/menu.png'><article><img src='/author.png'><img src='/site-logo.png'>{text}"
+                                   f"<img src='data:x' data-src='/chart.png'></article><div><img src='/other-post.png'></div></body>",
+            "https://arxiv.org/html/2612.00002": f"<body><img src='/university.png'>{text}<figure><img src='2612.00002v1/f.png'></figure></body>",
+            "https://blog.test/3": f"<body><article>{text}</article><div><img src='/other-post.png'></div></body>",
+        }[url].encode()
+    asked = []
+    make_digest(site, lambda url: asked.append(url) or fetch_pages(url), fake_model)
+    [entry] = json.loads((site / "archive" / "index.json").read_text())
+    assert {a["about"] for a in entry["articles"]} == {"The idea in plain words."}
+    assert [a["picture"] for a in entry["articles"]] == ["pictures/id1.jpg", "pictures/id2.jpg", None]
+    assert "https://blog.test/chart.png" in asked and "https://arxiv.org/html/2612.00002v1/f.png" in asked
+    assert not [url for url in asked if any(name in url for name in ("menu", "logo", "other-post", "university"))]
+    assert max(Image.open(site / "archive" / "pictures" / "id1.jpg").size) == 320
+
+
+def test_an_article_that_cannot_be_read_has_no_description_or_picture(site):
+    make_digest(site, lambda url: 1 / 0 if "blog.test/1" in url else fetch(url), fake_model)
+    first = json.loads((site / "archive" / "index.json").read_text())[0]["articles"][0]
+    assert first["about"] == "" and first["picture"] is None
 
 
 def test_the_model_is_given_the_pages_and_papers_an_article_refers_to(site):
@@ -244,4 +279,4 @@ def test_a_new_scrape_while_the_digest_is_made_does_not_break_it(site, tmp_path)
     write_up_article(site, fetch, fake_model, "id1", tmp_path / "write-ups")
     save(site, [article(7)])
     build_digest(site, tmp_path / "write-ups", fetch, before)
-    assert json.loads((site / "archive" / "index.json").read_text())[0]["titles"] == ["Article number 1"]
+    assert [a["title"] for a in json.loads((site / "archive" / "index.json").read_text())[0]["articles"]] == ["Article number 1"]

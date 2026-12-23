@@ -1,6 +1,6 @@
 """The digest job: write up every article, then put them in one PDF in the Archive.
 
-archive/index.json holds the page each article starts on, so the Archive can cut articles out of the PDF in the browser.
+archive/index.json describes each article and holds the page it starts on, so the Archive can cut articles out of the PDF in the browser.
 """
 import io
 import json
@@ -15,7 +15,7 @@ import trafilatura
 from fpdf import FPDF
 from pypdf import PdfReader
 
-from . import photos
+from . import photos, pictures
 from .web import fetch as fetch_from_web
 
 FONTS = Path(__file__).parent / "fonts"
@@ -32,12 +32,16 @@ PHOTO_BOX = 130  # mm
 def write_up_article(root, fetch, model, article_id, folder):
     """Write up one article and save the result, or the fact that it couldn't be read, in `folder`.
 
+    A small picture from the article is saved next to it, if it has one.
+
     model(kind, text, related) returns {"background": [paragraphs], "idea": [...], "specifics": [...]}.
     kind is "paper" or "blog". `related` holds extracts from pages the article refers to.
     If the model itself fails, this raises, so the job can be tried again.
     """
     article = next(a for a in _articles(_load(Path(root) / "data" / "articles.json")) if a["id"] == article_id)
     print(f"Writing up: {article['title']}", flush=True)
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
     try:
         text, page = _full_text(article, fetch)
     except Exception as error:
@@ -50,8 +54,9 @@ def write_up_article(root, fetch, model, article_id, folder):
         parts = {name: _limit(parts.get(name) or [], most) for name, _, most in PARTS}
         if not any(parts.values()):
             raise ValueError("the write-up was empty")
-    folder = Path(folder)
-    folder.mkdir(parents=True, exist_ok=True)
+        picture = page and pictures.from_article(_web_address(article), page, fetch)
+        if picture:
+            (folder / f"{article_id}.jpg").write_bytes(picture)
     (folder / f"{article_id}.json").write_text(json.dumps(parts, ensure_ascii=False))
 
 
@@ -78,15 +83,31 @@ def build_digest(root, folder, fetch, articles=None):
     for article, (address, _) in zip(chosen, found[1:]):
         article["photo"] = address
     archive = Path(root) / "archive"
-    archive.mkdir(parents=True, exist_ok=True)
+    (archive / "pictures").mkdir(parents=True, exist_ok=True)
     today = digest["date"]
     starts = _write_pdf(archive / f"{today}.pdf", chosen, dict(found), today)
     index_file = archive / "index.json"
     index = [entry for entry in _load(index_file) if entry["date"] != today] if index_file.exists() else []
-    index.append({"date": today, "file": f"{today}.pdf", "titles": [a["title"] for a in chosen], "starts": starts})
+    index.append({"date": today, "file": f"{today}.pdf", "articles": [
+        {"title": a["title"], "about": _about(a["parts"]), "picture": _keep_picture(archive, folder, a["id"]), "start": start}
+        for a, start in zip(chosen, starts)]})
     index.sort(key=lambda entry: entry["date"], reverse=True)
     _save(index_file, index)
     _save(data / "digest.json", digest)
+
+
+def _about(parts):
+    """What the article is about in one sentence: the first of its main idea."""
+    return _sentences(parts["idea"][0])[0] if parts and parts["idea"] else ""
+
+
+def _keep_picture(archive, folder, article_id):
+    """Put the article's picture in the Archive. Returns its place there, or None if it has none."""
+    picture, place = Path(folder) / f"{article_id}.jpg", f"pictures/{article_id}.jpg"
+    if not picture.exists():
+        return None
+    (archive / place).write_bytes(picture.read_bytes())
+    return place
 
 
 def _load(path):
@@ -101,17 +122,21 @@ def _articles(saved):
     return [article for topic in saved["topics"] for article in topic["articles"]]
 
 
+def _web_address(article):
+    """Where the whole article can be read as a web page."""
+    return article["link"].replace("/abs/", "/html/") if article["kind"] == "paper" else article["link"]
+
+
 def _full_text(article, fetch):
     """The article's words, and its web page if it has one. Used for the write-up, never saved."""
     page = None
     if article["kind"] == "paper":
-        number = article["link"].rsplit("/", 1)[1]
         try:
-            page = fetch(f"https://arxiv.org/html/{number}")
+            page = fetch(_web_address(article))
             text = _from_page(page)
         except Exception:  # not every paper has a web version
             page = None
-            pdf = PdfReader(io.BytesIO(fetch(f"https://arxiv.org/pdf/{number}")))
+            pdf = PdfReader(io.BytesIO(fetch(article["link"].replace("/abs/", "/pdf/"))))
             text = "\n".join(page.extract_text() for page in pdf.pages)
         text = re.split(r"\n\W*(?:\d+\.?\s*)?(?:References|Bibliography|Acknowledge?ments?)\W*\n", text, flags=re.I)[0]
     else:
@@ -182,12 +207,16 @@ def _from_page(html):
     return text
 
 
+def _sentences(paragraph):
+    return re.split(r"(?<=[.!?])\s+", paragraph.strip())
+
+
 def _limit(paragraphs, most):
     """Drop whole sentences from the end until there are at most `most` words."""
     kept, room = [], most
     for paragraph in paragraphs:
         sentences = []
-        for sentence in re.split(r"(?<=[.!?])\s+", paragraph):
+        for sentence in _sentences(paragraph):
             room -= len(sentence.split())
             if room < 0:
                 break
