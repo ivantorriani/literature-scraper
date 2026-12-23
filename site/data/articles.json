@@ -3,19 +3,30 @@
  "note": "",
  "searched_for": [],
  "left_out": [],
- "failed_sources": [],
+ "failed_sources": [
+  "Google DeepMind"
+ ],
  "topics": [
   {
    "id": "computer-vision",
    "title": "Computer vision",
    "articles": [
     {
-     "id": "3e8daf8bc376",
-     "title": "7 Vision Transformer Models Pitfalls That Break Production Deployments",
+     "id": "1ed229a366e9",
+     "title": "Build an empty-shelf detector with your AI assistant",
+     "source": "Ultralytics",
+     "date": "2026-12-23",
+     "link": "https://www.ultralytics.com/blog/build-vision-ai-poc-with-ai-assistant",
+     "extract": "Turn the vision AI idea on your wish list into a working POC. Connect your AI assistant through your Ultralytics account and build an empty-shelf detector.",
+     "kind": "blog"
+    },
+    {
+     "id": "686e277cb9dd",
+     "title": "Computer Vision in Construction: Building Reliable AI Inspection Workflows",
      "source": "dev.to",
      "date": "2026-12-23",
-     "link": "https://dev.to/dorjamie/7-vision-transformer-models-pitfalls-that-break-production-deployments-3kch",
-     "extract": "Why Strong ViT Demos Fail After Deployment A vision prototype can look convincing in a controlled evaluation and still become unreliable the moment it encounters a new lens, seasonal lighting, packaging redesign, or upstream crop change. The gap is rarely caused by one bad layer in the network; it…",
+     "link": "https://dev.to/marketingpro/computer-vision-in-construction-building-reliable-ai-inspection-workflows-1an4",
+     "extract": "Construction sites generate large amounts of visual information. Photographs and sensor observations can help document concrete surface conditions, component installation, and project progress. However, collecting images is only the beginning. Turning visual information into useful inspection…",
      "kind": "blog"
     },
     {
@@ -46,12 +57,12 @@
      "kind": "blog"
     },
     {
-     "id": "d201f430dadd",
-     "title": "Vision Transformer Models vs CNNs: Choosing a Backbone for Enterprise Vision",
+     "id": "e3e89447cffd",
+     "title": "Teaching PaliGemma 2 to Spot Construction-Site Hazards",
      "source": "dev.to",
      "date": "2026-12-23",
-     "link": "https://dev.to/jasperstewart/vision-transformer-models-vs-cnns-choosing-a-backbone-for-enterprise-vision-18hp",
-     "extract": "Choosing Between CNN and Transformer Vision Backbones Architecture debates become less abstract when a model has to meet a service-level objective, survive a new camera installation, and give reviewers evidence they can act on. The best backbone is the one that produces acceptable errors, latency,…",
+     "link": "https://dev.to/harpreetsahota/teaching-paligemma-2-to-spot-construction-site-hazards-1g8b",
+     "extract": "Teaching PaliGemma 2 to Spot Construction-Site Hazards TL;DR Use google/paligemma2-3b-pt-448 as the practical fine-tuning checkpoint for construction-site object detection. Convert COCO-style boxes into PaliGemma's text format: <loc0000><loc0000><loc0000><loc0000> label . Train with QLoRA through…",
      "kind": "blog"
     },
     {
@@ -64,12 +75,21 @@
      "kind": "paper"
     },
     {
-     "id": "f3226e4497d4",
-     "title": "How I packaged 17 YOLO models into standalone Windows exes (and what broke)",
+     "id": "f979aa99855d",
+     "title": "Training Custom Vision Transformer (ViT) Models in PyTorch",
+     "source": "Medium",
+     "date": "2026-12-23",
+     "link": "https://medium.com/@siromermer/training-custom-vision-transformer-vit-models-in-pytorch-78253d0206c7?source=rss------computer_vision-5",
+     "extract": "A step-by-step guide to training Vision Transformers for image classification on custom datasets. Continue reading on Medium »",
+     "kind": "blog"
+    },
+    {
+     "id": "ab079bb0ff99",
+     "title": "A ResNet scored 1.000 on steel defects. Here is where the 100% ended.",
      "source": "dev.to",
      "date": "2026-12-23",
-     "link": "https://dev.to/omnivision/how-i-packaged-17-yolo-models-into-standalone-windows-exes-and-what-broke-2fci",
-     "extract": "Everyone who has shipped a YOLO model to a non-developer knows the real bottleneck isn't the model — it's the environment. CUDA version, PyTorch version, Python version. Miss one and the whole thing dies with a stack trace nobody wants to read. I spent the last few months turning 17 detection…",
+     "link": "https://dev.to/senanurcetin/a-resnet-scored-1000-on-steel-defects-here-is-where-the-100-ended-21kc",
+     "extract": "I fine-tuned an ImageNet-pretrained ResNet-18 on NEU-CLS, a public dataset of 1,800 grayscale steel-surface images in six defect classes. It classified all 360 holdout images correctly. Then I held out a different block of images to rule out near-duplicate crops. It scored 360 of 360 again. A…",
      "kind": "blog"
     },
     {
@@ -80,24 +100,6 @@
      "link": "https://arxiv.org/abs/2612.36271",
      "extract": "Universal feature upsamplers recover high-resolution (HR) features from arbitrary vision foundation models (VFMs), which is done by aggregating low-resolution (LR) features with a predicted kernel. Here, the kernel alone determines how LR features are aggregated, making it a key component in…",
      "kind": "paper"
-    },
-    {
-     "id": "17e9ee4b020c",
-     "title": "MORSE: Moving-Object Segmentation and Metric Localization via Radar-Visual Bundle Adjustment",
-     "source": "arXiv",
-     "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.37628v1",
-     "extract": "In this work we propose MORSE, a real-time pipeline for simultaneous moving object segmentation (MOS), ego motion estimation and mapping that utilizes radar, stereo images and an optional IMU. Radar Doppler measures metric ego velocity independently of vision, so ego motion and object velocities…",
-     "kind": "paper"
-    },
-    {
-     "id": "18d6e81d8723",
-     "title": "Ultralytics YOLO License for University Research Projects",
-     "source": "Ultralytics",
-     "date": "2026-12-22",
-     "link": "https://www.ultralytics.com/blog/yolo-license-university-industry-research",
-     "extract": "Ultralytics YOLO licensing for university and industry research: what our licensing page, Enterprise terms and R&D terms say, quoted word for word.",
-     "kind": "blog"
     }
    ]
   },
@@ -106,21 +108,21 @@
    "title": "Latest company research",
    "articles": [
     {
+     "id": "709f90f1ba68",
+     "title": "Transforming raw NMR spectra into precise molecular structures",
+     "source": "Google Research",
+     "date": "2026-12-23",
+     "link": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "extract": "General Science",
+     "kind": "blog"
+    },
+    {
      "id": "e58c1cee8662",
      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
      "source": "OpenAI",
      "date": "2026-12-21",
      "link": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
      "extract": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
-     "kind": "blog"
-    },
-    {
-     "id": "0b3614fe8a5d",
-     "title": "Mathematical proof discovery with Gemini",
-     "source": "Google Research",
-     "date": "2026-12-18",
-     "link": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
-     "extract": "Algorithms & Theory",
      "kind": "blog"
     },
     {
@@ -142,6 +144,15 @@
      "kind": "blog"
     },
     {
+     "id": "0b3614fe8a5d",
+     "title": "Mathematical proof discovery with Gemini",
+     "source": "Google Research",
+     "date": "2026-12-18",
+     "link": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+     "extract": "Algorithms & Theory",
+     "kind": "blog"
+    },
+    {
      "id": "2ec1b5dfdc3b",
      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
      "source": "Hugging Face",
@@ -157,15 +168,6 @@
      "date": "2026-12-17",
      "link": "https://www.anthropic.com/research/progress-on-flashprove",
      "extract": "FlashProve is our open-source research prototype for proving that an AI provider's replies are consistent with the model it committed to. This release adds a faster prover, longer contexts, architecture hiding, and steps toward floating-point proofs.",
-     "kind": "blog"
-    },
-    {
-     "id": "5505fd392f5a",
-     "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
-     "source": "Google Research",
-     "date": "2026-12-18",
-     "link": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
-     "extract": "Health & Bioscience",
      "kind": "blog"
     },
     {
@@ -187,12 +189,12 @@
      "kind": "blog"
     },
     {
-     "id": "9601ece5235c",
-     "title": "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search",
-     "source": "Apple Machine Learning",
-     "date": "2026-12-17",
-     "link": "https://machinelearning.apple.com/research/relevance-gated-personalization",
-     "extract": "Music search queries are often ambiguous: “red” could be a song, an album, or an artist, depending on the user’s intent. We present a relevance-gated personalization mechanism for Apple Music search. A lightweight user embedding, mean-pooled from the item embeddings in each user’s history, requires…",
+     "id": "5505fd392f5a",
+     "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+     "source": "Google Research",
+     "date": "2026-12-18",
+     "link": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+     "extract": "Health & Bioscience",
      "kind": "blog"
     }
    ]
