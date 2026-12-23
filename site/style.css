@@ -3,7 +3,10 @@
 body { margin: 0; background: #fff; color: #000; font: 16px/1.5 system-ui, sans-serif; }
 main { max-width: 44rem; min-height: 100vh; margin: 0 auto; padding: 3rem 1.25rem; }
 /* The space above puts the photo in the middle of the first screen. The topics follow right below it. */
-#top { display: grid; gap: 1.5rem; padding-top: max(0px, 30vh - 8rem); justify-items: center; }
+#top { display: grid; gap: 1.5rem; padding-top: max(0px, 30vh - 7.75rem); justify-items: center; }
+#library { color: #000; }
+#library:hover { color: #555; }
+#library svg { display: block; width: 3.25rem; fill: currentColor; }
 #photo { display: block; max-width: 100%; max-height: 40vh; }
 /* Placed outside the layout, so the photo stays in the middle. */
 figure { position: relative; margin: 0; }

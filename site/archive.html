@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Archive</title>
+<title>Library</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <h1>Archive</h1>
+  <h1>Library</h1>
   <ul id="days"></ul>
   <p id="status" role="status"></p>
   <p><a href="./">Back</a></p>
@@ -74,7 +74,7 @@ function dayRow(day) {
     make("details", {}, make("summary", {}, "Choose articles"), form));
 }
 
-// Copy only the pages of the articles to keep. This happens in the browser, and the PDF in the Archive stays whole.
+// Copy only the pages of the articles to keep. This happens in the browser, and the PDF in the Library stays whole.
 async function shortened(day, chosen) {
   const { PDFDocument } = await import("./pdf-lib/pdf-lib-1.17.1.js");
   const response = await fetch(`archive/${day.file}`, { cache: "no-store" });
@@ -96,7 +96,7 @@ try {
   if (!days.length) $("status").textContent = "No PDFs yet.";
   $("days").append(...days.map(dayRow));
 } catch {
-  $("status").textContent = "The archive could not be loaded. Refresh to try again.";
+  $("status").textContent = "The library could not be loaded. Refresh to try again.";
 }
 </script>
 </body>

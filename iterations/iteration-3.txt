@@ -40,8 +40,9 @@ From about 40 sources to 199 addresses on 144 sites
 - Only the picked topics' sources are read each morning
 - Still no paid services and no AI services
 
-Shorter PDFs, from the Archive
-- Each day in the Archive has a "Choose articles" list. Untick what I don't want and download a PDF with only the rest
+Shorter PDFs, from the Library
+- The Archive is now called the Library, and its button is an icon of books on a shelf
+- Each day in the Library has a "Choose articles" list. Untick what I don't want and download a PDF with only the rest
 - Nothing is written again: the pages are cut out of the PDF that already exists, in the browser
 - First built as a list on the home page that remade the PDF. That was the wrong idea and was replaced
 - Each article in the list has one sentence about it and a small picture from it, if it has one, in a light gray box

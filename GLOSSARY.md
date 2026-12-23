@@ -8,9 +8,9 @@ A personal reading tool that gathers recent writing on chosen subjects.
 A broad subject in the grid on the website, such as Computer vision or Space, with its own sources. The ones I pick share the 20 articles of each morning.
 _Avoid_: Category, source
 
-**Archive**:
+**Library**:
 A separate page listing, by date, the PDF I chose that day.
-_Avoid_: History, library
+_Avoid_: Archive (its old name), history
 
 **Latest company research**:
 The Topic covering the newest research from AI companies, in any field. It is always included, whatever I pick. It is not limited to computer vision.
