@@ -1,5 +1,31 @@
 [
  {
+  "date": "2026-12-23",
+  "file": "2026-12-23.pdf",
+  "titles": [
+   "7 Vision Transformer Models Pitfalls That Break Production Deployments",
+   "MedTrace: Step-Verifiable Data and Reinforcement Learning for Medical Image Reasoning",
+   "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations",
+   "Nano Banana 3 for Automatic Annotation",
+   "Vision Transformer Models vs CNNs: Choosing a Backbone for Enterprise Vision",
+   "Camsistency: Consistent Multi-Trajectory Video Re-Rendering via Training-Free Attention Routing",
+   "How I packaged 17 YOLO models into standalone Windows exes (and what broke)",
+   "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
+   "MORSE: Moving-Object Segmentation and Metric Localization via Radar-Visual Bundle Adjustment",
+   "Ultralytics YOLO License for University Research Projects",
+   "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+   "Mathematical proof discovery with Gemini",
+   "Scaling Laws for Speech-Only Language Models",
+   "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+   "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+   "Progress on FlashProve: New features and improved efficiency",
+   "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+   "Ground Agents in Business Context with NVIDIA Auto-Ontology",
+   "From better models to faster inference with Etched",
+   "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search"
+  ]
+ },
+ {
   "date": "2026-12-22",
   "file": "2026-12-22.pdf",
   "titles": [
