@@ -1,35 +1,66 @@
 {
  "date": "2026-12-22",
+ "note": "",
+ "searched_for": [],
+ "left_out": [],
+ "failed_sources": [],
  "topics": [
   {
    "id": "computer-vision",
    "title": "Computer vision",
    "articles": [
     {
-     "id": "606f2ec5a839",
-     "title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
+     "id": "d57c450d8cf1",
+     "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
      "source": "Hugging Face Daily Papers",
-     "date": "2026-12-21",
-     "link": "https://arxiv.org/abs/2612.34071",
-     "extract": "Real-world trial and error is costly, limiting opportunities for robots to acquire experience. We present CoSiT, a real-to-sim-to-real framework in which an agent policy evolves through varied simulated trials and uses the resulting trial record to act on the real robot. At the core of CoSiT is a…",
+     "date": "2026-12-22",
+     "link": "https://arxiv.org/abs/2612.36781",
+     "extract": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot motion as sequences of…",
      "kind": "paper"
     },
     {
-     "id": "b547ab3e246b",
-     "title": "SyncStream: Implicit Two-View Video Streaming",
+     "id": "096e24738568",
+     "title": "Scene-to-Scene Translation in 3D with Video Generative Priors",
      "source": "arXiv",
-     "date": "2026-12-21",
-     "link": "https://arxiv.org/abs/2612.35477v1",
-     "extract": "We introduce SyncStream, an implicit few-step model that streams synchronised two-view video: two views of one dynamic scene, generated jointly in four denoising steps per chunk, with the first frames ready in about a second. One network streams both text-to-two-view generation and video…",
+     "date": "2026-12-22",
+     "link": "https://arxiv.org/abs/2612.36757v1",
+     "extract": "Scene-to-scene translation seeks to alter a 3D scene's appearance consistently across viewpoints, yet collecting paired multi-view editing data at scale remains a bottleneck. We present S2S3D, a unified framework that pairs an image editor for editing sparse anchor views with a shared video…",
      "kind": "paper"
     },
     {
-     "id": "b5267a240952",
-     "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
-     "source": "Hugging Face Daily Papers",
-     "date": "2026-12-21",
-     "link": "https://arxiv.org/abs/2612.34577",
-     "extract": "We present LLScenes, a collection of editable 3D scenes reconstructed from images of real environments. The models reproduce the captured views and provide a starting point for physical simulation. The first release includes 1,000 outdoor scenes from DL3DV and 1,000 indoor scenes from ScanNet++.…",
+     "id": "137365db975e",
+     "title": "Vision AI on Edge Systems with MosChip and Renesas",
+     "source": "Medium",
+     "date": "2026-12-23",
+     "link": "https://medium.com/@moschiptech/vision-ai-on-edge-systems-with-moschip-and-renesas-a44b2317b590?source=rss------computer_vision-5",
+     "extract": "Computer Vision, a term once primarily associated with capabilities like image classification, object detection, image segmentation, etc… Continue reading on Medium »",
+     "kind": "blog"
+    },
+    {
+     "id": "703abd0f96af",
+     "title": "Why a Face Symmetry Test Can Change When You Crop a Selfie",
+     "source": "dev.to",
+     "date": "2026-12-23",
+     "link": "https://dev.to/river_jiang_670cccce7d97d/why-a-face-symmetry-test-can-change-when-you-crop-a-selfie-ea",
+     "extract": "Take a portrait, add some blank space above the head, and run your face symmetry test again. Should the line through the pupils suddenly look more level? I got 6.84°, 5.14° and 9.09° from the same eye positions with three different canvas sizes. You can reproduce it without a camera or a face…",
+     "kind": "blog"
+    },
+    {
+     "id": "7c8d9a62c6a3",
+     "title": "Upgrading to MediaPipe 1.4.0 Without Breaking Production Inference",
+     "source": "dev.to",
+     "date": "2026-12-23",
+     "link": "https://dev.to/techamit95ch/upgrading-to-mediapipe-140-without-breaking-production-inference-5ea",
+     "extract": "Say you are a lead engineer at a fitness-tech startup. Your application relies on MediaPipe’s Pose Landmarker to track user form in real-time. You see the 1.4.0 release, published on 11 December 2026, and decide to upgrade to take advantage of the improved \"Google AI Edge\" optimisations for newer…",
+     "kind": "blog"
+    },
+    {
+     "id": "32170e89aaa4",
+     "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+     "source": "arXiv",
+     "date": "2026-12-22",
+     "link": "https://arxiv.org/abs/2612.37602v1",
+     "extract": "We introduce AlienLab, a benchmark for evaluating whether AI agents can discover new scientific laws through their own experiments. AlienLab consists of 116 ray-traced 3D laboratories built from university-level experiments in physics, chemistry, biology and earth science, with three instances each…",
      "kind": "paper"
     },
     {
@@ -42,58 +73,31 @@
      "kind": "blog"
     },
     {
-     "id": "a27793386799",
-     "title": "The Chain Rule Is the Whole Trick: Backprop Explained — Deep Learning from Scratch, Day 5",
+     "id": "f1a29fd1aade",
+     "title": "Detection, Classification and Re-Identification: A Terminology Primer for Pet Vision",
      "source": "dev.to",
-     "date": "2026-12-22",
-     "link": "https://dev.to/iamnishantrai/the-chain-rule-is-the-whole-trick-backprop-explained-deep-learning-from-scratch-day-5-1lpp",
-     "extract": "Based on UW CSE 493G1 Lecture 4 (Neural Networks and Backpropagation), Prof. Ranjay Krishna (with Zixian Ma & Sarah Pratt), University of Washington. Independent study notes — not affiliated with or endorsed by UW; the syllabus and sequence are theirs, the explanations and any errors are mine.…",
+     "date": "2026-12-23",
+     "link": "https://dev.to/videostrong_liu_df527f3bb/detection-classification-and-re-identification-a-terminology-primer-for-pet-vision-1p5p",
+     "extract": "Why Three Words Collide in Pet Vision Conversations A product brief lands on a shared drive with one sentence about the camera recognizing the household cat. The hardware engineer reads it as a detection request and pictures a box drawn around the animal. The app developer reads it as…",
      "kind": "blog"
     },
     {
-     "id": "3a36a1af8e58",
-     "title": "Same Score, Different Robustness: Why Camera Geometry and Lighting Are Part of Your Vision Model",
-     "source": "Medium",
-     "date": "2026-12-22",
-     "link": "https://pub.towardsai.net/same-score-different-robustness-why-camera-geometry-and-lighting-are-part-of-your-vision-model-6b4e6964d9de?source=rss------computer_vision-5",
-     "extract": "Two production image classifiers agreed with routine labels equally often on held-out data. A synthetic colour shift and a change of crop… Continue reading on Towards AI »",
-     "kind": "blog"
-    },
-    {
-     "id": "1dbd0f5d7f78",
-     "title": "OptivizVision 4.0: Video Line-Crossing Counts, Two-Stage Object Verification, and Asking Instead of Guessing",
-     "source": "dev.to",
-     "date": "2026-12-22",
-     "link": "https://dev.to/keqi_wei_dcc627a1f2991fc4/optivizvision-40-video-line-crossing-counts-two-stage-object-verification-and-asking-instead-of-4oc7",
-     "extract": "Most online computer vision demos follow a predictable pattern: upload one image, get a few bounding boxes back, and hope the model did not confuse look-alike objects or silently guess when the photo was too blurry to read. When we shipped OptivizVision 4.0 for our public online trial at…",
-     "kind": "blog"
-    },
-    {
-     "id": "00d353854e82",
-     "title": "Keep Moving, Robot",
-     "source": "Hugging Face Daily Papers",
-     "date": "2026-12-21",
-     "link": "https://arxiv.org/abs/2612.35234",
-     "extract": "Vision-language models (VLMs) have emerged as native robot-use agents (RUAs). Given camera views, robot states, and a language instruction, an RUA can directly generate one end-effector (EEF) command per inference. In a typical synchronous loop, the robot observes the effect of each motion and…",
-     "kind": "paper"
-    },
-    {
-     "id": "38f814023330",
-     "title": "States Before Pixels: Large-scale Text-to-Video Generation in Representation Space",
+     "id": "1e74d81abc36",
+     "title": "VOVR: Effective Vision-Only Video Restoration",
      "source": "arXiv",
-     "date": "2026-12-21",
-     "link": "https://arxiv.org/abs/2612.35523v1",
-     "extract": "Video representations learned by vision foundation models encode scene semantics and dynamics as spatiotemporal world states beyond pixel appearance. While representation autoencoders have shown promise for image generation, representation-space video generation remains largely underexplored, with…",
+     "date": "2026-12-22",
+     "link": "https://arxiv.org/abs/2612.37737v1",
+     "extract": "Most existing generative video super-resolution (VSR) or video restoration (VR) methods are adapted from text-to-image (T2I) or text-to-video (T2V) diffusion models pretrained on large-scale text-visual data. However, these models often suffer from issues of temporal consistency (e.g., T2I-based…",
      "kind": "paper"
     },
     {
-     "id": "e3aa122eb3e9",
-     "title": "Weed Detection for Spot Spraying: A Planning Guide",
-     "source": "Ultralytics",
+     "id": "abc7565f7878",
+     "title": "Frontier Models are Strong Closed-Loop Drivers",
+     "source": "arXiv",
      "date": "2026-12-22",
-     "link": "https://www.ultralytics.com/blog/weed-detection-spot-spraying",
-     "extract": "Plan weed detection for spot spraying: crop stage, camera height, lighting and spray timing, plus how to balance missed weeds against sprayed crop.",
-     "kind": "blog"
+     "link": "https://arxiv.org/abs/2612.37685v1",
+     "extract": "Recent advances in frontier vision-language models (VLMs) have demonstrated their potential for embodied decision-making, yet their capabilities in closed-loop driving remain largely unexplored. In this work, we systematically evaluate frontier generalist VLMs such as GPT-6.2-Astra and Claude Fable…",
+     "kind": "paper"
     }
    ]
   },
@@ -193,6 +197,5 @@
     }
    ]
   }
- ],
- "failed_sources": []
+ ]
 }
