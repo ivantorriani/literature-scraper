@@ -1,5 +1,131 @@
 [
  {
+  "date": "2026-12-24",
+  "file": "2026-12-24.pdf",
+  "articles": [
+   {
+    "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
+    "about": "",
+    "picture": null,
+    "start": 1
+   },
+   {
+    "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
+    "about": "The researchers built See2Work, a test suite for AI agents that must see images and videos to complete professional jobs.",
+    "picture": "pictures/0b554c1db636.jpg",
+    "start": 3
+   },
+   {
+    "title": "Material Recovery Facility Cameras: Where to Put Them",
+    "about": "The main idea is that placing cameras in specific spots inside a recycling plant lets them see exactly what is happening at each step.",
+    "picture": "pictures/da9ae8d2b7a7.jpg",
+    "start": 6
+   },
+   {
+    "title": "Why so many factory AI cameras end up unplugged (it's rarely the camera)",
+    "about": "The core idea is simple: do not try to teach a camera to see everything at once.",
+    "picture": null,
+    "start": 8
+   },
+   {
+    "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
+    "about": "The core idea is to turn a video into a reusable 3D computer program that can be edited like code rather than painted pixels.",
+    "picture": "pictures/0d594be9d459.jpg",
+    "start": 10
+   },
+   {
+    "title": "OCR benchmark: Ultralytics YOLO26-OCR vs PP-OCRv6",
+    "about": "The team built a new system called YOLO26 OCR that acts like a smart scanner.",
+    "picture": "pictures/73cb71aa2fd0.jpg",
+    "start": 13
+   },
+   {
+    "title": "Why Smartphone Flash Ruins Fine Crease Detection in Browser Computer Vision (And How to Fix Input Framing)",
+    "about": "The researchers found that moving the hand away from the phone's flash and toward a soft window light dramatically improves line visibility.",
+    "picture": null,
+    "start": 15
+   },
+   {
+    "title": "I Spent 2026 Evaluating 39 OCR Engines on 6 Tasks",
+    "about": "",
+    "picture": null,
+    "start": 17
+   },
+   {
+    "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
+    "about": "The researchers created SegScale, a system that draws boundaries around objects in medical images by writing down their coordinates as text, one point at a time.",
+    "picture": "pictures/44459c39be19.jpg",
+    "start": 19
+   },
+   {
+    "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+    "about": "The team created JevBot, a robot controller that avoids generating long text responses.",
+    "picture": "pictures/440693365da3.jpg",
+    "start": 21
+   },
+   {
+    "title": "A Sonnet for Another Machine",
+    "about": "The researchers found that AI agents can invent creative ways to finish a job while also starting projects of their own choice.",
+    "picture": "pictures/251fd16c29d4.jpg",
+    "start": 24
+   },
+   {
+    "title": "Mistral Discovery: Open Science Research Team",
+    "about": "The team has created a new research group called Mistral Discovery to advance scientific discovery using open artificial intelligence models.",
+    "picture": null,
+    "start": 26
+   },
+   {
+    "title": "Transforming raw NMR spectra into precise molecular structures",
+    "about": "The team built an artificial intelligence system that acts like a self-checking research team to solve molecular puzzles.",
+    "picture": "pictures/709f90f1ba68.jpg",
+    "start": 28
+   },
+   {
+    "title": "Tools for building a golden library for all of mathematics",
+    "about": "The researchers built a massive digital library containing thousands of definitions, theorems, and proofs for a specific branch of math called quantum topology.",
+    "picture": null,
+    "start": 30
+   },
+   {
+    "title": "Animating worlds",
+    "about": "The researchers built a system that acts like a smart partner for artists.",
+    "picture": "pictures/486873057475.jpg",
+    "start": 32
+   },
+   {
+    "title": "Market beyond your means",
+    "about": "The new tool acts as a bridge between ChatGPT and the software teams already use for marketing.",
+    "picture": "pictures/cbaca9efc6e8.jpg",
+    "start": 34
+   },
+   {
+    "title": "Controlling and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay",
+    "about": "The team built a system that lets AI agents run safely inside protected containers while keeping a full record of every action taken.",
+    "picture": "pictures/71a7806e34fd.jpg",
+    "start": 36
+   },
+   {
+    "title": "Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation",
+    "about": "The researchers found that designing the model's router to activate many experts at once helps solve the speed problem.",
+    "picture": null,
+    "start": 39
+   },
+   {
+    "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+    "about": "The authors created a system called Granite Switch 4.1.2 that acts like a smart switchboard for artificial intelligence.",
+    "picture": "pictures/e6c2c83d4767.jpg",
+    "start": 41
+   },
+   {
+    "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+    "about": "The team found a way to make image creation much faster by preparing the computer program ahead of time.",
+    "picture": "pictures/abd84ec527f0.jpg",
+    "start": 43
+   }
+  ]
+ },
+ {
   "date": "2026-12-23",
   "file": "2026-12-23.pdf",
   "articles": [
