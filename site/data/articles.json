@@ -1,8 +1,5 @@
 {
- "date": "2026-12-23",
- "note": "",
- "searched_for": [],
- "left_out": [],
+ "date": "2026-12-24",
  "failed_sources": [],
  "topics": [
   {
@@ -10,189 +7,189 @@
    "title": "Computer vision",
    "articles": [
     {
-     "id": "3e8daf8bc376",
-     "title": "7 Vision Transformer Models Pitfalls That Break Production Deployments",
-     "source": "dev.to",
-     "date": "2026-12-23",
-     "link": "https://dev.to/dorjamie/7-vision-transformer-models-pitfalls-that-break-production-deployments-3kch",
-     "extract": "Why Strong ViT Demos Fail After Deployment A vision prototype can look convincing in a controlled evaluation and still become unreliable the moment it encounters a new lens, seasonal lighting, packaging redesign, or upstream crop change. The gap is rarely caused by one bad layer in the network; it…",
-     "kind": "blog"
-    },
-    {
-     "id": "0ab7125b8b36",
-     "title": "MedTrace: Step-Verifiable Data and Reinforcement Learning for Medical Image Reasoning",
+     "id": "7e24d7de7ad6",
+     "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
      "source": "Hugging Face Daily Papers",
-     "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.36561",
-     "extract": "Reinforcement learning with verifiable rewards (RLVR) has advanced medical vision-language models (Med-VLMs), yet outcome-only supervision leaves intermediate visual reasoning unverified. Reliable diagnosis demands a rigorous clinical trajectory before reaching a conclusion; collapsing this…",
-     "kind": "paper"
-    },
-    {
-     "id": "1382a42428b9",
-     "title": "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations",
-     "source": "arXiv",
-     "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.37754v1",
-     "extract": "In an egocentric video, the wearer's motion shapes both the camera trajectory and the visual observations, inherently coupling video, camera, and full-body motion. We present EgoUniVerse, a unified egocentric world model that jointly models video, metric head-camera trajectory, and gravity-aligned…",
-     "kind": "paper"
-    },
-    {
-     "id": "c6569116c674",
-     "title": "Nano Banana 3 for Automatic Annotation",
-     "source": "LearnOpenCV",
      "date": "2026-12-23",
-     "link": "https://learnopencv.com/nano-banana-3-automatic-annotation/",
-     "extract": "Use Nano Banana 3 for automatic annotation across six images and six categories. Review masks and export COCO labels in a reproducible Jupyter notebook. The post Nano Banana 3 for Automatic Annotation first appeared on LearnOpenCV .",
-     "kind": "blog"
+     "link": "https://arxiv.org/abs/2612.38455",
+     "extract": "Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. Although effective under sparse inputs, both degrade sharply as view density grows. Pixel-aligned 3DGS predicts redundant per-pixel primitives that amplify…",
+     "kind": "paper"
     },
     {
-     "id": "d201f430dadd",
-     "title": "Vision Transformer Models vs CNNs: Choosing a Backbone for Enterprise Vision",
-     "source": "dev.to",
-     "date": "2026-12-23",
-     "link": "https://dev.to/jasperstewart/vision-transformer-models-vs-cnns-choosing-a-backbone-for-enterprise-vision-18hp",
-     "extract": "Choosing Between CNN and Transformer Vision Backbones Architecture debates become less abstract when a model has to meet a service-level objective, survive a new camera installation, and give reviewers evidence they can act on. The best backbone is the one that produces acceptable errors, latency,…",
-     "kind": "blog"
-    },
-    {
-     "id": "eadd5df2d17a",
-     "title": "Camsistency: Consistent Multi-Trajectory Video Re-Rendering via Training-Free Attention Routing",
+     "id": "0b554c1db636",
+     "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
      "source": "arXiv",
-     "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.37715v1",
-     "extract": "Camera-controlled video diffusion models re-render a monocular video of a dynamic scene along a novel camera trajectory. Along multiple trajectories, however, they generate each view independently, and the views are inconsistent in the unobserved regions, those not visible in the input video.…",
-     "kind": "paper"
-    },
-    {
-     "id": "f3226e4497d4",
-     "title": "How I packaged 17 YOLO models into standalone Windows exes (and what broke)",
-     "source": "dev.to",
      "date": "2026-12-23",
-     "link": "https://dev.to/omnivision/how-i-packaged-17-yolo-models-into-standalone-windows-exes-and-what-broke-2fci",
-     "extract": "Everyone who has shipped a YOLO model to a non-developer knows the real bottleneck isn't the model — it's the environment. CUDA version, PyTorch version, Python version. Miss one and the whole thing dies with a stack trace nobody wants to read. I spent the last few months turning 17 detection…",
-     "kind": "blog"
-    },
-    {
-     "id": "ddde3444c9df",
-     "title": "RwR: Reconstructing High-Resolution Features without Reconstruction Loss",
-     "source": "Hugging Face Daily Papers",
-     "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.36271",
-     "extract": "Universal feature upsamplers recover high-resolution (HR) features from arbitrary vision foundation models (VFMs), which is done by aggregating low-resolution (LR) features with a predicted kernel. Here, the kernel alone determines how LR features are aggregated, making it a key component in…",
+     "link": "https://arxiv.org/abs/2612.39200v1",
+     "extract": "AGI holds the promise of freeing people from the burden of work. Working agents offer a path toward that goal, but real work demands more than interpreting a single input or generating a fluent response. Agents must reconcile multiple materials, carry decisions across stages, and produce structured…",
      "kind": "paper"
     },
     {
-     "id": "17e9ee4b020c",
-     "title": "MORSE: Moving-Object Segmentation and Metric Localization via Radar-Visual Bundle Adjustment",
-     "source": "arXiv",
-     "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.37628v1",
-     "extract": "In this work we propose MORSE, a real-time pipeline for simultaneous moving object segmentation (MOS), ego motion estimation and mapping that utilizes radar, stereo images and an optional IMU. Radar Doppler measures metric ego velocity independently of vision, so ego motion and object velocities…",
-     "kind": "paper"
-    },
-    {
-     "id": "18d6e81d8723",
-     "title": "Ultralytics YOLO License for University Research Projects",
+     "id": "da9ae8d2b7a7",
+     "title": "Material Recovery Facility Cameras: Where to Put Them",
      "source": "Ultralytics",
-     "date": "2026-12-22",
-     "link": "https://www.ultralytics.com/blog/yolo-license-university-industry-research",
-     "extract": "Ultralytics YOLO licensing for university and industry research: what our licensing page, Enterprise terms and R&D terms say, quoted word for word.",
+     "date": "2026-12-24",
+     "link": "https://www.ultralytics.com/blog/material-recovery-facility-cameras",
+     "extract": "Where to put cameras in a material recovery facility, from tipping floor to bale: what each position can see, what it misses and how to set up the first.",
      "kind": "blog"
+    },
+    {
+     "id": "d0f107d1ac79",
+     "title": "Why so many factory AI cameras end up unplugged (it's rarely the camera)",
+     "source": "dev.to",
+     "date": "2026-12-24",
+     "link": "https://dev.to/epochflux/why-so-many-factory-ai-cameras-end-up-unplugged-its-rarely-the-camera-23li",
+     "extract": "By MD Shahariar Alom, Founder & CEO, EpochFlux. Last updated: December 23, 2026 Picture a Friday afternoon at a small plant. The new vision system at the end of line two has rejected another tray of perfectly good parts, and the shift lead has had enough. He reaches behind the cabinet and pulls the…",
+     "kind": "blog"
+    },
+    {
+     "id": "0d594be9d459",
+     "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
+     "source": "arXiv",
+     "date": "2026-12-23",
+     "link": "https://arxiv.org/abs/2612.39604v1",
+     "extract": "Instruction-guided video editing requires modifying target content while preserving unrelated structure and motion across time. Existing methods edit directly in pixel or latent space, packing 3D geometry, physical dynamics, and multi-step planning implicitly into neural weights. As a result, they…",
+     "kind": "paper"
+    },
+    {
+     "id": "73cb71aa2fd0",
+     "title": "OCR benchmark: Ultralytics YOLO26-OCR vs PP-OCRv6",
+     "source": "Ultralytics",
+     "date": "2026-12-24",
+     "link": "https://www.ultralytics.com/blog/ocr-benchmark",
+     "extract": "OCR benchmark on 350 forms: Ultralytics YOLO26m-OCR reads a form in 42.2 ms on GPU with 96.76% word F1. See how all five YOLO26-OCR sizes compare with PP-OCRv6.",
+     "kind": "blog"
+    },
+    {
+     "id": "cc19bfc757c5",
+     "title": "Why Smartphone Flash Ruins Fine Crease Detection in Browser Computer Vision (And How to Fix Input Framing)",
+     "source": "dev.to",
+     "date": "2026-12-24",
+     "link": "https://dev.to/myhandreading/why-smartphone-flash-ruins-fine-crease-detection-in-browser-computer-vision-and-how-to-fix-input-5bn2",
+     "extract": "When building mobile browser computer-vision experiences that inspect fine surface micro-topography—such as palmar flexion creases, paper grain, or embossed stamps—developers often assume turning on the smartphone's rear LED flash will improve signal-to-noise ratio. In practice, on-axis flash…",
+     "kind": "blog"
+    },
+    {
+     "id": "434b7fbdf8c8",
+     "title": "I Spent 2026 Evaluating 39 OCR Engines on 6 Tasks",
+     "source": "Towards Data Science",
+     "date": "2026-12-24",
+     "link": "https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/",
+     "extract": "How Gemini, Claude, Qwen, Mistral, Textract, and others compare on text, tables, schema, geometry, and price The post I Spent 2026 Evaluating 39 OCR Engines on 6 Tasks appeared first on Towards Data Science .",
+     "kind": "blog"
+    },
+    {
+     "id": "44459c39be19",
+     "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
+     "source": "arXiv",
+     "date": "2026-12-23",
+     "link": "https://arxiv.org/abs/2612.39464v1",
+     "extract": "Medical image segmentation involves outlining structures across diverse imaging modalities and organs. Existing approaches often rely on task-specific networks or dedicated mask decoders to predict whether each pixel belongs to the target. We found that tracing a boundary one point at a time…",
+     "kind": "paper"
+    },
+    {
+     "id": "440693365da3",
+     "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+     "source": "Hugging Face Daily Papers",
+     "date": "2026-12-23",
+     "link": "https://arxiv.org/abs/2612.38446",
+     "extract": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter…",
+     "kind": "paper"
     }
    ]
   },
   {
-   "id": "company-research",
+   "id": "latest-company-research",
    "title": "Latest company research",
    "articles": [
     {
-     "id": "e58c1cee8662",
-     "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+     "id": "251fd16c29d4",
+     "title": "A Sonnet for Another Machine",
      "source": "OpenAI",
-     "date": "2026-12-21",
-     "link": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-     "extract": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+     "date": "2026-12-23",
+     "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+     "extract": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
      "kind": "blog"
     },
     {
-     "id": "0b3614fe8a5d",
-     "title": "Mathematical proof discovery with Gemini",
+     "id": "aa4f30991e70",
+     "title": "Mistral Discovery: Open Science Research Team",
+     "source": "Mistral AI",
+     "date": "2026-12-22",
+     "link": "https://mistral.ai/news/mistral-discovery",
+     "extract": "Mistral Discovery is our new research team for science. Open models, datasets and tools built with scientists in physics, chemistry and mathematics.",
+     "kind": "blog"
+    },
+    {
+     "id": "709f90f1ba68",
+     "title": "Transforming raw NMR spectra into precise molecular structures",
      "source": "Google Research",
-     "date": "2026-12-18",
-     "link": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
-     "extract": "Algorithms & Theory",
+     "date": "2026-12-23",
+     "link": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+     "extract": "General Science",
      "kind": "blog"
     },
     {
-     "id": "5564a202199d",
-     "title": "Scaling Laws for Speech-Only Language Models",
-     "source": "Apple Machine Learning",
-     "date": "2026-12-18",
-     "link": "https://machinelearning.apple.com/research/scaling-laws-speech-models",
-     "extract": "Recent unified speech tokenisers are designed to capture paralinguistic and acoustic cues alongside linguistic content, allowing speech-only language models (spoken LMs) to model not only what is said but also how it is spoken, without text supervision. Yet when one next-token objective must…",
+     "id": "3bb121d18a25",
+     "title": "Tools for building a golden library for all of mathematics",
+     "source": "Anthropic Research",
+     "date": "2026-12-23",
+     "link": "https://www.anthropic.com/research/tools-for-a-golden-library",
+     "extract": "Our engineers have been working with mathematicians to formalize the current state of quantum topology in Lean. In a guest post, the quantum topologist David Jordan discusses building this library and how he hopes it might help mathematicians.",
      "kind": "blog"
     },
     {
-     "id": "819b11830a5d",
-     "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+     "id": "486873057475",
+     "title": "Animating worlds",
+     "source": "OpenAI",
+     "date": "2026-12-23",
+     "link": "https://openai.com/index/animating-worlds",
+     "extract": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+     "kind": "blog"
+    },
+    {
+     "id": "cbaca9efc6e8",
+     "title": "Market beyond your means",
      "source": "OpenAI",
      "date": "2026-12-18",
-     "link": "https://openai.com/index/human-oversight-of-ai-research",
-     "extract": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+     "link": "https://openai.com/index/market-beyond-your-means",
+     "extract": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
      "kind": "blog"
     },
     {
-     "id": "2ec1b5dfdc3b",
-     "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+     "id": "71a7806e34fd",
+     "title": "Controlling and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay",
+     "source": "NVIDIA",
+     "date": "2026-12-17",
+     "link": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/",
+     "extract": "Physical AI and simulation agents can run for hours or days. Consider an agent building a simulated warehouse packing cell. It writes code to arrange equipment,...",
+     "kind": "blog"
+    },
+    {
+     "id": "154306c06d97",
+     "title": "Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation",
+     "source": "Apple Machine Learning",
+     "date": "2026-12-17",
+     "link": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+     "extract": "Mixture-of-Experts (MoE) models are increasingly deployed alongside Speculative Decoding (SD) to accelerate inference, but combining the two is challenging. SD improves the inference speed of dense models by verifying groups of tokens in parallel. However, the inference speedup for SD with MoEs…",
+     "kind": "blog"
+    },
+    {
+     "id": "e6c2c83d4767",
+     "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
      "source": "Hugging Face",
-     "date": "2026-12-18",
-     "link": "https://huggingface.co/blog/qwen4-harness-adapters",
+     "date": "2026-12-17",
+     "link": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
      "extract": "",
      "kind": "blog"
     },
     {
-     "id": "c05138ec4d6e",
-     "title": "Progress on FlashProve: New features and improved efficiency",
-     "source": "Anthropic Research",
-     "date": "2026-12-17",
-     "link": "https://www.anthropic.com/research/progress-on-flashprove",
-     "extract": "FlashProve is our open-source research prototype for proving that an AI provider's replies are consistent with the model it committed to. This release adds a faster prover, longer contexts, architecture hiding, and steps toward floating-point proofs.",
-     "kind": "blog"
-    },
-    {
-     "id": "5505fd392f5a",
-     "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
-     "source": "Google Research",
-     "date": "2026-12-18",
-     "link": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
-     "extract": "Health & Bioscience",
-     "kind": "blog"
-    },
-    {
-     "id": "5f6ee648e939",
-     "title": "Ground Agents in Business Context with NVIDIA Auto-Ontology",
+     "id": "abd84ec527f0",
+     "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
      "source": "NVIDIA",
      "date": "2026-12-17",
-     "link": "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/",
-     "extract": "An analytics agent can combine data from finance, sales, and operations and still misjudge whether your business is on track to meet its goals. It needs the...",
-     "kind": "blog"
-    },
-    {
-     "id": "db2564c13285",
-     "title": "From better models to faster inference with Etched",
-     "source": "OpenAI",
-     "date": "2026-12-18",
-     "link": "https://openai.com/index/faster-inference-with-etched",
-     "extract": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
-     "kind": "blog"
-    },
-    {
-     "id": "9601ece5235c",
-     "title": "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search",
-     "source": "Apple Machine Learning",
-     "date": "2026-12-17",
-     "link": "https://machinelearning.apple.com/research/relevance-gated-personalization",
-     "extract": "Music search queries are often ambiguous: “red” could be a song, an album, or an artist, depending on the user’s intent. We present a relevance-gated personalization mechanism for Apple Music search. A lightweight user embedding, mean-pooled from the item embeddings in each user’s history, requires…",
+     "link": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+     "extract": "Diffusion models power many generative visual AI applications, including text-to-image, image editing, and video restoration. When a diffusion workload runs on...",
      "kind": "blog"
     }
    ]
