@@ -5,6 +5,11 @@
   "always": false
  },
  {
+  "id": "agentic-ai-workflows",
+  "title": "Agentic AI workflows",
+  "always": false
+ },
+ {
   "id": "computer-vision",
   "title": "Computer vision",
   "always": false

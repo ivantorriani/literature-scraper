@@ -90,6 +90,37 @@ TOPICS = _topics([
      ], [
          REVIEW, ARS, WIRED, QUANTA, MIT, SPECTRUM, feed("Hacker News", "https://hnrss.org/best", 0),
      ]),
+    ("Agentic AI workflows",
+     r"claude code|codex|cursor|copilot|(?:coding|ai|persistent|parallel|background) agent|ai coding|vibe coding|"
+     r"agent (?:team|skill|swarm|workflow|orchestration|harness\w*)|agentic|subagent|sub-agent|multi-agent|mcp|"
+     r"claude\.md|context engineering|harness engineering|worktree|software factor\w+",
+     'cat:cs.SE AND (abs:"coding agent" OR abs:"coding agents" OR abs:"agentic coding" OR abs:"Claude Code")', [
+         feed("Claude Developers", "https://claude.dev/rss.xml", 2),
+         feed("Simon Willison", "https://simonwillison.net/tags/coding-agents.atom"),
+         feed("Addy Osmani", "https://addyo.substack.com/feed"),
+         feed("Geoffrey Huntley", "https://ghuntley.com/rss/"),
+         feed("Elite AI Assisted Coding", "https://eliteaiassistedcoding.substack.com/feed"),
+         feed("Cobus Greyling", "https://cobusgreyling.substack.com/feed", 0.5),
+         page("HumanLayer", "https://www.humanlayer.dev/blog", r"/blog/(?!tags)[^/]{6,}$"),
+         page("Warp", "https://www.warp.dev/blog", r"/blog/[^/]{6,}$", 0.7),
+         page("LangChain", "https://www.langchain.com/blog", r"langchain\.com/blog/[^/]{6,}$", 0.7),
+         devto("claudecode"), devto("agenticcoding"),
+     ], [
+         feed("GitHub", "https://github.blog/ai-and-ml/feed/"),
+         feed("The New Stack", "https://thenewstack.io/category/ai/feed/", 0.7),
+         feed("Latent Space", "https://www.latent.space/feed"),
+         feed("Pragmatic Engineer", "https://newsletter.pragmaticengineer.com/feed"),
+         feed("Martin Fowler", "https://martinfowler.com/feed.atom"),
+         feed("Armin Ronacher", "https://lucumr.pocoo.org/feed.atom"),
+         feed("Hamel Husain", "https://hamel.dev/index.xml"),
+         feed("Philipp Schmid", "https://www.philschmid.de/rss"),
+         feed("Code with Andrea", "https://codewithandrea.com/rss.xml"),
+         feed("Turing Post", "https://www.turingpost.com/feed", 0.7),
+         feed("O'Reilly Radar", "https://www.oreilly.com/radar/feed/index.xml"),
+         feed("Builder.io", "https://www.builder.io/blog/feed/xml", 0.7),
+         feed("JetBrains", "https://blog.jetbrains.com/ai/feed/"), feed("InfoQ", "https://feed.infoq.com/", 0.8),
+         feed("Hacker News", "https://hnrss.org/best", 0),
+     ]),
     ("Computer vision",
      "computer vision|vision|visual|image|video|pixel|segmentation|object detection|detector|3d|"
      "gaussian splatting|nerf|depth estimation|camera|opencv|yolo|ocr|pose estimation",
