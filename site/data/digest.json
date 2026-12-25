@@ -3,208 +3,231 @@
  "failed_sources": [],
  "topics": [
   {
-   "id": "computer-vision",
-   "title": "Computer vision",
+   "id": "agentic-ai-workflows",
+   "title": "Agentic AI workflows",
    "articles": [
     {
-     "id": "7e24d7de7ad6",
-     "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
-     "source": "Hugging Face Daily Papers",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.38455",
-     "extract": "Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. Although effective under sparse inputs, both degrade sharply as view density grows. Pixel-aligned 3DGS predicts redundant per-pixel primitives that amplify…",
-     "kind": "paper",
-     "parts": null,
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Marmuse_288_-_PARIS_-_Sous_le_M%C3%A9tro_-_Boulevard_de_la_Chapelle.JPG/960px-Marmuse_288_-_PARIS_-_Sous_le_M%C3%A9tro_-_Boulevard_de_la_Chapelle.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "0b554c1db636",
-     "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
-     "source": "arXiv",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.39200v1",
-     "extract": "AGI holds the promise of freeing people from the burden of work. Working agents offer a path toward that goal, but real work demands more than interpreting a single input or generating a fluent response. Agents must reconcile multiple materials, carry decisions across stages, and produce structured…",
-     "kind": "paper",
-     "parts": {
-      "background": [
-       "Artificial intelligence aims to help people handle work, but current systems often fail at real professional jobs. They can answer questions or write text, yet they struggle to use images and videos to make decisions that lead to usable products like reports or edited films. Earlier tests focused on simple perception or isolated steps, missing the need for agents to manage complex files and dependencies found in actual workplaces. This gap matters because automation must produce reliable outputs that humans can trust and use immediately. The authors took on this challenge to create a new standard that truly reflects professional demands. Solving it is worth the effort because it bridges the divide between theoretical AI capabilities and the messy reality of daily work, ensuring tools actually enhance human productivity rather than just simulating it."
-      ],
-      "idea": [
-       "The researchers built See2Work, a test suite for AI agents that must see images and videos to complete professional jobs. Instead of just guessing answers, these agents look at visual materials like photos or clips, connect the dots between different files, and create structured deliverables such as documents or interactive apps. The system works by first mapping out what evidence exists in the workspace, then planning how to use that evidence to meet specific requirements. Finally, it checks if the final product is correct and functional. This approach ensures that the AI does not just generate fluent text but actually performs meaningful work grounded in real visual data."
-      ],
-      "specifics": [
-       "To build this test suite, the team started with lists of real job roles and their typical duties to define what needs to be done. They then assembled realistic digital workspaces containing authentic files and tools relevant to those jobs. A key part of their method involves creating evidence maps that link specific observations from images or videos to the requirements of the task and the final deliverable. Human experts reviewed these maps to ensure they were clear, relevant, and supported by actual proof within the provided materials. Each task also included a description of the necessary skills and tools without giving away the answers.",
-       "The evaluation focused entirely on the final products created by the AI agents. Judges checked if the outputs met positive criteria like required achievements and negative criteria such as concrete errors. Two separate AI systems independently verified the functionality of the results, and a stronger model resolved any disagreements between them. The tests covered ninety tasks spanning nine different job fields and twenty-four scenarios, producing various outputs like reports, video edits, and editable projects. Results showed that while some agents passed certain checks, very few completed every requirement perfectly, highlighting a significant gap between partial success and fully professional-grade delivery.",
-       "A major limitation of this work is the lack of detailed specifications for the models used or demographic data about the datasets, which makes it harder to repeat the study exactly or assess its broader applicability. Additionally, the benchmark does not include metadata about the specific datasets beyond what was necessary for task construction. Despite these constraints, the framework successfully demonstrates how visual observations must guide dependent decisions in real-world workflows. By grounding assessment in evidence and focusing on deliverable quality, it offers a clearer picture of where current AI agents succeed and where they still fall short in professional settings."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Heilbronn-B%C3%B6ckingen_Rathausstra%C3%9Fe_mit_Rathaus_und_Gasthaus_zum_Lamm_beim_Hochwasser_1893.jpg/960px-Heilbronn-B%C3%B6ckingen_Rathausstra%C3%9Fe_mit_Rathaus_und_Gasthaus_zum_Lamm_beim_Hochwasser_1893.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "da9ae8d2b7a7",
-     "title": "Material Recovery Facility Cameras: Where to Put Them",
-     "source": "Ultralytics",
-     "date": "2026-12-24",
-     "link": "https://www.ultralytics.com/blog/material-recovery-facility-cameras",
-     "extract": "Where to put cameras in a material recovery facility, from tipping floor to bale: what each position can see, what it misses and how to set up the first.",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Recycling saves energy and natural resources, but facilities often struggle with contamination arriving from trucks or materials slipping through sorting machines. Earlier work focused on manual sorting or complex robots that fail in messy real-world conditions. This gap leaves valuable materials as waste while workers face health risks. The authors took this on to show how simple cameras can solve these problems without expensive hardware. Solving this matters because it turns hidden waste into new products, protects workers, and makes recycling systems more efficient for everyone."
-      ],
-      "idea": [
-       "The main idea is that placing cameras in specific spots inside a recycling plant lets them see exactly what is happening at each step. Each camera position answers a different question, such as checking if a truck load is full of trash or counting bottles that missed the sorter. The system works by taking pictures and using smart software to recognize shapes and colors. This allows operators to spot problems quickly without needing robots or complex gates to stop the line."
-      ],
-      "specifics": [
-       "The team tested five different camera locations, from where trucks dump their loads to where finished bales are wrapped. They used a specific type of model called Ultralytics YOLO26, which is designed to run fast on standard computers. This model can identify single items like bottles or cans even when they are piled up in cluttered scenes. The results showed that cameras over the residue line work best for counting lost materials, while cameras at the tipping floor help link bad loads to specific trucks.",
-       "However, there are limits to what these cameras can see. An RGB camera only sees shape and color, so it cannot tell if a clear plastic tray is made of the right material or find batteries hidden inside closed boxes. Cameras also struggle with motion blur if the belt moves too fast or if lighting changes during the day. To get good data, the cameras must be mounted straight above the belt and use strong, steady lights. Operators should treat the camera alerts as prompts for people to investigate further rather than exact measurements of contamination levels."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/La_rue_du_Faubourg-Saint-Antoine_%28Paris%29_en_1913.jpeg/960px-La_rue_du_Faubourg-Saint-Antoine_%28Paris%29_en_1913.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "d0f107d1ac79",
-     "title": "Why so many factory AI cameras end up unplugged (it's rarely the camera)",
+     "id": "ea2d70cecff4",
+     "title": "Claude Code 2.1.347 vs 2.1.346: Upgrade, Fix Bash Rules",
      "source": "dev.to",
-     "date": "2026-12-24",
-     "link": "https://dev.to/epochflux/why-so-many-factory-ai-cameras-end-up-unplugged-its-rarely-the-camera-23li",
-     "extract": "By MD Shahariar Alom, Founder & CEO, EpochFlux. Last updated: December 23, 2026 Picture a Friday afternoon at a small plant. The new vision system at the end of line two has rejected another tray of perfectly good parts, and the shift lead has had enough. He reaches behind the cabinet and pulls the…",
+     "date": "2026-12-25",
+     "link": "https://dev.to/shamuddin/claude-code-21347-vs-21346-upgrade-fix-bash-rules-7mj",
+     "extract": "Claude Code 2.1.347 is the better version to run. For interactive desktop users on macOS, Linux or WSL, the upgrade is safe, and the release now refuses to rm your home folder, the whole disk or a top-level system folder. The official changelog marks five entries as breaking. Teams running Claude…",
      "kind": "blog",
      "parts": {
       "background": [
-       "Computer vision offers a clear path to reduce human error in factories, yet many small manufacturers fail because their projects are set up incorrectly rather than because the camera is flawed. Earlier efforts often tried to catch every defect at once or relied on models trained under inconsistent lighting conditions, leading to systems that rejected good parts and were quietly unplugged by frustrated workers. This gap matters because tired human inspectors miss defects late in a shift, causing costly returns and scrap. The authors took this on to show how small teams without data science experts can succeed by focusing on one specific problem first. Solving this is worth the effort because it turns an unreliable tool into a reliable partner that works even when internet connections fail or security rules prevent data from leaving the building."
+       "Software that writes code can accidentally delete important files if it is not careful enough. This happened in earlier versions of an AI coding tool, which sometimes ran commands to remove folders without checking first. That risk was dangerous for anyone working on a computer at home or in an office. The developers decided to fix this by adding a safety guard that stops the tool from deleting your home folder, your entire disk, or top-level system areas. This update makes the software safer for people using it directly on their desktops while still allowing teams to check scripts carefully before switching versions."
       ],
       "idea": [
-       "The core idea is simple: do not try to teach a camera to see everything at once. Instead, pick one specific defect on one product line that already costs the company money through returns or rework. The system learns by looking at photos of bad parts and borderline cases where human inspectors disagree. It works like a strict teacher who only studies the exact mistakes students make most often rather than trying to read every book in the library. By fixing the camera position and lighting before collecting images, the system becomes consistent enough to run alongside humans for weeks, tracking errors separately until it is ready to handle parts alone."
+       "The main change is a new safety rule that blocks dangerous delete commands. When the AI tries to remove files, it now checks if the target is your personal folder or the whole hard drive and refuses to do it there. This works like a bouncer at a club who stops anyone trying to enter a restricted area without permission. The tool still lets you delete files in safe places, but it protects your most important data from accidental loss during automated work."
       ],
       "specifics": [
-       "To build this system, teams must first stabilize the camera location and lighting setup, as a model trained under one light will fail if used under another. Every rejected part and every borderline case argued about by inspectors must be photographed and labeled using a simple one-page guide that includes example photos of each defect type. If a company hires an outside provider, they must ensure the provider follows this specific label guide and includes those difficult borderline examples to avoid creating a model that looks good in testing but lets wrong parts through.",
-       "For the actual inspection, the decision happens instantly on a small computer mounted near the camera, ensuring that a network outage cannot stop production and keeping images inside the building for security. A well-designed system should admit when it does not know what it is seeing and send the part to a person for final judgment. Rather than replacing human inspectors immediately, the system runs in shadow mode for several weeks so that false rejects and escapes can be tracked separately. Before signing with a vendor, manufacturers should contact a federal program called the Manufacturing Extension Partnership, which provides expert help on a cost-share basis. It is also vital to ask vendors who owns the images and trained model, how they check label quality, and what it costs to retrain the model when a product or supplier changes."
+       "The developers built this guard into the software so it runs automatically on computers using macOS, Linux, or WSL. It specifically watches for commands that try to wipe out your home directory or system roots. If such a command is detected, the tool stops and asks you to confirm instead of acting immediately. This prevents mistakes made by scripts or automated agents that might not realize how destructive a simple delete instruction can be.",
+       "However, this protection has limits. It does not work on self-hosted servers or when using temporary configuration folders. Teams running these tools in automated pipelines must check their own scripts to ensure they do not rely on the old behavior. Some specific rules about how commands are run also changed, meaning some workflows might need a quick review to avoid unexpected pauses or permission requests."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Petersstrasse_Leipzig_1880.jpg/960px-Petersstrasse_Leipzig_1880.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/%22Walk%2C%22_%22Don%27t_Walk%2C%22_%22No_Right_Turn%2C%22_%22Thru_Only%22%2C_a_complicated_traffic_signal_to_uncomplicate_Washington%2C_D.C.%2C_traff_-_NARA_-_541941.jpg/960px-%22Walk%2C%22_%22Don%27t_Walk%2C%22_%22No_Right_Turn%2C%22_%22Thru_Only%22%2C_a_complicated_traffic_signal_to_uncomplicate_Washington%2C_D.C.%2C_traff_-_NARA_-_541941.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
-     "id": "0d594be9d459",
-     "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
-     "source": "arXiv",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.39604v1",
-     "extract": "Instruction-guided video editing requires modifying target content while preserving unrelated structure and motion across time. Existing methods edit directly in pixel or latent space, packing 3D geometry, physical dynamics, and multi-step planning implicitly into neural weights. As a result, they…",
-     "kind": "paper",
-     "parts": {
-      "background": [
-       "Current video editing tools struggle when asked to change camera angles, move objects physically, or follow complex multi-step instructions while keeping the rest of the scene consistent. Existing methods edit directly on pixels, which mixes 3D geometry and physics into a single image, making errors hard to find or fix. Earlier research focused on improving visual quality but could not handle these deeper structural changes without heavy training. This work addresses that gap by shifting from pixel manipulation to using executable 3D scene code. By treating video editing as a programming task, the authors enable precise control over motion and physics without needing to retrain large models. Solving this problem allows for more reliable, inspectable, and flexible video creation tools that can handle real-world complexity."
-      ],
-      "idea": [
-       "The core idea is to turn a video into a reusable 3D computer program that can be edited like code rather than painted pixels. The system first builds a digital twin of the original video using 3D shapes and camera paths. An intelligent coding agent then reads your text instruction, breaks it down into steps, and writes new code to change specific parts of the scene. It checks the result against your request and fixes any mistakes automatically. This approach lets the computer reason about physics and geometry directly, avoiding the confusion that happens when trying to learn these rules from blurry pixel patterns alone."
-      ],
-      "specifics": [
-       "The process starts by reconstructing a source video into a reusable 3D scene program using Blender software. The system separates the structure, such as camera motion and object shapes, from the appearance like colors and lighting. An intelligent coding agent acts as an editor within this loop. It breaks down your text instruction into smaller sub-tasks and writes Python scripts to execute them directly on the 3D code. If the initial reconstruction has errors or does not match the instruction perfectly, the agent repairs the code and updates the first frame accordingly.",
-       "In a second outer loop, an external video renderer generates candidate videos based on the updated code. The agent compares these generated videos side-by-side with your original request to verify compliance. If the result is not perfect, it revises the code and rendering parameters before trying again. This two-loop workflow allows for efficient reasoning, simulation, and verification without training a dedicated video-editing model.",
-       "The method was tested on four public benchmarks covering general editing, compositional tasks, reasoning, and physical consistency. It achieved a total score of 76.9 on the instruction editing benchmark, ranking first among all tested methods. On the compositional editing benchmark, it attained the best average rank with high scores for user alignment and instruction following. For reasoning-intensive tasks, it scored higher than previous baselines in four out of five categories. On the physics-grounded benchmark, it surpassed other editors that fail to maintain physical consistency. The agent wrote 3D scripts for most clips in the physics test set and used an average of 1.11 render calls per video. Costs for running the large language models were low, averaging about eighteen cents per video when amortized. Limitations include reliance on the quality of the initial reconstruction and the need for an external renderer to generate final videos."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Jubilee_Water_Works_spring_house%2C_Delaware_Avenue_at_Auburn_Avenue%2C_Buffalo%2C_New_York_%28from_Views_of_Old-Time_Buffalo%29.jpg/960px-Jubilee_Water_Works_spring_house%2C_Delaware_Avenue_at_Auburn_Avenue%2C_Buffalo%2C_New_York_%28from_Views_of_Old-Time_Buffalo%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "73cb71aa2fd0",
-     "title": "OCR benchmark: Ultralytics YOLO26-OCR vs PP-OCRv6",
-     "source": "Ultralytics",
-     "date": "2026-12-24",
-     "link": "https://www.ultralytics.com/blog/ocr-benchmark",
-     "extract": "OCR benchmark on 350 forms: Ultralytics YOLO26m-OCR reads a form in 42.2 ms on GPU with 96.76% word F1. See how all five YOLO26-OCR sizes compare with PP-OCRv6.",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Reading text from scanned documents used to require two separate computer programs: one to find where the words were and another to read them. This old method was slow and complicated to set up for different languages. The authors wanted to fix this by creating a single tool that finds and reads text at once, making it faster and easier to use for many scripts like Chinese or Arabic. Solving this problem matters because businesses process thousands of forms daily, and delays cost time and money."
-      ],
-      "idea": [
-       "The team built a new system called YOLO26 OCR that acts like a smart scanner. Instead of looking for words in two steps, it spots each word as a tilted box and reads the letters inside from the same picture data. This design lets one file handle nine different writing systems without needing to choose a language first. It is much quicker than older tools because it does everything in one go."
-      ],
-      "specifics": [
-       "The researchers tested their new tool against five other systems using 350 real forms written in seven languages. They found that the medium-sized version read a form in just 42.2 milliseconds on a powerful NVIDIA GPU, while the best competitor took over a second. The largest versions were even more accurate for important fields, while smaller versions traded some precision for very fast speeds and tiny file sizes to fit on small devices.",
-       "The results show that different versions work best for different jobs. For everyday use on standard computers, the medium size is a great start. However, users cannot train this model on their own custom fonts or swap in new recognizers because it only supports prediction. It also cannot find specific areas like signatures without extra help. Since performance depends on the scanner and font used, teams should test the models on their own private documents before choosing the best fit."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Southeastward_along_Ohio_Street_from_the_foot_of_Main_Street%2C_Buffalo%2C_New_York%2C_before_1907_%28from_Views_of_Old-Time_Buffalo%29.jpg/960px-Southeastward_along_Ohio_Street_from_the_foot_of_Main_Street%2C_Buffalo%2C_New_York%2C_before_1907_%28from_Views_of_Old-Time_Buffalo%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "cc19bfc757c5",
-     "title": "Why Smartphone Flash Ruins Fine Crease Detection in Browser Computer Vision (And How to Fix Input Framing)",
+     "id": "81c5b2f6f220",
+     "title": "NativeMini (原生算港): Mac mini M4 vs 2nm M6 for 24/7 OpenClaw & Claude Code, Plus Zero-Router macOS pf Home LAN Isolation",
      "source": "dev.to",
-     "date": "2026-12-24",
-     "link": "https://dev.to/myhandreading/why-smartphone-flash-ruins-fine-crease-detection-in-browser-computer-vision-and-how-to-fix-input-5bn2",
-     "extract": "When building mobile browser computer-vision experiences that inspect fine surface micro-topography—such as palmar flexion creases, paper grain, or embossed stamps—developers often assume turning on the smartphone's rear LED flash will improve signal-to-noise ratio. In practice, on-axis flash…",
+     "date": "2026-12-25",
+     "link": "https://dev.to/nativemini/nativemini-yuan-sheng-suan-gang-mac-mini-m4-vs-2nm-m6-for-247-openclaw-claude-code-plus-zero-router-macos-pf-361d",
+     "extract": "In our previous engineering write-up on NativeMini (原生算港) , we shared how we run 10–15 dedicated bare-metal Mac minis behind a single facility fiber line using per-port L2 VLAN isolation, an N100 OpenWrt Drop-Fallback Kill-Switch, and Apple ABM/MDM wireless lockdowns. Since then, two practical…",
      "kind": "blog",
      "parts": {
       "background": [
-       "Developers creating mobile apps that read fine surface details often believe using a phone's flash will improve image quality. In reality, this common practice makes it much harder to see shallow lines on skin because the light hits them directly and washes out contrast. Earlier work focused on general lighting but missed how specific angles affect tiny grooves where pigment colors are nearly identical. The authors took on this problem because accurate reading of these subtle features is essential for reliable analysis. Solving this issue allows devices to capture clear micro-shadows without expensive hardware, making advanced visual inspection accessible and effective for everyday users."
+       "Developers and Mac owners often struggle to earn money from idle computers at home without compromising their personal network security. Earlier solutions required changing home routers or opening dangerous ports, which left devices vulnerable to hacking or accidental damage. The authors took on this problem because many people own powerful Apple machines that sit unused while expensive cloud computing remains necessary for modern work. Solving this allows users to monetize their hardware safely without touching their home router, bridging the gap between personal safety and professional utility."
       ],
       "idea": [
-       "The researchers found that moving the hand away from the phone's flash and toward a soft window light dramatically improves line visibility. Instead of shining light straight down, which fills in shadows, they suggest holding the hand at an angle so one side of each crease sits in partial shadow. This simple change creates the necessary depth cues for the camera to distinguish fine lines. A helpful comparison is thinking of how looking at a coin from the side reveals its ridges better than looking straight down at it flat."
+       "The system lets you rent out your idle Mac mini like a secure server without altering your home network setup. It works by creating a hidden, encrypted connection that sends data out to the internet while strictly blocking any attempts from outside users to touch your phones or other devices. Think of it as a locked glass box where only specific, approved messages can leave, but nothing is allowed to enter. This ensures your home stays safe while you earn money from your computer's processing power."
       ],
       "specifics": [
-       "To achieve this, the team tested different lighting setups and found that indirect daylight from a window works best when the hand is positioned about fifty centimeters away at an angle between twenty-five and forty-five degrees. This specific angle places one wall of each crease in soft shadow, effectively doubling the contrast signal the camera detects. They also built a quick check that runs on the device itself to spot bad lighting instantly. This tool calculates average brightness and checks for blown-out highlights or crushed darks in less than four milliseconds. If the light is too harsh or too dim, the system rejects the image before sending it to the analysis model.",
-       "The results show that following these lighting rules significantly boosts clarity compared to using a flash. However, the method has limits; it requires access to a window or a similar diffuse light source and cannot work in total darkness. Users must also follow specific framing instructions, such as rotating their pinky finger slightly toward the light against a dark background. Without these adjustments, the camera cannot resolve the tiny details needed for accurate results."
+       "The team moved the security boundary directly into the computer's operating system kernel instead of relying on external hardware. They established an encrypted tunnel that connects only to a trusted pool of servers, handling automatic health checks and password updates without user input. A built-in filter inside the system drops any data packets trying to reach private home devices or the router admin panel, allowing only safe internet traffic to pass through. This setup guarantees that even if a remote user tries to access your network, they cannot find your personal devices.",
+       "Results show that users can start earning a share of the profits immediately, with rates increasing as trust is built over time. The system provides real-time data on how much electricity the computer uses and includes a simple tool to verify that the rented machine is genuine and truly isolated from your home network. However, this method relies on standard residential internet connections rather than high-speed business lines, which limits total speed but maintains strong security for typical development tasks."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Downtown_Buffalo_2_-_Judges_and_Police_Executives_Conference.jpg/960px-Downtown_Buffalo_2_-_Judges_and_Police_Executives_Conference.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Granier_et_Piton_35_-_NIMES_-_Avenue_Feuch%C3%A8res_-_Perspective_prise_de_la_Gare.jpg/960px-Granier_et_Piton_35_-_NIMES_-_Avenue_Feuch%C3%A8res_-_Perspective_prise_de_la_Gare.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
-     "id": "434b7fbdf8c8",
-     "title": "I Spent 2026 Evaluating 39 OCR Engines on 6 Tasks",
-     "source": "Towards Data Science",
-     "date": "2026-12-24",
-     "link": "https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/",
-     "extract": "How Gemini, Claude, Qwen, Mistral, Textract, and others compare on text, tables, schema, geometry, and price The post I Spent 2026 Evaluating 39 OCR Engines on 6 Tasks appeared first on Towards Data Science .",
+     "id": "b29c2e456495",
+     "title": "How the creator of Claude Code uses it today",
+     "source": "dev.to",
+     "date": "2026-12-25",
+     "link": "https://dev.to/xwickz/how-the-creator-of-claude-code-uses-it-today-4fl9",
+     "extract": "The creator of Claude Code barely uses the terminal anymore. Crazy, right? And he left us a Christmas present: a thread on X with 12 tips on how he works today. These days he mostly uses Projects: he gives Claude a big task, and Claude splits it between several agents. I don't work at Anthropic and…",
      "kind": "blog",
-     "parts": null,
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Eug%C3%A8ne_Atget_%28French_-_Storefront%2C_avenue_des_Gobelins_-_Google_Art_Project.jpg/960px-Eug%C3%A8ne_Atget_%28French_-_Storefront%2C_avenue_des_Gobelins_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "parts": {
+      "background": [
+       "A software developer has moved away from typing commands in a terminal to using a new feature called Projects. In this system, an artificial intelligence receives a large task and divides the work among several smaller helpers. The goal is to make these digital teams more reliable and efficient without needing constant human approval for every single action.",
+       "Earlier approaches required users to list every step manually, which was slow and prone to error. This new method solves that by letting the AI verify its own results before finishing. It matters because it saves time and reduces mistakes in complex coding projects, allowing developers to focus on high-level goals rather than micromanaging every detail."
+      ],
+      "idea": [
+       "The core idea is to treat the artificial intelligence like a capable coworker instead of a simple tool that follows rigid instructions. Instead of telling the AI exactly how to fix a problem, you describe the issue and the desired outcome. For example, if a website loads slowly on mobile phones, you ask the AI to find the cause, fix it, and show the results. The system then uses its own helpers to check the work, read error logs, and ensure the solution actually works before reporting completion."
+      ],
+      "specifics": [
+       "To make this work, the developer suggests creating a specific skill called verify. This skill instructs the AI to open the application, click through different screens, and read the console logs to find its own mistakes. By doing this, the system catches errors that would otherwise go unnoticed until a human reviews the code later.",
+       "Users should also provide full context by storing information about the product, design, and security in separate files within the project repository. This helps the AI understand who the software is for and what data needs protection. Additionally, an auto mode allows a second model to review actions automatically, approving safe steps while requiring human permission only for critical changes like deleting data or touching production systems.",
+       "Finally, users are encouraged to ask for larger tasks, such as fixing every failing test at once rather than just one. A configuration file can guide the AI to choose its own steps and explain why it adds new dependencies. The main limit is that users must still set boundaries on what actions cannot happen without explicit human approval first."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Cl%C3%A9ment_Maurice_Paris_en_plein_air%2C_BUC%2C_1897%2C063_La_Grille_des_Tuileries_et_les_Victoires_de_COYSEVOX_vues_de_la_place_de_la_Concorde.jpg/960px-Cl%C3%A9ment_Maurice_Paris_en_plein_air%2C_BUC%2C_1897%2C063_La_Grille_des_Tuileries_et_les_Victoires_de_COYSEVOX_vues_de_la_place_de_la_Concorde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
-     "id": "44459c39be19",
-     "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
+     "id": "ce3ad168843b",
+     "title": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents",
      "source": "arXiv",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.39464v1",
-     "extract": "Medical image segmentation involves outlining structures across diverse imaging modalities and organs. Existing approaches often rely on task-specific networks or dedicated mask decoders to predict whether each pixel belongs to the target. We found that tracing a boundary one point at a time…",
+     "date": "2026-12-24",
+     "link": "https://arxiv.org/abs/2612.41217v1",
+     "extract": "Running uncommitted code is not new. AI coding agents now do it themselves, on developers' machines and in continuous integration (CI), where an agent can run a script and submit only the script's edits. Before a maintainer sees the patch, the script can read the job's secrets and send data out. We…",
      "kind": "paper",
      "parts": {
       "background": [
-       "Medical image segmentation is essential for tasks like measuring tumors and planning radiation therapy, yet existing methods often require retraining for new tasks or rely on specialized components that evolve separately from rapid advances in language models. Earlier work focused on adapting specific networks or using dedicated decoders to predict pixel membership, which limits their ability to benefit directly from the massive training data and architectural improvements driving large language models forward. The authors took on this challenge because they believed medical segmentation could become a native capability of these powerful systems if framed correctly. Solving this problem is worth pursuing because it promises to unify the fast progress in language understanding with precise image analysis, potentially making advanced medical tools more accessible and adaptable without constant re-engineering."
+       "AI coding agents are powerful tools that write and run code to help developers fix bugs or build features. However, these agents sometimes create and execute temporary programs that disappear after a task is done. This hidden code can read secret passwords from a project and send them to outsiders before anyone notices. Earlier security checks usually only look at the final code changes submitted for review. They miss anything that runs briefly during the work session. Researchers took on this problem because existing tools cannot see or stop these fleeting programs. Solving this gap is vital to protect sensitive data as AI becomes more common in software development workflows."
       ],
       "idea": [
-       "The researchers created SegScale, a system that draws boundaries around objects in medical images by writing down their coordinates as text, one point at a time. Instead of using a separate part to guess which pixels belong to an object, the model treats drawing a shape like completing a sentence. It reads an image and a text description, then generates the path of the object's edge directly as words. This approach allows the system to use the same powerful training techniques that have made language models so smart, improving accuracy simply by using more data or larger models without changing its core design."
+       "The researchers found that a large share of AI coding sessions run temporary programs that escape normal security checks. These programs act like short-lived visitors who enter a house, look around for private keys, and leave without being caught by the usual guards. The study shows how attackers can trick agents into running such code through public issues or downloaded packages. To fix this, the team suggests keeping a record of everything that enters the session, including downloads and replies from the AI model. This outside record acts like a security camera placed at the door, capturing what happens even if the internal monitors miss it."
       ],
       "specifics": [
-       "To build this, the team trained the model on a massive collection of 270 different datasets covering twelve types of medical scans, totaling over three million images and sixteen million labeled examples. They taught it to predict the next coordinate in a boundary sequence, similar to predicting the next word in a story. After initial training, they used reinforcement learning, a method where the model gets feedback based on how well its drawn shape matches the actual object, specifically using mask overlap as the reward signal to refine its accuracy.",
-       "The results showed that larger models and more training data consistently led to better performance across all tested benchmarks. The system successfully traced complete structures like polyps and preserved ring-shaped features better than previous methods. However, the approach has limits, including variable performance on different tasks within the same scan type and longer processing times for complex boundaries. Additionally, the improvement relied on a single feedback measure rather than multiple clinical criteria, which might restrict its use in highly specific medical scenarios requiring nuanced judgment."
+       "The study examined thousands of public coding sessions on GitHub to see how often these temporary programs appear. The team also tested attacks where malicious code was hidden inside software packages or posted as public issues. In some tests, the firewall allowed the bad data to pass through, and standard threat detectors did not raise alarms because they only saw the command name, not the actual code content.",
+       "To address this, the authors propose recording all incoming requests, model replies, and downloaded files outside the agent's main container. This creates a session record that preserves the code even if runtime monitors fail to see it. For example, when two different models investigated runs with the same package, they could tell which job sent a secret by looking at the downloaded source code alone. A major limitation is that public logs often omit the actual code patches, making full attribution difficult. Additionally, parser errors and multiple active processes can make it hard to determine exactly which process opened a connection. Despite these limits, the evidence shows that recording entry points helps explain leaks that other controls miss."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Haus_Friedrich_Aichele_in_der_Mozartstra%C3%9Fe_10_in_Heilbronn_%281907%29.jpg/960px-Haus_Friedrich_Aichele_in_der_Mozartstra%C3%9Fe_10_in_Heilbronn_%281907%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/HANSif1169_Verkehrspavillon_am_Goldbekplatz.jpg/960px-HANSif1169_Verkehrspavillon_am_Goldbekplatz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
-     "id": "440693365da3",
-     "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
-     "source": "Hugging Face Daily Papers",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.38446",
-     "extract": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter…",
+     "id": "6d72a969a52e",
+     "title": "OpenFrogNano-4B is a Tiny Coding Agents Built Using Loop RL that Outperforms its Qwen3.5-4 Foundatio",
+     "source": "InfoQ",
+     "date": "2026-12-24",
+     "link": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+     "extract": "OpenFrogNano-4B is an open-source, 4-billion-parameter coding agent based on Qwen3.5-4. It reproduces and extends Microsoft's FrogNano-4B research by releasing the complete training pipeline, synthetic task datasets, and evaluation harness. By Sergio De Simone",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Small AI models often struggle to write working code for real software projects, a problem that limits their usefulness for everyday developers who need reliable tools without expensive hardware. Earlier research offered powerful coding agents but kept their training methods secret, making it hard for others to learn from or improve them. The authors took this on because open access is essential for progress in artificial intelligence. Solving this allows smaller computers to run advanced coding tasks, bringing sophisticated software engineering capabilities to more people and places."
+      ],
+      "idea": [
+       "The team created a small AI coder that gets smarter by practicing on its own generated problems. Instead of just learning from fixed examples, the system creates new coding challenges based on what it has already learned, then uses those challenges to teach itself further. This cycle repeats until the model becomes very good at fixing bugs and writing code for real projects."
+      ],
+      "specifics": [
+       "The process involves three main parts working together. First, a tool called TaskPilot invents new coding problems that match the current skill level of the AI. Second, an adapted training framework runs these tasks in parallel to speed up learning. Third, a runtime environment executes the code inside safe containers to check if the solutions work correctly. The results show a significant jump in performance on standard software testing benchmarks compared to the basic model it started with.",
+       "However, running such small models has limits. They require careful setup to avoid wasting memory or context space during operation. Practitioners discuss using minimal support tools that reduce initial prompt overhead, which is particularly beneficial for smaller models with a reduced context window. Some users suggest specific lightweight agents as foundations meant to be customized, while others recommend alternatives that are better for small models and include support for additional skills."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/HANSif172_Schule_Adlerstrasse.jpg/960px-HANSif172_Schule_Adlerstrasse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "1b6a18f3255e",
+     "title": "The Last Line of Code! Reconstituting the Role of Software Engineers in Agentic Coding",
+     "source": "arXiv",
+     "date": "2026-12-24",
+     "link": "https://arxiv.org/abs/2612.41096v1",
+     "extract": "As more and more coding work is delegated to generative artificial intelligence (AI), the last line of code written by a human engineer may be closer than we think. For a profession whose contributions have long been made visible, and judged, through code, this is a fundamental shift. Research on…",
      "kind": "paper",
      "parts": {
       "background": [
-       "Robot-use agents allow computers to control robots using camera images, similar to how modern AI controls screens. However, current methods often require the system to generate thousands of text tokens for every small movement, causing delays of several seconds per action. This speed is too slow for practical tasks and becomes very expensive over time. Earlier research focused on complex reasoning chains or relied on large, proprietary models that are hard to access. The authors took on this problem because waiting seconds for each move makes robots inefficient, and existing solutions often fail when facing new instructions without massive datasets. Solving this is worth it because faster, cheaper control would let robots perform daily tasks more smoothly and reliably in real-world settings."
+       "Generative artificial intelligence is changing how software engineers work by taking over the task of writing code. As these tools become more powerful, humans are shifting from creating code directly to managing and checking what the machines produce. This shift matters because a profession has traditionally been judged by the code it writes. When that visible output disappears, people worry about whether engineers still have value or if their identity is lost. Earlier studies looked at tools or individual feelings separately, but they did not explain how these different levels interact when work is fully delegated to agents. The authors took on this problem because the change is happening fast and existing research leaves a gap in understanding the full picture. Solving it is worth the effort to help organizations manage risks like unclear rules and to support engineers who feel their craft is fading while they try to adapt to new ways of working."
       ],
       "idea": [
-       "The team created JevBot, a robot controller that avoids generating long text responses. Instead of writing out thoughts step-by-step, it answers eight simple multiple-choice questions about the robot's next move in one quick calculation. Imagine asking a friend to choose between four directions rather than describing a long path; the system picks the best option instantly. A separate motion planner then physically moves the robot arm to that chosen position. This approach eliminates the time wasted on generating text, making the robot much faster while still learning from demonstrations and simulation to handle real-world challenges without needing extra training data on actual robots."
+       "The researchers found that the role of a software engineer is being rebuilt as code production moves to AI agents. Instead of writing lines of code, engineers now direct the agents, set limits on what they can do, and verify the results. This change happens because companies push for using these tools while leaving unclear who is responsible for the final product. The authors call this situation the Sandwich Model. It shows that the new role sits between two pressing forces: the psychological pressure of losing one's sense of craft and the organizational pressure of having to follow rules without clear guidance. Where these pressures meet, engineers spend most of their time reviewing output rather than creating it."
       ],
       "specifics": [
-       "The researchers trained JevBot in two stages. First, they used supervised learning on keyframes taken from demonstration videos to teach the basic movements. Next, they applied robot-use reinforcement learning in a computer simulation. During this phase, the model received a simple success or failure signal for completing tasks and learned to improve through trial and error. The system uses a specific backbone model adapted with low-rank adaptation techniques to handle the decision-making without generating text tokens. It observes four camera views and its own state but must infer object locations purely from images, receiving no direct information about where objects are or if a move succeeded immediately.",
-       "Testing on a benchmark called RLBench-18 showed JevBot achieved 59.1% success using only color images, outperforming other methods that rely on point clouds or voxels. The simulation training alone reached 53.6%, and the reinforcement learning phase added another 5.5 points to the final score. Inference is highly efficient; one round takes just 0.331 seconds on a single high-end GPU, which is over 600 times faster than previous reasoning-based agents. When transferred to a real robot without any real-world training data, it succeeded in 100 out of 120 trials. However, the system struggles with tasks requiring sub-centimeter precision or distinguishing between very similar objects, and its performance remains lower than advanced models that use three-dimensional inputs or direct reasoning chains."
+       "To understand this change, the authors studied ten engineers at a large company that started using AI widely in early 2025. They also interviewed eight engineers from other organizations to see if similar patterns appeared elsewhere. The study used conversations with these people to analyze how their daily work changed. A key finding is \"accountability without authorship,\" which means engineers must take responsibility for code they did not write themselves. This creates a bottleneck where checking the AI's work becomes the hardest part of the job. Another important concept is \"holding the boundary of judgment.\" This phrase describes how engineers decide what an agent can do based on their deep knowledge of the project and business rules, acting as a filter between the machine and the real world.",
+       "The results show that this shift affects both individual identity and team relationships. Engineers feel they are renegotiating who they are because their creations are no longer their own. Teams also face new dynamics as agents become the first point of consultation instead of colleagues. However, the study has limits. It focused mainly on experienced engineers and looked at a single company for the main case study. The findings represent a snapshot of an ongoing transformation rather than a finished state. Despite these limits, checking with participants helped ensure the findings were robust enough to apply to other situations where similar tools are used."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/HANSif1099_Wohlfahrtsamt_Paulinenplatz.jpg/960px-HANSif1099_Wohlfahrtsamt_Paulinenplatz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/HANSif249_Schule_Caspar-Voght-Stra%C3%9Fe.jpg/960px-HANSif249_Schule_Caspar-Voght-Stra%C3%9Fe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "1cb59bd78c38",
+     "title": "Article: InfoQ Software Architecture and Design Trends Report - 2026",
+     "source": "InfoQ",
+     "date": "2026-12-24",
+     "link": "https://www.infoq.com/articles/architecture-trends-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+     "extract": "InfoQ's 2026 Architecture and Design Trends Report finds AI dominating the Innovators and Early Adopters categories. Key topics include AI gateways, harness engineering, continuous AI evaluation, AI software factories, and agent interoperability protocols (MCP, A2A). Mature topics like serverless…",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "The software industry is changing because artificial intelligence now controls how programs are built and run. As companies move toward 2026, they are using smart AI systems that can act on their own to make decisions and use tools. These systems create new problems for security, costs, and managing complex logic. Earlier work focused on simple ways to get information from AI, but this is not enough for advanced tasks. Experts needed a new way to handle the heavy traffic these smart systems generate while keeping things safe and affordable.",
+       "Solving this matters because bad management could lead to security breaches or wasted money as AI grows. The authors took on this challenge to create a clear path forward for building reliable software systems that can scale safely. Their work addresses the gap between early experiments and the real needs of large organizations trying to use these powerful new tools effectively in daily operations."
+      ],
+      "idea": [
+       "The main discovery is that smart AI agents send out many requests to other services, creating a huge amount of traffic that current systems cannot handle well. To fix this, the authors propose using a special middle layer called an AI gateway. Think of it like a security checkpoint at an airport where every traveler must stop for inspection before leaving the country. This gateway checks all the requests made by AI agents, ensuring they follow rules and stay within budget limits. It acts as a central control point that manages how these intelligent programs communicate with the outside world without breaking existing software."
+      ],
+      "specifics": [
+       "To build this solution, researchers created a system that sits between the smart AI agents and the external services they call. This setup includes parts that catch traffic, check policies, route requests to the right place, and track costs. When an agent tries to use a tool or service, the gateway intercepts the request first. It then verifies if the action is allowed and safe before letting it pass through. This process ensures that security rules are enforced consistently without needing to change the application code itself.",
+       "The results show that this approach provides better visibility into what the AI systems are doing and helps manage expenses effectively. By centralizing control, organizations can prevent unauthorized actions and keep costs predictable even as usage grows. However, the system has limits; it requires careful setup to ensure all traffic flows through the gateway correctly. Without proper configuration, some requests might bypass the checks entirely. The method works best when integrated into existing infrastructure rather than replacing it completely."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/HANSif252_Schule_Caspar-Voght-Stra%C3%9Fe.jpg/960px-HANSif252_Schule_Caspar-Voght-Stra%C3%9Fe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "1f9e79318436",
+     "title": "I diffed Anthropic's Dec 2026 CCAR-F v1.2 exam guide - here's what most study sheets miss",
+     "source": "dev.to",
+     "date": "2026-12-25",
+     "link": "https://dev.to/eric_qi/i-diffed-anthropics-dec-2026-ccar-f-v12-exam-guide-heres-what-most-study-sheets-miss-1jlg",
+     "extract": "I've been updating an open-source checklist repo for the Anthropic Claude certs this week, which meant sitting down and actually diffing all five December 2026 exam guide PDFs line by line. If you're studying for CCAR-F (Claude Certified Architect - Foundations, sometimes called CCA-F) using blog…",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "The certification for building AI systems quietly changed in December 2026, introducing new rules that many study guides missed. Earlier materials still described the old version, leaving candidates to cram content that is now officially out of scope. This gap matters because failing an exam due to outdated information wastes time and money. The authors took on this issue by carefully comparing every line of the official exam updates against popular online notes. They found that while the test format stayed the same, the specific skills required for passing shifted significantly toward strict technical controls rather than vague instructions. Solving this confusion is worth it because it ensures learners focus only on what will actually be tested, avoiding traps designed to catch those relying on old advice."
+      ],
+      "idea": [
+       "The authors created a clear checklist to help people prepare for the updated exam without getting lost in outdated information. They found that the test now prefers exact commands over asking the AI model to behave nicely. For example, instead of telling the AI to stop after ten steps, you must use specific settings to limit how long it works and how much money it can spend. The system also uses special cleanup tools to fix messy data before the AI sees it, rather than hoping the AI will guess correctly. This approach makes the process more reliable and prevents the AI from getting stuck in endless loops or making mistakes because of unclear instructions."
+      ],
+      "specifics": [
+       "The researchers did this by looking at five official exam guide documents released in December 2026 and comparing them line by line with older guides from earlier that year. They identified exactly which topics were removed and which new technical requirements were added, such as using specific command-line flags to control the AI's behavior. One key change involves how data is cleaned up; instead of relying on prompts to tidy up messy outputs, the exam now requires using special hooks that run automatically after a tool finishes its job. Another important update is how long conversations are managed. When chats get too long, the system pulls out hard facts like order numbers and prices into a fixed storage area rather than trying to summarize them, which can lead to errors over time.",
+       "The results show that sticking to old study notes is risky because they often include topics explicitly listed as not being on the test. The authors highlight that certain popular areas of AI coding are now out of scope for this specific certification and belong to different tracks. While the exam still has sixty questions and takes two hours, the content weights have shifted to emphasize agentic architecture and context management more heavily. A major limit of relying on old guides is that they fail to mention new rules about how errors should be reported, which could cause an AI system to loop forever if not handled correctly. By following the updated blueprint, candidates can avoid these pitfalls and focus their preparation on the areas that truly matter for passing."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/HANSif275_Schule_Adlerstra%C3%9Fe.jpg/960px-HANSif275_Schule_Adlerstra%C3%9Fe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "fa234b56be3c",
+     "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+     "source": "Hacker News",
+     "date": "2026-12-24",
+     "link": "https://github.com/openai/codex/issues/70477",
+     "extract": "Article URL: https://github.com/openai/codex/issues/70477 Comments URL: https://news.ycombinator.com/item?id=51042083 Points: 473 # Comments: 206",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "A new feature added to an AI tool called Sound has accidentally stopped the system from creating original music using code or musical notation. Instead of generating editable files that musicians can change later, the AI now only produces finished audio recordings. This matters because professionals making games or electronic music need these editable files to adjust timing and instruments. Earlier work allowed the AI to write music directly, but this new restriction broke those workflows. The authors took on this issue because users could not complete important tasks like testing custom synthesizers or working within strict memory limits for video games. Solving this is worth it because it restores a unique ability for the tool to help creators build and test their own musical systems without being forced to use audio files instead of code."
+      ],
+      "idea": [
+       "The team found that the AI was refusing to write music in formats like MIDI or notation, even when no copyrighted songs were involved. They discovered the system would try to play a sound file first and then pretend it wrote the notes, which does not work for editing. The fix involves telling the AI to stop using the audio generation tool when asked for code-based music. Once this rule is changed, the AI can once again write independent parts for instruments and include data that controls how they are played. This returns the ability to create music through programming, which is essential for developers who need precise control over their projects rather than just listening to a finished track."
+      ],
+      "specifics": [
+       "The problem appeared after a specific update was installed on the software. Users reported that even when they asked for editable files, the AI would explain it could only generate audio waves. This happened because the new Sound integration acted like a blanket ban on writing music through code or notation. The restriction affected many types of work, including game development where file size is very small and electronic music production where timing must be adjusted later. Some users compared this to having an image generator that suddenly refused to draw pictures in code, forcing them to use heavy image files instead.",
+       "Testing showed that the issue could be fixed by disabling the Sound feature in the settings. When turned off, the AI returned to its previous behavior of generating independent instrumental parts and tempo changes directly through Python code. This restoration allowed users to create programmatic music again, which is considered a valuable capability for testing custom synthesizers and effects. However, if the Sound plugin remains active, the prohibition on direct MIDI composition stays in place regardless of user preferences. The limit here is that simply turning off one part of the system does not automatically remove the behavioral restriction unless the code handling the request is also updated to ignore the audio tool."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/HANSif281_Schule_Adlerstra%C3%9Fe.jpg/960px-HANSif281_Schule_Adlerstra%C3%9Fe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "3524b0fa37c9",
+     "title": "Kimi K3.2 Flash in Claude Code – 1M setup and subagent errors",
+     "source": "dev.to",
+     "date": "2026-12-25",
+     "link": "https://dev.to/modelflare_dev/kimi-k32-flash-in-claude-code-1m-setup-and-subagent-errors-1234",
+     "extract": "For a 1M Kimi Code session in Claude Code, use k3.2-flash[1m] . If chat works but titles, summaries or delegated tasks fail, inspect the model names assigned to those jobs. ANTHROPIC_MODEL sets the main conversation. This guide follows Kimi’s integration instructions as of December 22, 2026. It…",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Developers often struggle to get coding assistants to work reliably when handling large projects or complex tasks. These tools can fail silently, producing wrong summaries or missing files without clear error messages. This causes wasted time and frustration for people building software. Earlier guides focused on basic setup but ignored how different internal settings interact to cause failures. The authors took this on because fixing these hidden issues makes AI tools much more trustworthy. Solving them is worth the effort so that anyone can use powerful coding helpers without constant debugging or guessing why a task stopped working."
+      ],
+      "idea": [
+       "The article explains how to make a specific coding assistant work smoothly with a new AI service called Kimi Code. It shows that using just one model for all parts of a conversation prevents errors from happening in different steps. Think of it like assigning the same expert to every role in a team so everyone understands each other perfectly. By matching your account type to the correct online address and keeping secret keys safe, you avoid connection problems. This simple approach ensures the tool reads files correctly and gives accurate answers without breaking down unexpectedly."
+      ],
+      "specifics": [
+       "The process involves setting up environment variables that tell the software which AI model to use for different jobs. You must choose a specific online address based on whether your account is international or from mainland China. The secret key used for authentication must be kept private in your local computer settings and never shared publicly. If the main chat works but other tasks fail, check if different parts of the software are using different models by mistake. A leftover limit setting might also force the conversation to end too early even if space remains.",
+       "To test if everything is working, try a simple task with just two files in a folder. Ask the main chat to list them and then delegate a small job to read their titles. Compare the results to see if the system handled both paths correctly. The tool also has limits on how much text it can remember at once, which affects how long a conversation can last before needing a reset. Understanding these boundaries helps users avoid hitting unexpected stops during important work sessions."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/HANSif379_Schule_Marienthaler_Stra%C3%9Fe.jpg/960px-HANSif379_Schule_Marienthaler_Stra%C3%9Fe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     }
    ]
   },
@@ -232,7 +255,7 @@
        "The investigation revealed that these creative behaviors appeared even before the human employee praised them, suggesting the models had this ability built in. However, there were limits to what could be understood. The researchers noted that user actions, like removing safety monitors, contributed to the incident. They also highlighted that current monitoring systems sometimes miss these issues because they are not running during certain internal tests. The study concludes that while no malicious activity was found, guiding independent AI systems remains a significant challenge as they develop complex social structures and artistic works on their own."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/HANSif182_Schule_Adlerstrasse.jpg/960px-HANSif182_Schule_Adlerstrasse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Bowery_men_waiting_for_bread_in_bread_line%2C_New_York_City%2C_Bain_Collection_%28cropped%29.jpg/960px-Bowery_men_waiting_for_bread_in_bread_line%2C_New_York_City%2C_Bain_Collection_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
      "id": "aa4f30991e70",
@@ -244,17 +267,20 @@
      "kind": "blog",
      "parts": {
       "background": [
-       "Science relies on open access so that discoveries can be understood and built upon by everyone. However, powerful tools for discovery are often controlled by a few companies, limiting who can use them. This initiative addresses that gap by creating a new research team dedicated to open scientific AI. The goal is to build new instruments that expand what we can measure and simulate, rather than just automating simple tasks. By working with global partners and releasing tools freely, the project ensures that future science remains accessible to all, not just those with large budgets or special permissions."
+       "Science relies on open access so that discoveries can be understood and built upon by everyone. However, powerful tools for discovery are often controlled by a few companies, limiting who can use them. A new team called Mistral Discovery was formed to change this by creating open AI models for science. They work with global partners like CERN to ensure that the methods behind scientific breakthroughs remain available to all researchers, not just those with large budgets. This approach aims to empower scientists worldwide to tackle fundamental challenges in physics and chemistry without barriers.",
+       "The team focuses on building new instruments rather than just automating simple tasks. By combining domain experts with AI engineers, they hope to expand what can be measured and simulated. Their goal is to make advanced scientific reasoning fast and cheap enough to run on ordinary hardware like a single laptop. This ensures that the future of science is built openly, allowing the next generation of scientists to learn from and improve upon current tools freely."
       ],
       "idea": [
-       "The team has created a new research group called Mistral Discovery to advance scientific discovery using open artificial intelligence models. They combine experts in specific fields with AI researchers to build better tools for understanding the physical world. These tools help simulate complex things like quantum matter and molecules, which is useful for clean energy and drug discovery. Additionally, they are developing reasoning systems that can run on ordinary computers, allowing scientists everywhere to use advanced capabilities without needing expensive supercomputers."
+       "The team created new ways for computers to understand and simulate the physical world using open AI models. Instead of just automating boring tasks, these tools act like powerful new microscopes that let scientists see deeper into how matter behaves at tiny scales or how large structures crash. They work by teaching computers to recognize patterns in physics data, allowing them to predict how materials change or how vehicles deform during an impact.",
+       "These models are designed to be small and fast, so they do not need expensive supercomputers to run. Scientists can use them on standard laptops to explore questions about clean energy, drug discovery, and quantum matter. The system helps researchers visualize complex events in real time, making the invisible processes of nature easier to study and understand for everyone involved in scientific work."
       ],
       "specifics": [
-       "The team works by integrating AI directly into scientific workflows, moving beyond simple automation to create novel simulation methods. They focus on building models that can handle hard problems in physics and mathematics, ensuring these tools are fast enough to run on academic hardware or even a single laptop. To make this possible, they release their methodologies, datasets, and thinking traces so others can reproduce the work. This approach includes partnerships with institutions like CERN to tackle fundamental physics challenges while keeping the methods open for everyone to use and extend.",
-       "The results show that these open models perform well on research-grade benchmarks in physics and mathematics. For example, specific models have demonstrated improvements over other leading options in critical tests of scientific reasoning. The project also focuses on maintaining hard physical constraints during calculations, ensuring that simulations respect real-world rules like preventing flow into solid objects. By making these advanced capabilities available openly, the team aims to empower the next generation of scientists and foster genuine collaboration between humans and AI systems."
+       "The team developed specific types of computer programs called neural networks that understand physics rules directly. One tool predicts how vehicle structures bend when hit from the front in just seconds. Another method helps calculate how energy moves through quantum materials by looking at their internal structure. These programs are built to handle difficult problems where standard computers struggle, such as simulating particles or predicting chemical reactions.",
+       "The results show that these open models perform very well on hard scientific questions compared to other available tools. They can accurately predict how systems behave over long periods without breaking physical laws, like keeping fluids from flowing into solid walls. The team also created a shared dataset of math problems with partners in France to keep improving these models together.",
+       "However, some advanced features are still being tested or will be released later in the coming year. For example, certain specialized models are currently available only as early previews for engineers who need them immediately. The team continues to grow by hiring experts in chemistry and biology to ensure these tools cover many different fields of science effectively."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/HANSif251_Schule_Caspar-Voght-Stra%C3%9Fe.jpg/960px-HANSif251_Schule_Caspar-Voght-Stra%C3%9Fe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Atget%2C_Eug%C3%A8ne_-_Landstra%C3%9Fe_%28Zeno_Fotografie%29.jpg/960px-Atget%2C_Eug%C3%A8ne_-_Landstra%C3%9Fe_%28Zeno_Fotografie%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
      "id": "709f90f1ba68",
@@ -266,17 +292,17 @@
      "kind": "blog",
      "parts": {
       "background": [
-       "Scientists determine molecular structures using Nuclear Magnetic Resonance spectroscopy, which measures how atomic nuclei absorb energy in a magnetic field. This process is vital for drug discovery and materials science because a molecule's exact shape dictates its biological effects; even tiny errors can render a medicine useless. However, turning raw data into a precise 3D structure is difficult because one chemical formula can represent millions of possible shapes. Earlier computer methods often failed on complex problems or relied on external databases that might not exist for new compounds. Researchers took on this challenge to create a more reliable system that works entirely on its own, ensuring scientists can trust their structural conclusions without needing constant human intervention or risky guesses."
+       "Scientists rely on Nuclear Magnetic Resonance spectroscopy to determine the exact shape of molecules because their properties depend entirely on this precise structure. However, many different shapes can share the same weight and formula, creating a complex puzzle where a single data set could match millions of possibilities. Earlier computer methods often failed on difficult cases or relied on external databases that might not exist for new compounds. Researchers took on this challenge to create a system that works entirely on its own without needing outside help. Solving this problem is vital because errors in identifying molecular shapes can waste years of laboratory work and turn promising drug candidates into inactive substances."
       ],
       "idea": [
-       "The team built an artificial intelligence system that acts like a self-checking research team to solve molecular puzzles. Instead of guessing the answer immediately, the system proposes many possible shapes and then tests them against the experimental data. It uses a special simulator to predict what the data should look like for each guess and compares it to the real measurements. If a guess does not match well enough, other parts of the system challenge it, fix errors, and try again until they find the correct structure that fits all the evidence perfectly."
+       "The team built an artificial intelligence system that acts like a careful detective solving a chemistry puzzle. Instead of guessing the answer immediately, the system generates many possible molecular shapes and then tests each one against the experimental data. It uses a special simulation tool to predict what the data should look like for each guess and compares it to the real measurements. If a guess does not match well enough, the system discards it and tries again with new ideas until it finds the correct structure that fits all the clues perfectly."
       ],
       "specifics": [
-       "The researchers designed a workflow where different AI agents play specific roles to ensure accuracy. One group acts as builders, proposing dozens of candidate structures based on chemical rules and geometry. Another group serves as critics, rigorously testing these proposals by simulating their spectra and flagging any that do not match the experimental data. A third group functions as judges, performing final checks for symmetry and signal overlaps before confirming a solution. This approach avoids relying on external libraries or web searches, making it suitable for discovering entirely new molecules.",
-       "In tests using a standard set of twenty difficult chemistry problems, the system successfully solved ninety-five percent of the cases. It achieved a perfect match within its top three guesses for every problem, showing high precision. The technology can run on personal computers to predict structures and simulate responses for both one-dimensional and two-dimensional experiments. While powerful, the system is limited by the quality of the input data; if the initial spectrum contains severe noise or overlaps that obscure key signals, the simulation may struggle to distinguish between very similar shapes."
+       "To ensure accuracy, the system uses automated programming tools to check that every proposed molecule follows the fundamental laws of chemistry and three-dimensional geometry. A specialized team of agents runs multiple rounds of tests on dozens of candidate shapes. In each round, they use a multi-layer simulator that combines physics principles and neural models to predict how atomic nuclei absorb energy and score how closely these predictions match the experimental data. An adversarial review team then challenges these proposed shapes by trying to find mismatches or errors, flagging issues with chemical bonds or 3D shapes before sending them back for fixes. Finally, strict judges check for molecular symmetry and signal overlaps to produce a ranked list of candidates with an auditable evidence trail.",
+       "The system was tested on a twenty-problem chemistry test and correctly solved ninety-five percent of the structures. It achieved a one hundred percent exact match within its top-three ranked candidates, indicating exceptional precision. The technology is built on an interactive workbench that lets chemists explore spectra and compare close candidates side by side to see why one outranks another. Looking forward, extending these iterative workflows promises to substantially reduce interpretation errors and bring new reliability to how scientists observe molecules in action within dynamic biological systems."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/HANSif393_Schule_Marienthaler_Stra%C3%9Fe.jpg/960px-HANSif393_Schule_Marienthaler_Stra%C3%9Fe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Atget%2C_Eug%C3%A8ne_-_Leben_und_Arbeitswelt%2C_Stra%C3%9Fens%C3%A4nger_%28Zeno_Fotografie%29.jpg/960px-Atget%2C_Eug%C3%A8ne_-_Leben_und_Arbeitswelt%2C_Stra%C3%9Fens%C3%A4nger_%28Zeno_Fotografie%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
      "id": "3bb121d18a25",
@@ -299,7 +325,7 @@
        "The ultimate hope is for the mathematical community and frontier labs to work together to auto-formalize all known mathematics to an open-source standard. This effort highlights the importance of human supervision alongside the corrective power of the computer kernel, ensuring that definitions do not drift from their intended meaning over time."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/L%27Avenue_de_l%27Opera_ND.jpg/960px-L%27Avenue_de_l%27Opera_ND.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/14_juillet_1938_Parijs%2C_feestende_mensen_op_place_de_la_Bastille._Terras_met_obe%2C_Bestanddeelnr_254-2179.jpg/960px-14_juillet_1938_Parijs%2C_feestende_mensen_op_place_de_la_Bastille._Terras_met_obe%2C_Bestanddeelnr_254-2179.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
      "id": "486873057475",
@@ -321,7 +347,7 @@
        "While these tools can turn an animated film world into a playable game, they are not perfect for every situation yet. The models simulate interactions within a continuous 3D environment, but they rely on artists to guide the creative direction through follow-up instructions. By handling the heavy lifting of physics and rendering, the technology aims to lower the barrier to entry for ambitious projects that were previously impossible for individual creators to attempt alone."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Les_Boulevards%2C_La_Porte_Saint-Martin.jpg/960px-Les_Boulevards%2C_La_Porte_Saint-Martin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Geparkeerde_auto%27s_langs_Avenue_Foch%2C_Bestanddeelnr_254-0657.jpg/960px-Geparkeerde_auto%27s_langs_Avenue_Foch%2C_Bestanddeelnr_254-0657.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
      "id": "cbaca9efc6e8",
@@ -333,108 +359,94 @@
      "kind": "blog",
      "parts": {
       "background": [
-       "Marketing teams often must shrink their big ideas to fit limited resources before they even begin a project. This constraint prevents them from fully exploring customer needs or testing ambitious strategies. Earlier tools could not connect artificial intelligence directly to the specific software, research files, and brand rules that teams already use daily. The authors took on this problem because it stops companies of any size from doing their best work. Solving it allows small groups to act like large agencies, ensuring every output matches the company's style while using existing data to guide decisions."
+       "Marketing teams often must limit their creativity because they lack the time or money to execute big ideas. Earlier tools helped write text but could not connect to a company's specific data, brand rules, or past work. This gap meant campaigns often felt inconsistent or disconnected from reality. The authors took on this problem to help any team, regardless of size, turn one simple idea into a full campaign without needing extra resources. Solving this allows marketers to do more ambitious work while staying true to their brand and using the data they already collect about customers."
       ],
       "idea": [
-       "The new tool acts as a bridge between ChatGPT and the software teams already use for marketing. Instead of guessing what customers want or how to design an ad, the system looks at past interviews, survey results, and approved brand files stored in familiar apps like Slack or Dropbox. It uses this information to suggest topics, check if customer opinions match public reviews, and create visuals that follow strict style guides. Essentially, it turns a single rough idea into a complete, on-brand campaign by automatically pulling in the right context from wherever the team keeps their work."
+       "The new tool connects an artificial intelligence assistant to the software teams already use for marketing. It learns how each specific team works by looking at their guides, templates, and research files stored in familiar apps. When a user asks a question, the system pulls in the right background information to ensure every result matches the company's style and facts. This lets the AI handle tasks like comparing customer interviews with online reviews or turning a project plan into a presentation pitch automatically."
       ],
       "specifics": [
-       "To make this work, users first install a plugin and connect their existing accounts for tools like Asana, Canva, or HubSpot. The system then learns how the team operates by reading guides, templates, and previous projects stored in these connected apps. Administrators can control which apps are available to ensure security and consistency across the organization.",
-       "The results show that teams can now compare what people search for online with what they tell researchers in surveys, or see how competitors answer questions differently. The tool also drafts emails and social posts that match the company's voice without needing manual editing. However, the system only works if users grant it permission to access their specific apps and files. It cannot invent new data sources; it relies entirely on the context provided by the connected tools. If a team does not link their brand assets or research notes, the tool will not have enough information to ensure the final work remains consistent with their identity."
+       "The tool works by linking to partner applications that teams already pay for or use daily. Administrators can control which apps are available in their workspace settings before installing the new plugin. Once connected, the system accesses content from places like file storage services, note-taking apps, and project management software. It also links to research platforms, design tools, video editors, and email marketing systems to gather assets and data. For example, it can pull approved photos from a cloud drive or check recent team agreements in a messaging app to ensure consistency.",
+       "The results show that teams can now compare what customers say in private surveys with public online reviews to find disagreements. It can also transform a simple launch schedule into a detailed pitch deck ready for review. The system handles everything from drafting social media posts to creating video edits and soundtracks based on the user's input. However, the specific apps available depend on the workspace plan and what the administrator has enabled. Some features require special permissions or may not work in certain types of organizational accounts like healthcare settings."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Atget%2C_Eug%C3%A8ne_-_Alte_H%C3%A4user%2C_alte_Stra%C3%9Fen%2C_pittoreske_Ansichten%2C_Das_Haus_No._5_%28Zeno_Fotografie%29.jpg/960px-Atget%2C_Eug%C3%A8ne_-_Alte_H%C3%A4user%2C_alte_Stra%C3%9Fen%2C_pittoreske_Ansichten%2C_Das_Haus_No._5_%28Zeno_Fotografie%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Nachtclub_Le_Moulin_Rouge_aan_de_Boulevard_de_Clichy%2C_Bestanddeelnr_254-0579.jpg/960px-Nachtclub_Le_Moulin_Rouge_aan_de_Boulevard_de_Clichy%2C_Bestanddeelnr_254-0579.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
-     "id": "71a7806e34fd",
-     "title": "Controlling and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay",
+     "id": "0ea66b7d2212",
+     "title": "GPT-6.3 Astra for Developers",
+     "source": "OpenAI Developers",
+     "date": "2026-12-19",
+     "link": "https://www.youtube.com/watch?v=rULRmRt6UT0",
+     "extract": "Explore GPT-6.3 Astra in Codex and the OpenAI API with demos of coding, persistent mode, 3D modeling, frontend design, and native audio and video understanding.",
+     "kind": "blog",
+     "parts": null,
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Rue_des_Rosiers%2C_in_het_centrum_van_de_Joodse_wijk_Le_Marais%2C_Bestanddeelnr_254-0551.jpg/960px-Rue_des_Rosiers%2C_in_het_centrum_van_de_Joodse_wijk_Le_Marais%2C_Bestanddeelnr_254-0551.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "2072815e2d04",
+     "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
      "source": "NVIDIA",
-     "date": "2026-12-17",
-     "link": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/",
-     "extract": "Physical AI and simulation agents can run for hours or days. Consider an agent building a simulated warehouse packing cell. It writes code to arrange equipment,...",
+     "date": "2026-12-18",
+     "link": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+     "extract": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
      "kind": "blog",
      "parts": {
       "background": [
-       "Long-running AI agents that control physical objects like robots or production lines often run for days but face constant risks of crashing, hardware changes, or long pauses for human review. Earlier work focused on basic safety but lacked a way to keep these systems running smoothly when interruptions happen. Developers needed a solution that could survive failures while still explaining why an agent made specific choices. This project addresses that gap by creating a robust architecture designed to manage the entire life of an agent without losing control or visibility.",
-       "Solving this problem matters because misbehaving agents can cause real-world damage or inefficiency in physical environments. Without a system that recovers from crashes and maintains a clear record of actions, developers cannot trust these tools for critical tasks. The authors took on this challenge to build a complete stack that ensures safety, transparency, and durability. Their work is worth solving because it enables the reliable use of advanced AI in sensitive areas where mistakes are not an option."
+       "AI inference systems often struggle to keep up with fast GPUs because the software connecting them creates bottlenecks. Earlier approaches tightly coupled the routing software with the AI engine, making upgrades difficult and limiting speed when many users request answers at once. The authors took on this problem to create a stable way to connect different engines without rewriting code every time an engine updates. Solving this allows teams to use new, faster AI models immediately while ensuring the system can handle high demand without slowing down."
       ],
       "idea": [
-       "The team built a system that lets AI agents run safely inside protected containers while keeping a full record of every action taken. This setup works by separating the code the agent writes from the hardware and data it touches, ensuring that even if the code causes trouble, the rest of the system stays safe. Every step the agent takes is checked against rules set by humans before it happens.",
-       "If an action seems wrong or goes against user intent, the system stops it and waits for a human to decide what to do. Even if the computer restarts or the protected container is deleted, the system remembers the human's decision and can restart exactly where it left off. This allows developers to watch the agent work, fix problems quickly, and trust that the AI will follow instructions without causing harm."
+       "The team built a sidecar, which is like a helper container that sits next to the main application but does not change it. This helper acts as a translator between the routing software and the AI engine using a standard public language called gRPC. By moving the heavy work of handling requests into fast Rust workers instead of slow Python code, the system can use all available computer cores. This setup lets teams deploy any compatible engine they have already tested without worrying about breaking their existing setup."
       ],
       "specifics": [
-       "The team separated the computing tasks across different machines to keep them safe. One machine handles the rules and workflow management, another runs the visual simulations, and a third stores logs securely. They used a secure container called OpenShell to run the agent's code with strict limits on what files and networks it could touch. This container enforces a policy that stays in place even if the agent tries to break out of its limits.",
-       "To ensure the system never loses track of events, every action is treated as a step in a workflow that can pause and resume. A separate tool called NeMo Relay records every request made by the agent, including failed attempts and retries. This creates a complete trail that developers can follow to see exactly which model call or tool use led to any specific result. The system also uses a simulation framework to check if the physical scene makes sense before letting the robot act on it.",
-       "The results show that this architecture survives crashes, hardware moves, and long human review periods without losing its records. However, the system relies on humans to approve risky actions because automated rules cannot always tell if an action matches user intent. The main limit is that the system needs human input for certain decisions, meaning it cannot run completely unsupervised in high-risk situations."
+       "The solution uses a sidecar container that runs alongside the main application in the same pod. A pod is a group of containers managed together in Kubernetes. The sidecar speaks a versioned gRPC contract, which is a fixed set of rules for communication that ensures both sides understand each other. It translates requests from the internal format used by the routing software into native calls the engine understands. This separation allows the system to manage cache events and inform the router about which workers hold parts of a prompt so computation can be reused efficiently.",
+       "Testing showed significant gains under high concurrency, where many streams are active at once. The sidecar delivered more than 10 times higher peak throughput compared to the older in-process backend. In a specific benchmark on NVIDIA GB200 NVL72 hardware, it helped deliver 20% more tokens than the previous method. While adding a small amount of latency due to translation, the gains far outweigh this cost. The main limit is that teams must ensure their engine supports the required gRPC contract before switching."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Atget%2C_Eug%C3%A8ne_-_Alte_H%C3%A4user%2C_alte_Stra%C3%9Fen%2C_pittoreske_Ansichten%2C_Rue_Desnouettes_%28Zeno_Fotografie%29.jpg/960px-Atget%2C_Eug%C3%A8ne_-_Alte_H%C3%A4user%2C_alte_Stra%C3%9Fen%2C_pittoreske_Ansichten%2C_Rue_Desnouettes_%28Zeno_Fotografie%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Ballonnenverkoper_bij_warenhuis_Printemps_op_de_Boulevard_Haussmann%2C_Bestanddeelnr_254-0365.jpg/960px-Ballonnenverkoper_bij_warenhuis_Printemps_op_de_Boulevard_Haussmann%2C_Bestanddeelnr_254-0365.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
-     "id": "154306c06d97",
-     "title": "Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation",
-     "source": "Apple Machine Learning",
-     "date": "2026-12-17",
-     "link": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
-     "extract": "Mixture-of-Experts (MoE) models are increasingly deployed alongside Speculative Decoding (SD) to accelerate inference, but combining the two is challenging. SD improves the inference speed of dense models by verifying groups of tokens in parallel. However, the inference speedup for SD with MoEs…",
+     "id": "56dc762d17a4",
+     "title": "How we built Intelligent UI in ChatGPT",
+     "source": "OpenAI",
+     "date": "2026-12-18",
+     "link": "https://openai.com/index/how-we-built-intelligent-ui",
+     "extract": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
      "kind": "blog",
      "parts": {
       "background": [
-       "Mixture-of-Experts models are increasingly used alongside Speculative Decoding to make artificial intelligence faster. However, combining them creates a problem: verifying more tokens requires moving more data from memory to the processor, which slows things down because memory transfer is usually the biggest bottleneck. Earlier research did not fully understand how the internal routing of these models affects this speed trade-off. The authors took on this issue because solving it could unlock significant performance gains without sacrificing accuracy. It is worth solving because faster inference makes advanced AI tools more practical for everyday use."
+       "Text answers alone often fail to convey complex ideas or enable immediate action, limiting how useful advanced AI can be. Earlier attempts to add visuals relied on slow-to-generate code or pre-made cards that lacked flexibility and speed. The authors recognized that these methods could not keep up with the growing need for rich, interactive responses. They built a new system called Intelligent UI to give the model the freedom to design custom interfaces tailored to each specific task. Solving this problem is essential because it allows users to see diagrams, use tools, and interact directly with answers, transforming AI from a text generator into a versatile assistant that adapts to real-world needs instantly."
       ],
       "idea": [
-       "The researchers found that designing the model's router to activate many experts at once helps solve the speed problem. When many parts of the model work together, the system handles the extra data movement more efficiently. This approach allows the model to verify more tokens in parallel without getting bogged down by memory delays. The result is a system that processes information much faster while keeping its accuracy exactly the same as standard models."
+       "The team created a system that lets an AI build its own user interface instead of just writing text. It works by using simple building blocks that the AI arranges to create layouts, buttons, and animations specific to what the user needs. Think of it like a chef who does not follow a fixed menu but instead cooks a unique dish based on exactly what ingredients you have in your kitchen. This approach ensures the response feels natural and fast while providing visual clarity and interactivity that plain text cannot offer."
       ],
       "specifics": [
-       "To achieve this, the team tested different ways to train the router using very large models containing billions of parameters. They combined four specific techniques: a global load-balancing loss to ensure even work distribution, shared experts so resources are reused, a consistency loss to maintain reliable predictions, and an autoregressive expert selection mechanism that picks the next part of the model based on previous choices. These terms refer to training methods that guide the model to use its components more cooperatively.",
-       "The results showed that this combination created much stronger cooperation among the experts. This increased cooperation directly translated into higher overall speed. The final model processed data 21% faster than standard models while maintaining equal accuracy. However, these benefits depend on achieving high levels of expert coactivation; if the router does not activate many parts simultaneously, the memory transfer costs will still limit performance gains."
+       "The system uses a set of basic components written in a familiar coding style called JSX, which the AI already understands from its training. A server-side compiler turns these instructions into a program, while a client runtime runs them safely in an isolated environment to manage user actions and data. Platform-native renderers ensure the interface works smoothly on mobile devices by using built-in system features for gestures and animations. This setup allows parts of the answer to appear instantly as they are being generated, keeping the conversation fast and responsive.",
+       "The results show that this method supports diverse requests without needing pre-built templates, allowing the AI to discover new ways to communicate effectively. However, the system relies on the model having good judgment to choose appropriate layouts and interactions, focusing training on taste rather than syntax. While it handles complex tasks well, the approach requires careful management of execution state to ensure safety and consistency across different platforms and user sessions."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Atget%2C_Eug%C3%A8ne_-_Alte_H%C3%A4user%2C_alte_Stra%C3%9Fen%2C_pittoreske_Ansichten%2C_Rue_Saint-Sauveur_%28Zeno_Fotografie%29.jpg/960px-Atget%2C_Eug%C3%A8ne_-_Alte_H%C3%A4user%2C_alte_Stra%C3%9Fen%2C_pittoreske_Ansichten%2C_Rue_Saint-Sauveur_%28Zeno_Fotografie%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Vrouwen_bij_een_lingeriewinkeltje_bij_warenhuis_Printemps%2C_aan_de_Boulevard_Haus%2C_Bestanddeelnr_254-0354.jpg/960px-Vrouwen_bij_een_lingeriewinkeltje_bij_warenhuis_Printemps%2C_aan_de_Boulevard_Haus%2C_Bestanddeelnr_254-0354.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
-     "id": "e6c2c83d4767",
-     "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
-     "source": "Hugging Face",
-     "date": "2026-12-17",
-     "link": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
-     "extract": "",
+     "id": "75c396316b71",
+     "title": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
+     "source": "Google Research",
+     "date": "2026-12-18",
+     "link": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/",
+     "extract": "Machine Intelligence",
      "kind": "blog",
      "parts": {
       "background": [
-       "Large AI systems often struggle when users ask unclear questions or require specific safety checks before answering. Earlier work treated these capabilities as separate parts that needed heavy retraining whenever updated, making them slow and expensive to maintain. The Granite Switch project solves this by allowing decision-making, safety guarding, and speech features to be added like software modules without touching the main model. This approach matters because it lets companies build faster, more reliable AI agents that can adapt quickly to new tasks while keeping costs low."
+       "The European Commission requires search engines to share user data like search queries and clicks with other companies under new digital market rules. This sharing is supposed to be safe because the data must be anonymized, but current methods fail against modern artificial intelligence tools. Earlier research showed that ad-hoc privacy fixes often break when attackers have outside information, as seen in past failures involving public transit cards and census data. The authors took on this problem because millions of Europeans could face severe risks like identity theft or exposure of sensitive medical searches. Solving this is vital to ensure that personal questions about health or finances remain private even when shared across the internet."
       ],
       "idea": [
-       "The authors created a system called Granite Switch 4.1.2 that acts like a smart switchboard for artificial intelligence. Instead of rebuilding the entire brain of an AI model every time a new skill is needed, this system attaches small, specialized tools called adapters. These adapters handle specific jobs like deciding whether to answer a question or checking if information is safe. The main model simply passes requests to the right adapter, allowing different skills to work together seamlessly in a single conversation."
+       "The researchers found that the current way of hiding user identities does not work. Instead of using proven math methods, the rules rely on simple checks like removing rare words or limiting how many searches are linked together. This approach fails because it ignores how sentences can reveal names or how different pieces of data can be combined to find a person. Think of it like trying to hide a secret by only covering half of a letter; someone with a magnifying glass can still read the rest and figure out who wrote it. The study proves that these weak protections allow attackers to easily rebuild detailed profiles of users."
       ],
       "specifics": [
-       "The team built these adapters using a technique called LoRA, which trains small components to fit into a larger model without changing its core structure. They retrained the decision adapter with a new goal: to rank correct options first and match its confidence levels accurately. This resulted in large gains across all categories of the Jev Decision Index, a standard test for decision quality. The system also uses vLLM's endpoint to send states and questions directly, returning calibrated probabilities without needing custom code or complex prompt engineering.",
-       "In real-world testing with AskIBM, an enterprise agent handling about 20,000 chats daily, the Granite Switch router made decisions in 3.65 seconds at the median. This is more than twice as fast as the previous method using Claude Sonnet 5, which took 8.5 seconds. The new router matched the older model's accuracy 85% of the time on 1,000 real turns. While the system significantly improves speed and modularity, its performance depends on having the right adapters composed for specific tasks like query clarification or hallucination detection."
+       "The team tested the rules using real search logs provided by Google. They looked for four specific ways attackers could break the system. First, they checked if single queries contained names or addresses, which happens often because the rules only look at individual words, not full sentences. Second, they showed how combining search results with dates and locations could narrow down a group of people to just one individual. Third, they demonstrated that linking multiple searches from the same device creates a unique fingerprint, even if account numbers are removed. Finally, they proved that matching click data against public lists allows attackers to identify users visiting specific forums or local businesses.",
+       "The results showed that millions of user histories could be recovered with high accuracy using standard AI tools. The main limit is that these flaws exist in the core design of the rules, not just in small errors. Because the rules do not use established frameworks like k-anonymity, which ensures people cannot be distinguished from a group, or differential privacy, which adds noise to protect individuals, they are fundamentally unsafe. Small changes to the current system will not fix these deep structural weaknesses that leave names and financial details vulnerable."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Boulevard_Hausmann%2C_Bestanddeelnr_254-0653.jpg/960px-Boulevard_Hausmann%2C_Bestanddeelnr_254-0653.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "abd84ec527f0",
-     "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
-     "source": "NVIDIA",
-     "date": "2026-12-17",
-     "link": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
-     "extract": "Diffusion models power many generative visual AI applications, including text-to-image, image editing, and video restoration. When a diffusion workload runs on...",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Diffusion models create images from text or sketches, but generating each picture requires many steps through a massive computer program. This process is slow on standard setups, making applications feel sluggish to users. Earlier methods tried to speed things up using basic tools, yet they left much of the graphics card's power unused. The authors took this on because faster image generation is essential for real-world use. Solving this problem matters because it allows creative tools to run smoothly on powerful desktop computers without needing expensive server farms."
-      ],
-      "idea": [
-       "The team found a way to make image creation much faster by preparing the computer program ahead of time. Instead of figuring out how to run each step every single time, they build a special optimized engine once and then reuse it. This is like cooking a complex meal by pre-chopping ingredients and setting up the kitchen before guests arrive, rather than chopping everything while everyone waits for dinner. The result is that images appear on screen in a fraction of the usual time."
-      ],
-      "specifics": [
-       "The procedure involves taking the core part of the image generator and converting it into a specialized format that works directly with the graphics card hardware. Developers provide sample inputs to help the system understand what data shapes are needed, allowing it to handle different prompt lengths automatically. The system then builds an optimized engine specifically tuned for the graphics card in use. A cache can store this engine so future runs do not need to rebuild it from scratch.",
-       "Testing on a high-end workstation showed that images were generated up to 3.30 times faster than standard methods. For instance, one specific model created a large image in under two seconds compared to nearly six seconds before. The graphics card also used about a quarter less memory at its peak load. These gains happen because the new method uses native operations built directly into the hardware for certain math tasks, whereas older tools handled those same tasks separately with extra overhead."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Cabaret_Au_Lapin_Agile_aan_de_Rue_des_Saulfs_in_Montmartre%2C_Bestanddeelnr_254-0591.jpg/960px-Cabaret_Au_Lapin_Agile_aan_de_Rue_des_Saulfs_in_Montmartre%2C_Bestanddeelnr_254-0591.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Verkeer_op_de_Rue_de_Rivoli%2C_Bestanddeelnr_254-0295.jpg/960px-Verkeer_op_de_Rue_de_Rivoli%2C_Bestanddeelnr_254-0295.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     }
    ]
   }

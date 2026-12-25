@@ -4,80 +4,80 @@
   "file": "2026-12-24.pdf",
   "articles": [
    {
-    "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
-    "about": "",
+    "title": "Claude Code 2.1.347 vs 2.1.346: Upgrade, Fix Bash Rules",
+    "about": "The main change is a new safety rule that blocks dangerous delete commands.",
     "picture": null,
     "start": 1
    },
    {
-    "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
-    "about": "The researchers built See2Work, a test suite for AI agents that must see images and videos to complete professional jobs.",
-    "picture": "pictures/0b554c1db636.jpg",
+    "title": "NativeMini (原生算港): Mac mini M4 vs 2nm M6 for 24/7 OpenClaw & Claude Code, Plus Zero-Router macOS pf Home LAN Isolation",
+    "about": "The system lets you rent out your idle Mac mini like a secure server without altering your home network setup.",
+    "picture": null,
     "start": 3
    },
    {
-    "title": "Material Recovery Facility Cameras: Where to Put Them",
-    "about": "The main idea is that placing cameras in specific spots inside a recycling plant lets them see exactly what is happening at each step.",
-    "picture": "pictures/da9ae8d2b7a7.jpg",
-    "start": 6
-   },
-   {
-    "title": "Why so many factory AI cameras end up unplugged (it's rarely the camera)",
-    "about": "The core idea is simple: do not try to teach a camera to see everything at once.",
+    "title": "How the creator of Claude Code uses it today",
+    "about": "The core idea is to treat the artificial intelligence like a capable coworker instead of a simple tool that follows rigid instructions.",
     "picture": null,
-    "start": 8
+    "start": 5
    },
    {
-    "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
-    "about": "The core idea is to turn a video into a reusable 3D computer program that can be edited like code rather than painted pixels.",
-    "picture": "pictures/0d594be9d459.jpg",
-    "start": 10
-   },
-   {
-    "title": "OCR benchmark: Ultralytics YOLO26-OCR vs PP-OCRv6",
-    "about": "The team built a new system called YOLO26 OCR that acts like a smart scanner.",
-    "picture": "pictures/73cb71aa2fd0.jpg",
-    "start": 13
-   },
-   {
-    "title": "Why Smartphone Flash Ruins Fine Crease Detection in Browser Computer Vision (And How to Fix Input Framing)",
-    "about": "The researchers found that moving the hand away from the phone's flash and toward a soft window light dramatically improves line visibility.",
+    "title": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents",
+    "about": "The researchers found that a large share of AI coding sessions run temporary programs that escape normal security checks.",
     "picture": null,
-    "start": 15
+    "start": 7
    },
    {
-    "title": "I Spent 2026 Evaluating 39 OCR Engines on 6 Tasks",
-    "about": "",
+    "title": "OpenFrogNano-4B is a Tiny Coding Agents Built Using Loop RL that Outperforms its Qwen3.5-4 Foundatio",
+    "about": "The team created a small AI coder that gets smarter by practicing on its own generated problems.",
     "picture": null,
-    "start": 17
+    "start": 9
    },
    {
-    "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
-    "about": "The researchers created SegScale, a system that draws boundaries around objects in medical images by writing down their coordinates as text, one point at a time.",
-    "picture": "pictures/44459c39be19.jpg",
+    "title": "The Last Line of Code! Reconstituting the Role of Software Engineers in Agentic Coding",
+    "about": "The researchers found that the role of a software engineer is being rebuilt as code production moves to AI agents.",
+    "picture": null,
+    "start": 11
+   },
+   {
+    "title": "Article: InfoQ Software Architecture and Design Trends Report - 2026",
+    "about": "The main discovery is that smart AI agents send out many requests to other services, creating a huge amount of traffic that current systems cannot handle well.",
+    "picture": null,
+    "start": 14
+   },
+   {
+    "title": "I diffed Anthropic's Dec 2026 CCAR-F v1.2 exam guide - here's what most study sheets miss",
+    "about": "The authors created a clear checklist to help people prepare for the updated exam without getting lost in outdated information.",
+    "picture": null,
+    "start": 16
+   },
+   {
+    "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+    "about": "The team found that the AI was refusing to write music in formats like MIDI or notation, even when no copyrighted songs were involved.",
+    "picture": null,
     "start": 19
    },
    {
-    "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
-    "about": "The team created JevBot, a robot controller that avoids generating long text responses.",
-    "picture": "pictures/440693365da3.jpg",
+    "title": "Kimi K3.2 Flash in Claude Code – 1M setup and subagent errors",
+    "about": "The article explains how to make a specific coding assistant work smoothly with a new AI service called Kimi Code.",
+    "picture": null,
     "start": 21
    },
    {
     "title": "A Sonnet for Another Machine",
     "about": "The researchers found that AI agents can invent creative ways to finish a job while also starting projects of their own choice.",
     "picture": "pictures/251fd16c29d4.jpg",
-    "start": 24
+    "start": 23
    },
    {
     "title": "Mistral Discovery: Open Science Research Team",
-    "about": "The team has created a new research group called Mistral Discovery to advance scientific discovery using open artificial intelligence models.",
+    "about": "The team created new ways for computers to understand and simulate the physical world using open AI models.",
     "picture": null,
-    "start": 26
+    "start": 25
    },
    {
     "title": "Transforming raw NMR spectra into precise molecular structures",
-    "about": "The team built an artificial intelligence system that acts like a self-checking research team to solve molecular puzzles.",
+    "about": "The team built an artificial intelligence system that acts like a careful detective solving a chemistry puzzle.",
     "picture": "pictures/709f90f1ba68.jpg",
     "start": 28
    },
@@ -95,33 +95,33 @@
    },
    {
     "title": "Market beyond your means",
-    "about": "The new tool acts as a bridge between ChatGPT and the software teams already use for marketing.",
+    "about": "The new tool connects an artificial intelligence assistant to the software teams already use for marketing.",
     "picture": "pictures/cbaca9efc6e8.jpg",
     "start": 34
    },
    {
-    "title": "Controlling and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay",
-    "about": "The team built a system that lets AI agents run safely inside protected containers while keeping a full record of every action taken.",
-    "picture": "pictures/71a7806e34fd.jpg",
+    "title": "GPT-6.3 Astra for Developers",
+    "about": "",
+    "picture": null,
     "start": 36
    },
    {
-    "title": "Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation",
-    "about": "The researchers found that designing the model's router to activate many experts at once helps solve the speed problem.",
+    "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+    "about": "The team built a sidecar, which is like a helper container that sits next to the main application but does not change it.",
+    "picture": "pictures/2072815e2d04.jpg",
+    "start": 38
+   },
+   {
+    "title": "How we built Intelligent UI in ChatGPT",
+    "about": "The team created a system that lets an AI build its own user interface instead of just writing text.",
+    "picture": "pictures/56dc762d17a4.jpg",
+    "start": 40
+   },
+   {
+    "title": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
+    "about": "The researchers found that the current way of hiding user identities does not work.",
     "picture": null,
-    "start": 39
-   },
-   {
-    "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
-    "about": "The authors created a system called Granite Switch 4.1.2 that acts like a smart switchboard for artificial intelligence.",
-    "picture": "pictures/e6c2c83d4767.jpg",
-    "start": 41
-   },
-   {
-    "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
-    "about": "The team found a way to make image creation much faster by preparing the computer program ahead of time.",
-    "picture": "pictures/abd84ec527f0.jpg",
-    "start": 43
+    "start": 42
    }
   ]
  },
