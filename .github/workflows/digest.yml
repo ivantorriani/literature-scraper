@@ -23,8 +23,9 @@ jobs:
         with: { ref: main }
       - id: check
         run: |
-          if [ "$EVENT" = schedule ] && [ -f "site/archive/$(TZ=America/Los_Angeles date +%F).pdf" ]; then
-            echo "Today's PDF is already made."
+          # A PDF made by hand doesn't count: the morning's run still happens.
+          if [ "$EVENT" = schedule ] && [ "$(cat site/data/morning.txt 2>/dev/null)" = "$(TZ=America/Los_Angeles date +%F)" ]; then
+            echo "This morning's PDF is already made."
           else
             echo "needed=yes" >> "$GITHUB_OUTPUT"
           fi
@@ -67,6 +68,8 @@ jobs:
       - run: git show "$COMMIT:site/data/articles.json" > articles.json
         env: { COMMIT: "${{ needs.scrape.outputs.commit }}" }
       - run: python -m scraper.digest build site write-ups articles.json
+      - if: github.event_name == 'schedule'
+        run: TZ=America/Los_Angeles date +%F > site/data/morning.txt
       - run: ./.github/save.sh "Digest"
   publish:
     needs: build

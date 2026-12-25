@@ -20,12 +20,20 @@ MODELS = {
     "blog": "hf.co/mradermacher/gemma-4-12B-it-faithful-i1-GGUF:i1-Q4_K_M",
     # Alibaba's Qwen3.5 9B (Apache 2.0).
     "writer": "qwen3.5:9b",
+    # Our own: Qwen3-4B tuned on eLife papers to summarize them plainly and label every claim.
+    # Used for papers instead of "paper" when the reader asks for it on the site.
+    "summarizer": "hf.co/1torriani/paper-summarizer-qwen3-4b-GGUF:Q4_K_M",
 }
 CONTEXT = 16384  # tokens the model can hold, including its answer
 MOST_WORDS = 8000  # longer articles are shortened to fit
 
 # The paper model's own instructions, which it was trained with. They come from its Hugging Face page.
 PAPER_PROMPT = Path(__file__).with_name("paper_prompt.txt")
+
+# Our own model's instructions, the ones it was trained with. It answers under four headings and
+# ends each Context and Conclusion bullet with [stated: "..."], [inferred] or [not stated].
+SUMMARIZER_PROMPT = Path(__file__).with_name("summarizer_prompt.txt")
+LABEL = re.compile(r'\s*\[(?:stated:\s*"[^"]*"|inferred|not stated)\]')
 BLOG_PROMPT = """Summarize the article below in 400 to 600 words, using only what the article says.
 Write in your own words, as plain connected paragraphs, for someone who has not read it.
 Start with the main point. Do not use headings, lists or quotes, and do not mention "the article".
@@ -54,12 +62,14 @@ Rules:
 - Use the extracts only for the background, and never credit the authors with someone else's work.
 - Short, plain sentences. No lists, no bold, no "this article", nothing before or after the three parts.
 """
-def write_up(kind, text, related):
+def write_up(kind, text, related, summarizer=False):
     """The article explained in three parts: {"background": [paragraphs], "idea": [...], "specifics": [...]}.
 
     `related` holds extracts from pages the article refers to, for the background.
+    `summarizer` drafts papers with our own model instead of the general paper one. Everything after
+    the draft is the same either way, so the digest reads as it always has.
     """
-    draft, context = _draft(kind, _shorten(text))
+    draft, context = _draft(kind, _shorten(text), summarizer)
     notes = "\n\n".join(["NOTES", *draft, *context, "OPENING OF THE ARTICLE", " ".join(text.split()[:500])])
     if related:
         notes += "\n\nEXTRACTS FROM PAGES IT REFERS TO\n\n" + "\n\n".join(related)
@@ -88,10 +98,12 @@ def _without_new_numbers(paragraphs, notes):
     return [p for p in kept if p]
 
 
-def _draft(kind, text):
+def _draft(kind, text, summarizer=False):
     """An accurate, technical summary and, for papers, what the model says led up to the work. Both are paragraphs."""
     if kind == "blog":
         return _paragraphs(_ask("blog", BLOG_PROMPT + text, think=False)), []
+    if summarizer:
+        return _our_draft(text)
     # The model fills in a long form. Its summary and the background come near the start, so stop it soon after.
     # Starting the form for it, after an empty <think> block, keeps it from spending time thinking out loud.
     start = '{"article_classification": "SCIENTIFIC_TEXT", "reason": null, "summary": {"title": "'
@@ -103,6 +115,24 @@ def _draft(kind, text):
     if not summary:
         raise ValueError(f"the model did not write a summary: {form[:200]!r}")
     return summary, _paragraphs(_field(form, "research_context"))
+
+
+def _our_draft(text):
+    """Our model's summary, as (what they did and found, what led up to it).
+
+    It writes under # Goal, # Context, # Summary and # Conclusion. Goal and Context are the background;
+    Summary and Conclusion are the work itself. The claim labels are dropped: the writer that comes next
+    puts everything in its own words, so a label on a sentence it rewrites would no longer be true.
+    """
+    answer = _ask("summarizer", SUMMARIZER_PROMPT.read_text().replace("{paper}", text), think=False)
+    found = {}
+    for piece in re.split(r"^#+\s*", answer, flags=re.M)[1:]:
+        heading, _, body = piece.partition("\n")
+        found[heading.strip().lower()] = LABEL.sub("", body)
+    summary = _paragraphs(f"{found.get('summary', '')}\n\n{found.get('conclusion', '')}")
+    if not summary:
+        raise ValueError(f"our model did not write a summary: {answer[:200]!r}")
+    return summary, _paragraphs(f"{found.get('goal', '')}\n\n{found.get('context', '')}")
 
 
 def _shorten(text):

@@ -25,6 +25,11 @@
   <section id="request" hidden>
     <h1 id="question">What do you want to read about?</h1>
     <div id="grid" role="group" aria-labelledby="question"></div>
+    <label id="model-choice" hidden>
+      <input id="new-model" type="checkbox">
+      Write up papers with the new model
+    </label>
+    <div class="buttons"><button id="generate" type="button">Generate</button></div>
   </section>
 </main>
 <dialog id="key-dialog">
@@ -35,6 +40,10 @@
     <input id="key" type="password" autocomplete="off" required>
     <div class="buttons"><button value="save">Save</button></div>
   </form>
+</dialog>
+<dialog id="clock-dialog">
+  <form method="dialog"><button id="clock-close" aria-label="Close">×</button></form>
+  <p id="clock" role="timer"></p>
 </dialog>
 <script type="module" src="app.js"></script>
 </body>

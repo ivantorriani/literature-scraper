@@ -285,6 +285,10 @@ if __name__ == "__main__":
         print(json.dumps([a["id"] for a in sorted(articles, key=lambda a: a["kind"] != "paper")]))
     elif command == "write":
         from .models import write_up
-        write_up_article(site, fetch_from_web, write_up, *rest)
+        from .request import uses_new_model
+        ours = uses_new_model(site)
+        print(f"Papers are written up by {'our own model' if ours else 'the general paper model'}.", flush=True)
+        write_up_article(site, fetch_from_web,
+                         lambda kind, text, related: write_up(kind, text, related, summarizer=ours), *rest)
     elif command == "build":
         build_digest(site, rest[0], fetch_from_web, rest[1])

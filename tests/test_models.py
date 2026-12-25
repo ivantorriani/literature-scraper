@@ -14,6 +14,21 @@ It works like a queue with two doors.
 ## SPECIFICS:
 It was 2.5 times faster on 1,000 tests. It also won 97 awards."""
 FORM = json.dumps({"executive_summary": "It ran 2.5 times faster on 1000 tests.", "research_context": "Waiting was slow."})
+OURS = """# Goal
+People wait too long for a door.
+
+# Context
+- Waiting was slow and nobody had fixed it. [stated: "queues were slow"]
+- Earlier work only measured one door. [inferred]
+
+# Summary
+They built a queue with two doors.
+
+It ran 2.5 times faster on 1,000 tests.
+
+# Conclusion
+- Two doors beat one. [stated: "two doors were faster"]
+- It has only been tried indoors. [not stated]"""
 
 
 @pytest.fixture
@@ -27,6 +42,8 @@ def ollama(monkeypatch):
             prompts.append(body["prompt"])
             if body["model"] == models.MODELS["writer"]:
                 return {"response": answers.pop(0)}
+            if body["model"] == models.MODELS["summarizer"]:
+                return {"response": OURS}
             return {"response": FORM if body.get("raw") else "A plain draft: 2.5 times faster on 1,000 tests."}
         monkeypatch.setattr(models, "_post", post)
         monkeypatch.setattr(models, "_download", lambda kind: None)
@@ -52,3 +69,25 @@ def test_the_accurate_draft_is_kept_when_the_rewrite_keeps_failing(ollama):
     ollama("Sorry.", "Sorry.")
     parts = models.write_up("paper", "text", [])
     assert parts == {"background": ["Waiting was slow."], "idea": [], "specifics": ["It ran 2.5 times faster on 1000 tests."]}
+
+
+def test_our_model_is_used_for_papers_when_it_is_asked_for_and_its_labels_are_dropped(ollama):
+    prompts = ollama(GOOD)
+    models.write_up("paper", "The opening words.", [], summarizer=True)
+    notes = prompts[-1]
+    assert "They built a queue with two doors." in notes     # the Summary and Conclusion are the work
+    assert "People wait too long for a door." in notes       # the Goal and Context are the background
+    assert "[stated:" not in notes and "[inferred]" not in notes and "[not stated]" not in notes
+    assert "Write only the summary" in prompts[0]            # it was given the instructions it was trained with
+
+
+def test_our_model_is_left_alone_unless_it_is_asked_for(ollama):
+    prompts = ollama(GOOD)
+    models.write_up("paper", "The opening words.", [])
+    assert "queue with two doors" not in prompts[-1]
+
+
+def test_a_blog_post_never_goes_to_our_model(ollama):
+    prompts = ollama(GOOD)
+    models.write_up("blog", "The opening words.", [], summarizer=True)
+    assert "queue with two doors" not in prompts[-1]

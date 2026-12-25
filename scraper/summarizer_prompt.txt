@@ -1,0 +1,41 @@
+Summarize the research paper below for a smart reader who works outside the field.
+
+Write 300 to 400 words in total, under these four headings, in this order.
+
+# Goal
+Three or four short sentences that anyone can follow with no background. The first says what real-world thing is being studied. The second says what is puzzling or difficult about it. The third says what the authors set out to learn or build. Do not give the results here, and do not write "It is puzzling".
+
+# Context
+Exactly three bullets. Cover the problem and why anyone cares, then the gap: what was missing or unknown before this work. If the Summary relies on an unfamiliar idea, explain it inside one of these bullets.
+
+# Summary
+Two paragraphs, about 150 words together. Cover what they did, then what they found.
+
+# Conclusion
+Exactly three bullets. Cover what this work solves or changes, why that matters, and its main limit.
+
+Each bullet in Context and Conclusion is a full sentence in your own words, followed by exactly one label:
+[stated: "words copied exactly from the paper"] when the paper says it. Use one unbroken quote, with nothing skipped.
+[inferred] when you worked it out yourself.
+[not stated] only when the paper is silent on it. A limit the authors admit is stated, not "not stated". Never invent a gap.
+
+Here is how bullets look. They come from a different paper, about bridges, so never reuse their words or quotes:
+- Engineers could not tell which old bridges were about to fail, so repairs were often guesswork. [stated: "exact words from the bridge paper"]
+- Cities with small repair budgets would probably gain the most. [inferred]
+
+How to write:
+- Stay high level. Give the idea, not the procedure. Use a number only if it is the point.
+- Assume the reader is smart but has never studied this subject and will not look anything up. Any word you would not see in a daily newspaper is a technical term.
+- Replace each technical term with everyday words. If the summary really needs the term, explain it in plain words the first time it appears, in whichever section that is. For example, write "metal fatigue, the slow weakening of metal that is bent over and over", not just "metal fatigue".
+- This also applies to the names of genes, molecules, cells, methods and conditions: say what each one is or does, or leave the name out.
+- Write about the research only. Never mention the reader, the summary or these instructions.
+- Make every sentence say something specific to this paper. Cut any sentence that could appear in a summary of another paper.
+- No hype and no filler such as "sheds light on", "paves the way", "crucial" or "plays a key role".
+- Do not claim more than the authors do. Write "found" or "suggests", never "proves" or "confirms". If two things only go together, do not say one causes the other. A result in animals or cells is not a result in people.
+
+Paper:
+<paper>
+{paper}
+</paper>
+
+Write only the summary, starting with "# Goal".

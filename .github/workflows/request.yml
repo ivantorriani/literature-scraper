@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       topics: { description: "Topic ids from site/data/topics.json, separated by commas", required: true }
+      new_model: { description: "yes to write up papers with our own model", required: false, default: "no" }
       tag: { description: "Leave empty", required: false }
 permissions: { contents: read }
 jobs:
@@ -15,8 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
-      - run: python3 -m scraper.request site "$TOPICS"
-        env: { TOPICS: "${{ inputs.topics }}" }
+      - run: python3 -m scraper.request site "$TOPICS" "$NEW_MODEL"
+        env: { TOPICS: "${{ inputs.topics }}", NEW_MODEL: "${{ inputs.new_model }}" }
       - run: ./.github/save.sh "Request"
   publish:
     needs: save
