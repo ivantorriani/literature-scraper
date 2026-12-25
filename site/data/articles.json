@@ -3,98 +3,98 @@
  "failed_sources": [],
  "topics": [
   {
-   "id": "computer-vision",
-   "title": "Computer vision",
+   "id": "agentic-ai-workflows",
+   "title": "Agentic AI workflows",
    "articles": [
     {
-     "id": "7e24d7de7ad6",
-     "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
-     "source": "Hugging Face Daily Papers",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.38455",
-     "extract": "Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. Although effective under sparse inputs, both degrade sharply as view density grows. Pixel-aligned 3DGS predicts redundant per-pixel primitives that amplify…",
-     "kind": "paper"
-    },
-    {
-     "id": "0b554c1db636",
-     "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
-     "source": "arXiv",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.39200v1",
-     "extract": "AGI holds the promise of freeing people from the burden of work. Working agents offer a path toward that goal, but real work demands more than interpreting a single input or generating a fluent response. Agents must reconcile multiple materials, carry decisions across stages, and produce structured…",
-     "kind": "paper"
-    },
-    {
-     "id": "da9ae8d2b7a7",
-     "title": "Material Recovery Facility Cameras: Where to Put Them",
-     "source": "Ultralytics",
-     "date": "2026-12-24",
-     "link": "https://www.ultralytics.com/blog/material-recovery-facility-cameras",
-     "extract": "Where to put cameras in a material recovery facility, from tipping floor to bale: what each position can see, what it misses and how to set up the first.",
-     "kind": "blog"
-    },
-    {
-     "id": "d0f107d1ac79",
-     "title": "Why so many factory AI cameras end up unplugged (it's rarely the camera)",
+     "id": "ea2d70cecff4",
+     "title": "Claude Code 2.1.347 vs 2.1.346: Upgrade, Fix Bash Rules",
      "source": "dev.to",
-     "date": "2026-12-24",
-     "link": "https://dev.to/epochflux/why-so-many-factory-ai-cameras-end-up-unplugged-its-rarely-the-camera-23li",
-     "extract": "By MD Shahariar Alom, Founder & CEO, EpochFlux. Last updated: December 23, 2026 Picture a Friday afternoon at a small plant. The new vision system at the end of line two has rejected another tray of perfectly good parts, and the shift lead has had enough. He reaches behind the cabinet and pulls the…",
+     "date": "2026-12-25",
+     "link": "https://dev.to/shamuddin/claude-code-21347-vs-21346-upgrade-fix-bash-rules-7mj",
+     "extract": "Claude Code 2.1.347 is the better version to run. For interactive desktop users on macOS, Linux or WSL, the upgrade is safe, and the release now refuses to rm your home folder, the whole disk or a top-level system folder. The official changelog marks five entries as breaking. Teams running Claude…",
      "kind": "blog"
     },
     {
-     "id": "0d594be9d459",
-     "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
-     "source": "arXiv",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.39604v1",
-     "extract": "Instruction-guided video editing requires modifying target content while preserving unrelated structure and motion across time. Existing methods edit directly in pixel or latent space, packing 3D geometry, physical dynamics, and multi-step planning implicitly into neural weights. As a result, they…",
-     "kind": "paper"
-    },
-    {
-     "id": "73cb71aa2fd0",
-     "title": "OCR benchmark: Ultralytics YOLO26-OCR vs PP-OCRv6",
-     "source": "Ultralytics",
-     "date": "2026-12-24",
-     "link": "https://www.ultralytics.com/blog/ocr-benchmark",
-     "extract": "OCR benchmark on 350 forms: Ultralytics YOLO26m-OCR reads a form in 42.2 ms on GPU with 96.76% word F1. See how all five YOLO26-OCR sizes compare with PP-OCRv6.",
-     "kind": "blog"
-    },
-    {
-     "id": "cc19bfc757c5",
-     "title": "Why Smartphone Flash Ruins Fine Crease Detection in Browser Computer Vision (And How to Fix Input Framing)",
+     "id": "81c5b2f6f220",
+     "title": "NativeMini (原生算港): Mac mini M4 vs 2nm M6 for 24/7 OpenClaw & Claude Code, Plus Zero-Router macOS pf Home LAN Isolation",
      "source": "dev.to",
-     "date": "2026-12-24",
-     "link": "https://dev.to/myhandreading/why-smartphone-flash-ruins-fine-crease-detection-in-browser-computer-vision-and-how-to-fix-input-5bn2",
-     "extract": "When building mobile browser computer-vision experiences that inspect fine surface micro-topography—such as palmar flexion creases, paper grain, or embossed stamps—developers often assume turning on the smartphone's rear LED flash will improve signal-to-noise ratio. In practice, on-axis flash…",
+     "date": "2026-12-25",
+     "link": "https://dev.to/nativemini/nativemini-yuan-sheng-suan-gang-mac-mini-m4-vs-2nm-m6-for-247-openclaw-claude-code-plus-zero-router-macos-pf-361d",
+     "extract": "In our previous engineering write-up on NativeMini (原生算港) , we shared how we run 10–15 dedicated bare-metal Mac minis behind a single facility fiber line using per-port L2 VLAN isolation, an N100 OpenWrt Drop-Fallback Kill-Switch, and Apple ABM/MDM wireless lockdowns. Since then, two practical…",
      "kind": "blog"
     },
     {
-     "id": "434b7fbdf8c8",
-     "title": "I Spent 2026 Evaluating 39 OCR Engines on 6 Tasks",
-     "source": "Towards Data Science",
-     "date": "2026-12-24",
-     "link": "https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/",
-     "extract": "How Gemini, Claude, Qwen, Mistral, Textract, and others compare on text, tables, schema, geometry, and price The post I Spent 2026 Evaluating 39 OCR Engines on 6 Tasks appeared first on Towards Data Science .",
+     "id": "b29c2e456495",
+     "title": "How the creator of Claude Code uses it today",
+     "source": "dev.to",
+     "date": "2026-12-25",
+     "link": "https://dev.to/xwickz/how-the-creator-of-claude-code-uses-it-today-4fl9",
+     "extract": "The creator of Claude Code barely uses the terminal anymore. Crazy, right? And he left us a Christmas present: a thread on X with 12 tips on how he works today. These days he mostly uses Projects: he gives Claude a big task, and Claude splits it between several agents. I don't work at Anthropic and…",
      "kind": "blog"
     },
     {
-     "id": "44459c39be19",
-     "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
+     "id": "ce3ad168843b",
+     "title": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents",
      "source": "arXiv",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.39464v1",
-     "extract": "Medical image segmentation involves outlining structures across diverse imaging modalities and organs. Existing approaches often rely on task-specific networks or dedicated mask decoders to predict whether each pixel belongs to the target. We found that tracing a boundary one point at a time…",
+     "date": "2026-12-24",
+     "link": "https://arxiv.org/abs/2612.41217v1",
+     "extract": "Running uncommitted code is not new. AI coding agents now do it themselves, on developers' machines and in continuous integration (CI), where an agent can run a script and submit only the script's edits. Before a maintainer sees the patch, the script can read the job's secrets and send data out. We…",
      "kind": "paper"
     },
     {
-     "id": "440693365da3",
-     "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
-     "source": "Hugging Face Daily Papers",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.38446",
-     "extract": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter…",
+     "id": "6d72a969a52e",
+     "title": "OpenFrogNano-4B is a Tiny Coding Agents Built Using Loop RL that Outperforms its Qwen3.5-4 Foundatio",
+     "source": "InfoQ",
+     "date": "2026-12-24",
+     "link": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+     "extract": "OpenFrogNano-4B is an open-source, 4-billion-parameter coding agent based on Qwen3.5-4. It reproduces and extends Microsoft's FrogNano-4B research by releasing the complete training pipeline, synthetic task datasets, and evaluation harness. By Sergio De Simone",
+     "kind": "blog"
+    },
+    {
+     "id": "1b6a18f3255e",
+     "title": "The Last Line of Code! Reconstituting the Role of Software Engineers in Agentic Coding",
+     "source": "arXiv",
+     "date": "2026-12-24",
+     "link": "https://arxiv.org/abs/2612.41096v1",
+     "extract": "As more and more coding work is delegated to generative artificial intelligence (AI), the last line of code written by a human engineer may be closer than we think. For a profession whose contributions have long been made visible, and judged, through code, this is a fundamental shift. Research on…",
      "kind": "paper"
+    },
+    {
+     "id": "1cb59bd78c38",
+     "title": "Article: InfoQ Software Architecture and Design Trends Report - 2026",
+     "source": "InfoQ",
+     "date": "2026-12-24",
+     "link": "https://www.infoq.com/articles/architecture-trends-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+     "extract": "InfoQ's 2026 Architecture and Design Trends Report finds AI dominating the Innovators and Early Adopters categories. Key topics include AI gateways, harness engineering, continuous AI evaluation, AI software factories, and agent interoperability protocols (MCP, A2A). Mature topics like serverless…",
+     "kind": "blog"
+    },
+    {
+     "id": "1f9e79318436",
+     "title": "I diffed Anthropic's Dec 2026 CCAR-F v1.2 exam guide - here's what most study sheets miss",
+     "source": "dev.to",
+     "date": "2026-12-25",
+     "link": "https://dev.to/eric_qi/i-diffed-anthropics-dec-2026-ccar-f-v12-exam-guide-heres-what-most-study-sheets-miss-1jlg",
+     "extract": "I've been updating an open-source checklist repo for the Anthropic Claude certs this week, which meant sitting down and actually diffing all five December 2026 exam guide PDFs line by line. If you're studying for CCAR-F (Claude Certified Architect - Foundations, sometimes called CCA-F) using blog…",
+     "kind": "blog"
+    },
+    {
+     "id": "fa234b56be3c",
+     "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+     "source": "Hacker News",
+     "date": "2026-12-24",
+     "link": "https://github.com/openai/codex/issues/70477",
+     "extract": "Article URL: https://github.com/openai/codex/issues/70477 Comments URL: https://news.ycombinator.com/item?id=51042083 Points: 473 # Comments: 206",
+     "kind": "blog"
+    },
+    {
+     "id": "3524b0fa37c9",
+     "title": "Kimi K3.2 Flash in Claude Code – 1M setup and subagent errors",
+     "source": "dev.to",
+     "date": "2026-12-25",
+     "link": "https://dev.to/modelflare_dev/kimi-k32-flash-in-claude-code-1m-setup-and-subagent-errors-1234",
+     "extract": "For a 1M Kimi Code session in Claude Code, use k3.2-flash[1m] . If chat works but titles, summaries or delegated tasks fail, inspect the model names assigned to those jobs. ANTHROPIC_MODEL sets the main conversation. This guide follows Kimi’s integration instructions as of December 22, 2026. It…",
+     "kind": "blog"
     }
    ]
   },
@@ -157,39 +157,39 @@
      "kind": "blog"
     },
     {
-     "id": "71a7806e34fd",
-     "title": "Controlling and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay",
+     "id": "0ea66b7d2212",
+     "title": "GPT-6.3 Astra for Developers",
+     "source": "OpenAI Developers",
+     "date": "2026-12-19",
+     "link": "https://www.youtube.com/watch?v=rULRmRt6UT0",
+     "extract": "Explore GPT-6.3 Astra in Codex and the OpenAI API with demos of coding, persistent mode, 3D modeling, frontend design, and native audio and video understanding.",
+     "kind": "blog"
+    },
+    {
+     "id": "2072815e2d04",
+     "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
      "source": "NVIDIA",
-     "date": "2026-12-17",
-     "link": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/",
-     "extract": "Physical AI and simulation agents can run for hours or days. Consider an agent building a simulated warehouse packing cell. It writes code to arrange equipment,...",
+     "date": "2026-12-18",
+     "link": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+     "extract": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
      "kind": "blog"
     },
     {
-     "id": "154306c06d97",
-     "title": "Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation",
-     "source": "Apple Machine Learning",
-     "date": "2026-12-17",
-     "link": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
-     "extract": "Mixture-of-Experts (MoE) models are increasingly deployed alongside Speculative Decoding (SD) to accelerate inference, but combining the two is challenging. SD improves the inference speed of dense models by verifying groups of tokens in parallel. However, the inference speedup for SD with MoEs…",
+     "id": "56dc762d17a4",
+     "title": "How we built Intelligent UI in ChatGPT",
+     "source": "OpenAI",
+     "date": "2026-12-18",
+     "link": "https://openai.com/index/how-we-built-intelligent-ui",
+     "extract": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
      "kind": "blog"
     },
     {
-     "id": "e6c2c83d4767",
-     "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
-     "source": "Hugging Face",
-     "date": "2026-12-17",
-     "link": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "abd84ec527f0",
-     "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
-     "source": "NVIDIA",
-     "date": "2026-12-17",
-     "link": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
-     "extract": "Diffusion models power many generative visual AI applications, including text-to-image, image editing, and video restoration. When a diffusion workload runs on...",
+     "id": "75c396316b71",
+     "title": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
+     "source": "Google Research",
+     "date": "2026-12-18",
+     "link": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/",
+     "extract": "Machine Intelligence",
      "kind": "blog"
     }
    ]
