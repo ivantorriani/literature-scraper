@@ -1,5 +1,131 @@
 [
  {
+  "date": "2026-12-25",
+  "file": "2026-12-25.pdf",
+  "articles": [
+   {
+    "title": "Ruflo AI agent swarms: install and monitor",
+    "about": "The project creates a central manager that organizes many AI coding agents into coordinated groups called swarms.",
+    "picture": "pictures/004edeb98304.jpg",
+    "start": 1
+   },
+   {
+    "title": "Why Claude Code ignores your subagent, and how to find out",
+    "about": "The core finding is that a custom helper fails for one of four specific reasons, and each requires a different fix.",
+    "picture": null,
+    "start": 3
+   },
+   {
+    "title": "Scientific Agent Skills scientific AI agent: a guide",
+    "about": "The project provides a library of simple instruction folders that tell an AI agent exactly how to interact with specific scientific databases and software tools.",
+    "picture": "pictures/7a25bb539679.jpg",
+    "start": 5
+   },
+   {
+    "title": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
+    "about": "The researchers created a way to test if an AI agent can fix a new mistake without losing the original repair it just made.",
+    "picture": "pictures/31fe547f144a.jpg",
+    "start": 7
+   },
+   {
+    "title": "What is AI agent orchestration, and how I'm using it",
+    "about": "The solution acts like an orchestra conductor who plays no instrument but directs the whole group.",
+    "picture": "pictures/9350997fce1d.jpg",
+    "start": 9
+   },
+   {
+    "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+    "about": "The researchers created a new testing system called 3DGameAgentBench to evaluate how well coding agents handle changing game rules.",
+    "picture": "pictures/8392ddf13ca2.jpg",
+    "start": 11
+   },
+   {
+    "title": "OpenAI has banned composing music in Codex",
+    "about": "",
+    "picture": null,
+    "start": 13
+   },
+   {
+    "title": "Claude Opus 5.6 and Sonnet 5.6: prices, Claude Code cost, which to pick",
+    "about": "The key finding is that you can choose between two different versions of the same smart assistant depending on your budget and needs.",
+    "picture": null,
+    "start": 15
+   },
+   {
+    "title": "Which Repairs Would Have Failed? Partial Identification of Watermark Effects in Coding Agents",
+    "about": "The researchers created a method to compare two versions of an agent's work: one with a mark and one without, while keeping the final test results identical.",
+    "picture": "pictures/0ef22977a15e.jpg",
+    "start": 17
+   },
+   {
+    "title": "How to give a coding agent an API key without pasting it into the chat",
+    "about": "The authors created BurnPass, a tool that lets people share secret keys without ever typing them into a chat window.",
+    "picture": null,
+    "start": 19
+   },
+   {
+    "title": "PerfectTed is making AI everyone’s advantage",
+    "about": "The company found a way to make artificial intelligence a shared tool for everyone instead of just a few experts.",
+    "picture": null,
+    "start": 21
+   },
+   {
+    "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+    "about": "The team mapped out who gets to test new AI systems before they are released.",
+    "picture": null,
+    "start": 23
+   },
+   {
+    "title": "Mistral 5. Nano and Flash",
+    "about": "The team created two new AI models called Mistral 5 Nano and Mistral 5 Flash, which they call the NemoChonks.",
+    "picture": "pictures/9873829bae40.jpg",
+    "start": 25
+   },
+   {
+    "title": "SmolSwarm: learning to collaborate through self-distillation",
+    "about": "The researchers created a simple training method called self-distillation to teach smaller groups of agents how to work well together.",
+    "picture": null,
+    "start": 27
+   },
+   {
+    "title": "How Deutsche Telekom turns conversation into connection",
+    "about": "The team built a tool called the Magenta AI Assistant that turns any phone call into a real-time conversation in any language.",
+    "picture": null,
+    "start": 29
+   },
+   {
+    "title": "How Gemini 4 is helping scientists accelerate their research",
+    "about": "The team created a system where AI agents act as helpful partners for researchers across many fields.",
+    "picture": "pictures/5a6a5add3f9f.jpg",
+    "start": 31
+   },
+   {
+    "title": "PhotoPeel: Decomposing Photos into Multiple Layers",
+    "about": "The researchers created a method called PhotoPeel that breaks an image into multiple layers while keeping the original model structure mostly unchanged.",
+    "picture": null,
+    "start": 33
+   },
+   {
+    "title": "Build Your Next AI Project Using Open Models on NVIDIA Jetson",
+    "about": "The authors created a way to combine different types of smart AI into a single compact device called Jetson.",
+    "picture": "pictures/a080ce547ea5.jpg",
+    "start": 35
+   },
+   {
+    "title": "Gemini Decision 2: A frontier decision model",
+    "about": "The new system acts like a judge rather than a writer.",
+    "picture": "pictures/768ddd581386.jpg",
+    "start": 37
+   },
+   {
+    "title": "Introducing GPT-Live-1.2 with full-duplex video",
+    "about": "The new model acts like a smart assistant that watches your camera feed while you talk.",
+    "picture": "pictures/a876583ec787.jpg",
+    "start": 39
+   }
+  ]
+ },
+ {
   "date": "2026-12-24",
   "file": "2026-12-24.pdf",
   "articles": [
