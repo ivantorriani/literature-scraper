@@ -1,5 +1,131 @@
 [
  {
+  "date": "2026-12-26",
+  "file": "2026-12-26.pdf",
+  "articles": [
+   {
+    "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+    "about": "The team built a platform that acts as an intelligent supervisor for code changes.",
+    "picture": null,
+    "start": 1
+   },
+   {
+    "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+    "about": "The team built a system where artificial intelligence acts like a helpful assistant that handles paperwork and builds custom tools for them.",
+    "picture": null,
+    "start": 3
+   },
+   {
+    "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
+    "about": "The team created a system that bundles skills and plugins into single, verified packages.",
+    "picture": "pictures/3bdcaa31a591.jpg",
+    "start": 6
+   },
+   {
+    "title": "Google Research 2026: Asking bold questions, accelerating breakthroughs",
+    "about": "The team created smart AI tools that work like a tireless research partner sitting beside a scientist.",
+    "picture": "pictures/fdbcab6e0b3c.jpg",
+    "start": 8
+   },
+   {
+    "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+    "about": "The researchers found that an AI agent could locate and remove specific instructions inside a model that make it refuse harmful questions.",
+    "picture": "pictures/ff9d09458177.jpg",
+    "start": 10
+   },
+   {
+    "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+    "about": "The researchers created a new framework called RAD-TFM that finds and fixes model weaknesses by changing the training data itself.",
+    "picture": "pictures/14e5be8ef440.jpg",
+    "start": 12
+   },
+   {
+    "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+    "about": "The researchers made a new type of model called a decision model that works differently from normal chatbots.",
+    "picture": "pictures/420ff26ebce4.jpg",
+    "start": 14
+   },
+   {
+    "title": "AI use is accelerating. So is the gap between companies.",
+    "about": "The study shows that leading companies are using teams of artificial agents to solve problems that were once too expensive or slow to tackle.",
+    "picture": null,
+    "start": 16
+   },
+   {
+    "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+    "about": "The team created three new speech models that are much smaller than previous versions but sound better and make fewer errors.",
+    "picture": null,
+    "start": 18
+   },
+   {
+    "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+    "about": "The researchers created two new models designed for natural, real-time conversation.",
+    "picture": "pictures/00aa0b4a27f4.jpg",
+    "start": 20
+   },
+   {
+    "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
+    "about": "The researchers created a tool that acts like a smart assistant for coding agents.",
+    "picture": "pictures/70ec73b08c9d.jpg",
+    "start": 22
+   },
+   {
+    "title": "Global post-election report",
+    "about": "The team built a three-part plan to keep elections safe while helping people use AI tools responsibly.",
+    "picture": "pictures/5894bd375353.jpg",
+    "start": 25
+   },
+   {
+    "title": "Advancing frontier cyber defense with Gemini Titanium",
+    "about": "Google created Gemini Titanium, a special cybersecurity model designed to find and fix security holes in computer programs better than any previous tool.",
+    "picture": "pictures/a17c6d292549.jpg",
+    "start": 27
+   },
+   {
+    "title": "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
+    "about": "The team created a new way for computers to learn how to draw light and textures directly inside the graphics code that runs every frame.",
+    "picture": "pictures/32d5c67a668b.jpg",
+    "start": 29
+   },
+   {
+    "title": "Anthropic Economic Index report: Undercurrents",
+    "about": "The report finds that while AI makes workers feel more productive, it has not yet caused mass unemployment or lowered wages.",
+    "picture": "pictures/76b6964588d6.jpg",
+    "start": 31
+   },
+   {
+    "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+    "about": "The researchers built a new way for an AI to find things in pictures by using special attention mechanisms instead of text coordinates.",
+    "picture": "pictures/7f278beaf4a4.jpg",
+    "start": 33
+   },
+   {
+    "title": "Is insurance the answer?",
+    "about": "The authors propose using insurance as a practical tool to balance safety and progress in artificial intelligence.",
+    "picture": null,
+    "start": 35
+   },
+   {
+    "title": "Anthropic Economic Index data release: December 2026",
+    "about": "The researchers found that AI usage is spreading to many more types of tasks and occupations than before.",
+    "picture": "pictures/9d727dbf5458.jpg",
+    "start": 37
+   },
+   {
+    "title": "Building planetary resilience against disease outbreaks",
+    "about": "The team created tools that mix satellite images, weather forecasts, and human movement patterns to predict where diseases might appear next.",
+    "picture": "pictures/654ad43c7663.jpg",
+    "start": 39
+   },
+   {
+    "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+    "about": "The team built a system that acts like insurance for AI errors.",
+    "picture": null,
+    "start": 41
+   }
+  ]
+ },
+ {
   "date": "2026-12-25",
   "file": "2026-12-25.pdf",
   "articles": [
