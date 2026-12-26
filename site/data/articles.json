@@ -1,199 +1,189 @@
 {
- "date": "2026-12-25",
- "failed_sources": [
-  "Addy Osmani",
-  "Cobus Greyling",
-  "Elite AI Assisted Coding"
- ],
+ "date": "2026-12-26",
+ "failed_sources": [],
  "topics": [
-  {
-   "id": "agentic-ai-workflows",
-   "title": "Agentic AI workflows",
-   "articles": [
-    {
-     "id": "004edeb98304",
-     "title": "Ruflo AI agent swarms: install and monitor",
-     "source": "dev.to",
-     "date": "2026-12-25",
-     "link": "https://dev.to/spanobserver/ruflo-ai-agent-swarms-install-and-monitor-20i1",
-     "extract": "Ruflo AI agent swarms: the ruvnet/ruflo repository describes itself as an « agent meta-harness » for Claude Code and Codex, adding specialised agents, coordinated swarms, memory and a monitoring console. It showed about 78,300 stars and 9,200 forks in October 2026, read on the repository page on 22…",
-     "kind": "blog"
-    },
-    {
-     "id": "80494935bc8d",
-     "title": "Why Claude Code ignores your subagent, and how to find out",
-     "source": "dev.to",
-     "date": "2026-12-25",
-     "link": "https://dev.to/pouya1364/why-claude-code-ignores-your-subagent-and-how-to-find-out-42i4",
-     "extract": "You wrote a custom subagent and saved it in .claude/agents/ . You asked for exactly the kind of work it was made for, and Claude did the work itself, as if your agent didn't exist. There's no error message, so it's tempting to start rewriting the prompt. That's often the wrong place to look. A…",
-     "kind": "blog"
-    },
-    {
-     "id": "7a25bb539679",
-     "title": "Scientific Agent Skills scientific AI agent: a guide",
-     "source": "dev.to",
-     "date": "2026-12-25",
-     "link": "https://dev.to/spanobserver/scientific-agent-skills-scientific-ai-agent-a-guide-fp5",
-     "extract": "Scientific Agent Skills scientific AI agent: the K-Dense-AI/scientific-agent-skills repository gathers 177 « skills » (folders of instructions with a SKILL.md file) that teach an AI agent to use research libraries, databases and tools. It showed about 53,700 stars and 4,700 forks in October 2026,…",
-     "kind": "blog"
-    },
-    {
-     "id": "31fe547f144a",
-     "title": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
-     "source": "arXiv",
-     "date": "2026-12-24",
-     "link": "https://arxiv.org/abs/2612.41320v1",
-     "extract": "Autonomous coding agents are typically evaluated by whether they ultimately produce a patch that resolves a software issue. Yet an agent may reach an intermediate state that is neither a complete failure nor a correct solution: its edit can fix the requested behavior while introducing regressions…",
-     "kind": "paper"
-    },
-    {
-     "id": "9350997fce1d",
-     "title": "What is AI agent orchestration, and how I'm using it",
-     "source": "dev.to",
-     "date": "2026-12-25",
-     "link": "https://dev.to/malik_chohra/what-is-ai-agent-orchestration-and-how-im-using-it-30jn",
-     "extract": "TL;DR AI agent orchestration means that one AI agent leads and the others do the work. You talk to the lead. The lead splits the task, hands out the jobs, and checks what comes back. It helps when a task has several separate jobs, or when you want a second pair of eyes. For a small fix, one agent…",
-     "kind": "blog"
-    },
-    {
-     "id": "8392ddf13ca2",
-     "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-     "source": "arXiv",
-     "date": "2026-12-24",
-     "link": "https://arxiv.org/abs/2612.41291v1",
-     "extract": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We…",
-     "kind": "paper"
-    },
-    {
-     "id": "f1a7d20a249f",
-     "title": "OpenAI has banned composing music in Codex",
-     "source": "Hacker News",
-     "date": "2026-12-24",
-     "link": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
-     "extract": "Article URL: https://www.reddit.com/r/codex/s/Tgrc4tzo4a Comments URL: https://news.ycombinator.com/item?id=51036911 Points: 350 # Comments: 219",
-     "kind": "blog"
-    },
-    {
-     "id": "5096ef336ca8",
-     "title": "Claude Opus 5.6 and Sonnet 5.6: prices, Claude Code cost, which to pick",
-     "source": "dev.to",
-     "date": "2026-12-25",
-     "link": "https://dev.to/yukikubota0810/claude-opus-56-and-sonnet-56-prices-claude-code-cost-which-to-pick-2p69",
-     "extract": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on December 21, 2026. I do contract web development and I build my own services, so I read the announcement for two things: does it change which model I pick, and does it change what I pay? Here is what I found, with the sources. The figures below…",
-     "kind": "blog"
-    },
-    {
-     "id": "0ef22977a15e",
-     "title": "Which Repairs Would Have Failed? Partial Identification of Watermark Effects in Coding Agents",
-     "source": "arXiv",
-     "date": "2026-12-24",
-     "link": "https://arxiv.org/abs/2612.41014v1",
-     "extract": "A watermark is a signal embedded in a record to help verify its origin or integrity. A file read inserted to mark a coding agent's log also changes what the agent sees. Which successful repairs would have failed after the read? We show that two ways of pairing runs can preserve both policies and…",
-     "kind": "paper"
-    },
-    {
-     "id": "fb2caac27753",
-     "title": "How to give a coding agent an API key without pasting it into the chat",
-     "source": "dev.to",
-     "date": "2026-12-25",
-     "link": "https://dev.to/burnpass-link/how-to-give-a-coding-agent-an-api-key-without-pasting-it-into-the-chat-4609",
-     "extract": "You want your coding agent to use an API key, but the quickest way to give it one is to paste it into the chat. Then the key is in the conversation, and often in a transcript on disk too. The fix is to keep the key in a file and tell the agent where it is, not what it is. If a teammate has the key,…",
-     "kind": "blog"
-    }
-   ]
-  },
   {
    "id": "latest-company-research",
    "title": "Latest company research",
    "articles": [
     {
-     "id": "c7230e8031e0",
-     "title": "PerfectTed is making AI everyone’s advantage",
-     "source": "OpenAI",
-     "date": "2026-12-17",
-     "link": "https://openai.com/business/customer-stories/perfectted",
-     "extract": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
-     "kind": "blog"
-    },
-    {
-     "id": "20ee928e0bb4",
-     "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-     "source": "Hugging Face",
-     "date": "2026-12-17",
-     "link": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "9873829bae40",
-     "title": "Mistral 5. Nano and Flash",
-     "source": "Mistral AI",
-     "date": "2026-12-17",
-     "link": "https://mistral.ai/news/mistral-5",
-     "extract": "The most powerful AI platform for enterprises. Customize, fine-tune, and deploy AI assistants, autonomous agents, and multimodal AI with open models.",
-     "kind": "blog"
-    },
-    {
-     "id": "0a50c8daeecc",
-     "title": "SmolSwarm: learning to collaborate through self-distillation",
-     "source": "Hugging Face",
-     "date": "2026-12-17",
-     "link": "https://huggingface.co/blog/smolswarm",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "ef3a82ad1259",
-     "title": "How Deutsche Telekom turns conversation into connection",
-     "source": "OpenAI",
-     "date": "2026-12-16",
-     "link": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
-     "extract": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
-     "kind": "blog"
-    },
-    {
-     "id": "5a6a5add3f9f",
-     "title": "How Gemini 4 is helping scientists accelerate their research",
-     "source": "Google DeepMind",
-     "date": "2026-12-15",
-     "link": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "559f9ef1f557",
-     "title": "PhotoPeel: Decomposing Photos into Multiple Layers",
-     "source": "Apple Machine Learning",
-     "date": "2026-12-16",
-     "link": "https://machinelearning.apple.com/research/photopeel-layer-decomposition",
-     "extract": "Image layer decomposition converts an image into editable RGBA foreground layers and a background image. However, pretrained diffusion models typically use VAEs that encode only RGB images. Most decomposition methods therefore train a specialized RGBA-VAE or an additional alpha decoder, which adds…",
-     "kind": "blog"
-    },
-    {
-     "id": "a080ce547ea5",
-     "title": "Build Your Next AI Project Using Open Models on NVIDIA Jetson",
-     "source": "NVIDIA",
-     "date": "2026-12-16",
-     "link": "https://developer.nvidia.com/blog/build-your-next-ai-project-using-open-models-on-nvidia-jetson/",
-     "extract": "Turn a camera into an assistant that understands your workspace, give a robot a conversational interface, or build a video monitor that detects events and...",
-     "kind": "blog"
-    },
-    {
-     "id": "768ddd581386",
-     "title": "Gemini Decision 2: A frontier decision model",
-     "source": "Google DeepMind",
-     "date": "2026-12-15",
-     "link": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "a876583ec787",
-     "title": "Introducing GPT-Live-1.2 with full-duplex video",
+     "id": "6ca9d347cc29",
+     "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
      "source": "OpenAI",
      "date": "2026-12-18",
-     "link": "https://openai.com/index/introducing-gpt-live-1-2",
-     "extract": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+     "link": "https://openai.com/business/customer-stories/qodo",
+     "extract": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+     "kind": "blog"
+    },
+    {
+     "id": "64a96eebfa03",
+     "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+     "source": "OpenAI",
+     "date": "2026-12-18",
+     "link": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+     "extract": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
+     "kind": "blog"
+    },
+    {
+     "id": "3bdcaa31a591",
+     "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
+     "source": "NVIDIA",
+     "date": "2026-12-16",
+     "link": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
+     "extract": "Every skill or plugin you install changes what your coding agent reads and runs, and it can include executable scripts. Before a team approves one, it needs to...",
+     "kind": "blog"
+    },
+    {
+     "id": "fdbcab6e0b3c",
+     "title": "Google Research 2026: Asking bold questions, accelerating breakthroughs",
+     "source": "Google Research",
+     "date": "2026-12-15",
+     "link": "https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/",
+     "extract": "Algorithms & Theory",
+     "kind": "blog"
+    },
+    {
+     "id": "ff9d09458177",
+     "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+     "source": "Microsoft Research",
+     "date": "2026-12-14",
+     "link": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+     "extract": "The ability to avoid giving actionable answers to harmful requests is important for AI safety. Microsoft researchers found that Fool’s Gold, a defense that makes harmful AI answers unreliable, remained effective against Sparbliterate, a new technique that removed refusal more effectively than the…",
+     "kind": "blog"
+    },
+    {
+     "id": "14e5be8ef440",
+     "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+     "source": "Hugging Face",
+     "date": "2026-12-15",
+     "link": "https://huggingface.co/blog/ibm-research/rad-tfm",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "420ff26ebce4",
+     "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+     "source": "NVIDIA",
+     "date": "2026-12-15",
+     "link": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+     "extract": "Every step an AI agent takes comes with small judgment calls. Which tool should this step use? Is this action safe to run? Is this retrieved passage actually...",
+     "kind": "blog"
+    },
+    {
+     "id": "03a6d7f37d0f",
+     "title": "AI use is accelerating. So is the gap between companies.",
+     "source": "OpenAI",
+     "date": "2026-12-15",
+     "link": "https://openai.com/index/enterprise-ai-in-2027",
+     "extract": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+     "kind": "blog"
+    },
+    {
+     "id": "687aef0f3f19",
+     "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+     "source": "Hugging Face",
+     "date": "2026-12-15",
+     "link": "https://huggingface.co/blog/phonon-small",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "00aa0b4a27f4",
+     "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+     "source": "Google DeepMind",
+     "date": "2026-12-16",
+     "link": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "70ec73b08c9d",
+     "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
+     "source": "NVIDIA",
+     "date": "2026-12-14",
+     "link": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
+     "extract": "Finding a better way to solve a mixed-integer programming (MIP) problem can involve testing different formulations, tuning solver parameters, and developing...",
+     "kind": "blog"
+    },
+    {
+     "id": "5894bd375353",
+     "title": "Global post-election report",
+     "source": "OpenAI",
+     "date": "2026-12-17",
+     "link": "https://openai.com/index/global-post-election-report",
+     "extract": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+     "kind": "blog"
+    },
+    {
+     "id": "a17c6d292549",
+     "title": "Advancing frontier cyber defense with Gemini Titanium",
+     "source": "Google DeepMind",
+     "date": "2026-12-16",
+     "link": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "32d5c67a668b",
+     "title": "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
+     "source": "NVIDIA",
+     "date": "2026-12-15",
+     "link": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/",
+     "extract": "This roundup covers three updates for game developers working with neural rendering and detailed environments. Microsoft’s DirectX Agility SDK 1.621 makes...",
+     "kind": "blog"
+    },
+    {
+     "id": "76b6964588d6",
+     "title": "Anthropic Economic Index report: Undercurrents",
+     "source": "Anthropic Research",
+     "date": "2026-12-15",
+     "link": "https://www.anthropic.com/research/economic-index-december-2026-report",
+     "extract": "Labor productivity is growing faster in US industries that are more exposed to AI, although AI is likely not the only cause. So far, AI hasn’t visibly affected unemployment or wages, but career plans and job tasks are changing.",
+     "kind": "blog"
+    },
+    {
+     "id": "7f278beaf4a4",
+     "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+     "source": "Hugging Face",
+     "date": "2026-12-17",
+     "link": "https://huggingface.co/blog/allenai/molmo3-vllm",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "8f217c509103",
+     "title": "Is insurance the answer?",
+     "source": "OpenAI",
+     "date": "2026-12-14",
+     "link": "https://openai.com/index/is-insurance-the-answer",
+     "extract": "Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.",
+     "kind": "blog"
+    },
+    {
+     "id": "9d727dbf5458",
+     "title": "Anthropic Economic Index data release: December 2026",
+     "source": "Anthropic Research",
+     "date": "2026-12-15",
+     "link": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+     "extract": "We’re now publishing Anthropic Economic Index data monthly, so researchers, policymakers, and the public can track how AI use changes over time. This release covers data through October 2026.",
+     "kind": "blog"
+    },
+    {
+     "id": "654ad43c7663",
+     "title": "Building planetary resilience against disease outbreaks",
+     "source": "Google Research",
+     "date": "2026-12-16",
+     "link": "https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/",
+     "extract": "Earth AI",
+     "kind": "blog"
+    },
+    {
+     "id": "74785c82932f",
+     "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+     "source": "OpenAI",
+     "date": "2026-12-14",
+     "link": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+     "extract": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
      "kind": "blog"
     }
    ]
