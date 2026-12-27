@@ -1,5 +1,131 @@
 [
  {
+  "date": "2026-12-27",
+  "file": "2026-12-27.pdf",
+  "articles": [
+   {
+    "title": "Dedicated cryptanalysis safeguards for Gemini",
+    "about": "The team updated the safety settings for a new artificial intelligence tool called Gemini to stop it from being used to break common encryption codes.",
+    "picture": null,
+    "start": 1
+   },
+   {
+    "title": "Preserving human understanding in the age of superintelligence",
+    "about": "The authors propose that AI models should be designed to help humans expand their own reasoning abilities rather than just replacing human thought.",
+    "picture": null,
+    "start": 3
+   },
+   {
+    "title": "Fine-Tune NVIDIA Nemotron 3.5 Decision with PyTorch",
+    "about": "The authors created a method to teach an existing AI model to recognize and score specific financial events quickly.",
+    "picture": "pictures/ccd83c0240d7.jpg",
+    "start": 5
+   },
+   {
+    "title": "How Brex is testing Daybreak to speed up security reviews",
+    "about": "The team tested a new cybersecurity tool called Daybreak to help engineers spot real security flaws faster.",
+    "picture": null,
+    "start": 7
+   },
+   {
+    "title": "Flexible Floating Point Precision and Analysis in CCCL",
+    "about": "The team created new ways to handle numbers that sit between standard options.",
+    "picture": "pictures/253e479b2ae0.jpg",
+    "start": 9
+   },
+   {
+    "title": "Hugging Face Memo Series",
+    "about": "The main idea is that sharing model code helps keep digital systems safe by letting many people check them for errors.",
+    "picture": null,
+    "start": 11
+   },
+   {
+    "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
+    "about": "The team created a smarter way to run the model so it finishes answering questions just in time for the next learning step.",
+    "picture": "pictures/7433469b545e.jpg",
+    "start": 13
+   },
+   {
+    "title": "Lyria 4: Evolving music generation into co-production",
+    "about": "The team built a new music model called Lyria 4 that acts like a studio partner instead of a one-shot generator.",
+    "picture": "pictures/8871cb1e8da7.jpg",
+    "start": 15
+   },
+   {
+    "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+    "about": "The team built a new system that processes text much more quickly than before while keeping the same results as older versions.",
+    "picture": "pictures/7d18f058c8c1.jpg",
+    "start": 17
+   },
+   {
+    "title": "The judgement bubble",
+    "about": "The main idea is that there are limits to how much we can outsource our choices, even to a super-smart AI.",
+    "picture": "pictures/297e70201dec.jpg",
+    "start": 19
+   },
+   {
+    "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+    "about": "The researchers built AI agents that can follow written instructions using only a single view of their surroundings, without needing to see where they are going.",
+    "picture": "pictures/fe619720f74d.jpg",
+    "start": 21
+   },
+   {
+    "title": "Dynamic Weird Machine Programming",
+    "about": "The researchers created a way for an AI model to act as a partner during an attack instead of just following a fixed script.",
+    "picture": "pictures/1aa5790f1a53.jpg",
+    "start": 23
+   },
+   {
+    "title": "Streaming Market Data at Scale with NVIDIA Holoscan Finance",
+    "about": "The team built a system that processes market updates directly on a specialized processor called a GPU.",
+    "picture": "pictures/28f367bf0599.jpg",
+    "start": 25
+   },
+   {
+    "title": "How Meesho lets AI clear low-risk pull requests",
+    "about": "The team built a system that acts like a careful editor reading through code changes before they are published.",
+    "picture": null,
+    "start": 27
+   },
+   {
+    "title": "ASTRA-bench: Evaluating Tool-Use Agent Reasoning and Action Planning with Personal User Context",
+    "about": "The researchers created a new testing ground called ASTRA-bench to fix how we measure AI skills.",
+    "picture": null,
+    "start": 29
+   },
+   {
+    "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+    "about": "The team created a small robot brain called Ash-Droid that fits on a tiny computer board next to a real robot arm.",
+    "picture": "pictures/c5231bb68be1.jpg",
+    "start": 31
+   },
+   {
+    "title": "10 years: From a landmark paper to one million AI eye screenings",
+    "about": "The researchers created a smart software tool that acts like a very skilled assistant for nurses in clinics around the world.",
+    "picture": "pictures/94c97c4d7ea8.jpg",
+    "start": 33
+   },
+   {
+    "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+    "about": "The team created a new tool called Diffusers.js that lets you run advanced AI models inside your web browser using your own computer's graphics card.",
+    "picture": "pictures/72ab196e2975.jpg",
+    "start": 36
+   },
+   {
+    "title": "Knack: Sample-Efficient On-the-Job Learning for Fixed-Option and Ranking Tasks",
+    "about": "The researchers built a small model called Knack that improves itself as it handles real requests.",
+    "picture": null,
+    "start": 38
+   },
+   {
+    "title": "The political economy of multi-agent governance",
+    "about": "The researchers found that specific rules work better than rewards or punishments for fixing AI team problems.",
+    "picture": "pictures/fbe32ea18401.jpg",
+    "start": 40
+   }
+  ]
+ },
+ {
   "date": "2026-12-26",
   "file": "2026-12-26.pdf",
   "articles": [
