@@ -121,14 +121,16 @@ function slide() {
 }
 
 // Everything the reader chose, as one string: what to read about, whether to use the new model, and how long the PDF can be.
+// The page has no button for the model any more. It keeps what was last saved.
+let model = "no";
 const choice = () => JSON.stringify({
-  text: $("subject").value.trim().replace(/\s+/g, " "), model: $("new-model").checked ? "yes" : "no",
+  text: $("subject").value.trim().replace(/\s+/g, " "), model,
   pages: PAGES[$("pages").value],
 });
 const choose = (value) => {
-  const { text, model, pages } = JSON.parse(value);
+  const { text, pages } = JSON.parse(value);
+  model = JSON.parse(value).model;
   $("subject").value = text;
-  $("new-model").checked = model === "yes";
   $("pages").value = PAGES.includes(pages) ? PAGES.indexOf(pages) : PAGES.length - 1;
   stop = Number($("pages").value);
   showPages();
@@ -144,7 +146,6 @@ async function changed() {
 }
 
 $("subject").addEventListener("change", changed);
-$("new-model").addEventListener("change", changed);
 $("pages").addEventListener("input", slide);
 $("pages").addEventListener("change", changed); // when it is let go
 
@@ -237,18 +238,45 @@ async function makeToday() {
   show("Open PDF", `archive/${days[0].file}?v=${run.id}`);
 }
 
-// What replaces the clock when there is nothing left to count.
+// What it came to, on the page and in place of the clock.
 function show(text, link) {
-  $("clock").replaceChildren(Object.assign(document.createElement(link ? "a" : "span"),
-    { textContent: text, ...(link && { href: link, target: "_blank", rel: "noopener" }) }));
+  for (const place of ["clock", "status"]) {
+    $(place).replaceChildren(Object.assign(document.createElement(link ? "a" : "span"),
+      { textContent: text, ...(link && { href: link, target: "_blank", rel: "noopener" }) }));
+  }
 }
 
-$("generate").addEventListener("click", async () => {
-  if (!(await askForKey())) return;
-  $("clock-dialog").showModal();
-  generating ??= makeToday()
+// The lamp is green while a PDF is being made. Now and then it dims a little for a moment, but it never goes out.
+let flickering;
+function light(on) {
+  clearTimeout(flickering);
+  $("generate").style.setProperty("--light", on ? 1 : 0);
+  $("generate").title = on ? "Making the PDF. Press to see the time left" : "Make today's PDF now";
+  $("generate").ariaLabel = $("generate").title;
+  if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) flicker();
+}
+const between = (least, most) => least + Math.random() * (most - least);
+function flicker() {
+  flickering = setTimeout(() => {
+    $("generate").style.setProperty("--light", between(0.6, 0.88));
+    flickering = setTimeout(() => {
+      $("generate").style.setProperty("--light", between(0.94, 1));
+      flicker();
+    }, between(60, 260));
+  }, Math.random() < 0.3 ? between(120, 350) : between(400, 2800)); // sometimes twice in a row
+}
+
+function generate() {
+  light(true);
+  generating = makeToday()
     .catch((error) => show(error instanceof TypeError ? "Check your connection." : error.message))
-    .finally(() => { generating = null; });
+    .finally(() => { generating = null; light(false); });
+}
+
+// The first press starts it. While the lamp is on, a press shows the time left.
+$("generate").addEventListener("click", async () => {
+  if (generating) return $("clock-dialog").showModal();
+  if (await askForKey()) generating || generate();
 });
 
 // The public site's own copies. There is no digest before the first run.
@@ -271,6 +299,9 @@ try {
   if (localStorage.getItem(TYPED) && localStorage.getItem(KEY)) { // the page was closed before it was saved
     choose(localStorage.getItem(TYPED));
     save();
+  }
+  if (localStorage.getItem(KEY) && !generating) { // one may be going already, such as the morning's
+    runsOf("per_page=10").then((runs) => { if (!generating && runs.some((r) => r.status !== "completed")) generate(); }, () => {});
   }
 } catch {
   say("The page could not be loaded. Refresh to try again.");

@@ -8,6 +8,9 @@ Choosing the length
 - At first the slider changed how long each write-up was. That was not what I wanted, so it is gone
 
 The look
-- Generate and "Use the new model" are a red and a yellow plastic key, like those on an old tape drive. The yellow one stays down while it is on
+- Generate and "Use the new model" are gone. There is one lamp at the end of the line instead, like those on an old control panel
+- Pressing it makes the PDF. It is green while a PDF is being made, the morning's too, and dims a little at random moments. When the PDF is ready, the lamp goes dark and a link appears
+- Pressing it while it is green shows the time left
+- The new model stays on, as it was when its button went. It is "new_model" in site/data/request.json
 - The slider is a brushed metal knob in a groove. It clicks at every stop. Android phones also buzz. iPhones don't let websites do that
 - The click is made in the browser, so there is no sound file

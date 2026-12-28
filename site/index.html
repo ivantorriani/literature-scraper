@@ -24,17 +24,14 @@
   </div>
   <section id="request" hidden>
     <h1 id="question">What do you want to read about?</h1>
-    <input id="subject" type="text" maxlength="300" autocomplete="off" enterkeyhint="done" aria-labelledby="question">
+    <div id="ask">
+      <input id="subject" type="text" maxlength="300" autocomplete="off" enterkeyhint="done" aria-labelledby="question">
+      <button id="generate" type="button" title="Make today's PDF now" aria-label="Make today's PDF now"></button>
+    </div>
     <div id="length">
       <p><label for="pages">PDF length</label>: <output id="pages-words" for="pages"></output></p>
       <div id="ticks" aria-hidden="true"></div>
       <input id="pages" type="range" min="0" max="8" step="1" value="8">
-    </div>
-    <div id="keys">
-      <button id="generate" type="button">Generate</button>
-      <label id="model-choice" title="Research papers are summarized by our own model, version 2, instead of the usual one">
-        <input id="new-model" type="checkbox"> <span>Use the<br>new model</span>
-      </label>
     </div>
   </section>
 </main>
