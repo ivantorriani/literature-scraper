@@ -26,13 +26,17 @@
     <h1 id="question">What do you want to read about?</h1>
     <div id="ask">
       <input id="subject" type="text" maxlength="300" autocomplete="off" enterkeyhint="done" aria-labelledby="question">
-      <button id="generate" type="button" title="Make today's PDF now" aria-label="Make today's PDF now"></button>
+      <button id="generate" class="icon" type="button" title="Make today's PDF now" aria-label="Make today's PDF now">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 21 12 5 21Z"/></svg>
+      </button>
+      <button id="longer" class="icon" type="button" title="Longer PDF" aria-label="Longer PDF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7Z"/></svg>
+      </button>
+      <button id="shorter" class="icon" type="button" title="Shorter PDF" aria-label="Shorter PDF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v2H4Z"/></svg>
+      </button>
     </div>
-    <div id="length">
-      <p><label for="pages">PDF length</label>: <output id="pages-words" for="pages"></output></p>
-      <div id="ticks" aria-hidden="true"></div>
-      <input id="pages" type="range" min="0" max="8" step="1" value="8">
-    </div>
+    <p id="pages" aria-live="polite"></p>
   </section>
 </main>
 <dialog id="key-dialog">

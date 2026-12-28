@@ -37,10 +37,10 @@ def test_the_reader_can_turn_the_new_model_on_and_off_again(site):
     assert request.uses_new_model(site) is False
 
 
-def test_the_pdf_has_room_for_everything_until_the_reader_slides_the_length(site):
+def test_the_pdf_has_room_for_everything_until_the_reader_shortens_it(site):
     assert request.pages(site) == 45                    # nothing saved yet
     (site / "data" / "request.json").write_text('{"text": "space", "new_model": true, "pages": "2.5"}')
-    assert request.pages(site) == 45                    # saved when the slider still meant something else
+    assert request.pages(site) == 45                    # saved when the length still meant something else
     request.save(site, "space", "yes", "10")
     assert request.pages(site) == 10 and request.uses_new_model(site) is True
     request.save(site, "space", "yes", "500")
@@ -48,6 +48,5 @@ def test_the_pdf_has_room_for_everything_until_the_reader_slides_the_length(site
 
 
 def test_the_website_knows_the_same_lengths():
-    page = Path(__file__).parent.parent / "site"
-    assert json.loads(re.search(r"const PAGES = (\[.*?\]);", (page / "app.js").read_text()).group(1)) == request.PAGES
-    assert f'max="{len(request.PAGES) - 1}"' in (page / "index.html").read_text()
+    page = (Path(__file__).parent.parent / "site" / "app.js").read_text()
+    assert json.loads(re.search(r"const PAGES = (\[.*?\]);", page).group(1)) == request.PAGES

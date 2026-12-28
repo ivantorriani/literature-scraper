@@ -14,74 +14,20 @@ figcaption { position: absolute; top: 100%; left: 0; margin-top: .35rem; font: 1
 #below { width: 100%; padding-top: 1rem; }
 #request { width: min(60rem, 100vw - 2.5rem); margin: 1rem 0 0 50%; transform: translateX(-50%); }
 #request h1 { margin: 0; text-align: center; }
-#ask { display: flex; gap: 1.5rem; align-items: center; width: min(40rem, 100%); margin: 2rem auto 0; }
+#ask { display: flex; gap: .25rem; align-items: center; width: min(40rem, 100%); margin: 2rem auto 0; }
 #subject {
   flex: 1; min-width: 0; padding: .4rem 0; border: 0; border-bottom: 2px solid #000;
   border-radius: 0; background: none; color: #000; font: inherit; font-size: 1.25rem; text-align: center;
 }
 #subject:focus { outline: none; border-bottom-color: #06f; }
-/* The most pages the PDF can have: a brushed metal knob in a groove, under a scale with a long mark at every stop. */
-#length { --knob: 3.25rem; width: min(22rem, 100%); margin: 2rem auto 0; }
-#length p { margin: 0 0 .75rem; text-align: center; }
-#ticks {
-  height: 1.1rem; margin: 0 calc(var(--knob) / 2 + .3rem - 1px) .8rem;
-  background:
-    linear-gradient(90deg, #8d9191 2px, transparent 2px) 0 100% / calc((100% - 2px) / 8) 100% repeat-x,
-    linear-gradient(90deg, #a9adad 2px, transparent 2px) 0 100% / calc((100% - 2px) / 32) 60% repeat-x;
-}
-#pages {
-  display: block; width: 100%; height: 2.9rem; margin: 0; padding: 0 .3rem; appearance: none; border-radius: 99px; cursor: grab;
-  background: linear-gradient(#7d8080, #a9acac 45%, #f4f5f5);
-  box-shadow: inset 2px 0 3px #fff9, inset -2px 0 3px #fff9, 0 0 0 1px #0002, 0 1px 2px #0003;
-}
-#pages:active { cursor: grabbing; }
-#pages:focus-visible { outline-offset: 5px; }
-/* Browsers ignore a rule that names a part they don't know, so each part is styled twice. */
-#pages::-webkit-slider-runnable-track {
-  height: 1.9rem; border-radius: 99px; background: linear-gradient(#4a4644, #6b6764 50%, #595552);
-  box-shadow: inset 0 0 0 2px #151414, inset 0 3px 8px 2px #000b;
-}
-#pages::-moz-range-track {
-  height: 1.9rem; border-radius: 99px; background: linear-gradient(#4a4644, #6b6764 50%, #595552);
-  box-shadow: inset 0 0 0 2px #151414, inset 0 3px 8px 2px #000b;
-}
-#pages::-webkit-slider-thumb {
-  width: var(--knob); height: var(--knob); margin-top: calc((1.9rem - var(--knob)) / 2); appearance: none; border: 0; border-radius: 50%;
-  background: conic-gradient(#ddd, #a08f8a 25deg, #6d6b70 60deg, #b9bcc4 95deg, #8b8a90 130deg, #55555a 165deg, #a7a9b0 200deg,
-    #76757a 240deg, #c3c6cc 275deg, #8e8b8f 310deg, #f0f0f0 345deg, #ddd);
-  box-shadow: inset 0 0 0 1px #4a4a4d, inset 0 0 0 2.5px #d5d7da, 0 4px 6px #0008;
-}
-#pages::-moz-range-thumb {
-  width: var(--knob); height: var(--knob); border: 0; border-radius: 50%;
-  background: conic-gradient(#ddd, #a08f8a 25deg, #6d6b70 60deg, #b9bcc4 95deg, #8b8a90 130deg, #55555a 165deg, #a7a9b0 200deg,
-    #76757a 240deg, #c3c6cc 275deg, #8e8b8f 310deg, #f0f0f0 345deg, #ddd);
-  box-shadow: inset 0 0 0 1px #4a4a4d, inset 0 0 0 2.5px #d5d7da, 0 4px 6px #0008;
-}
-/* An indicator lamp in a ridged metal collar, like those on an old control panel. Dark glass, and green while a PDF is being made. */
-#generate {
-  --light: 0; position: relative; flex: none; width: 3.75rem; height: 3.75rem; padding: 0; border: 0; border-radius: 50%;
-  background: radial-gradient(circle, #0000 58%, #0005 71%), repeating-conic-gradient(#8b8981 0 2.5deg, #dddbd4 2.5deg 5deg);
-  box-shadow: -.3rem .55rem .8rem #0006, 0 0 0 1px #6f6d67;
-}
-#generate::before, #generate::after { content: ""; position: absolute; border-radius: 50%; }
-#generate::before {
-  inset: .3rem;
-  background:
-    radial-gradient(circle at 46% 30%, #fffc, #fff3 9%, #fff0 24%),
-    repeating-radial-gradient(circle at 50% 42%, #fff0 0 .16rem, #ffffff12 .16rem .2rem),
-    radial-gradient(circle at 50% 38%, #56635e, #26302c 50%, #0a0f0d);
-  box-shadow: 0 0 0 .13rem #c9c7c0, 0 0 0 .17rem #7b7973, inset 0 -.2rem .4rem #0009;
-}
-#generate::after {
-  inset: .3rem; opacity: var(--light); transition: opacity .1s;
-  background:
-    radial-gradient(circle at 60% 42%, #fff 8%, #e2fff4 15%, #fff0 38%),
-    repeating-radial-gradient(circle at 50% 42%, #fff0 0 .16rem, #ffffff26 .16rem .2rem),
-    radial-gradient(circle at 52% 45%, #4dffc4, #0be8a2 50%, #00b57c 85%, #00946a);
-  box-shadow: 0 0 .5rem #19f0ae, 0 0 1.4rem #19f0aeb0, 0 0 3rem #19f0ae60;
-}
-#generate:active { transform: translateY(1px) scale(.97); }
-#generate:focus-visible { outline: 3px solid #06f; outline-offset: 4px; }
+.icon { flex: none; width: 2.25rem; height: 2.75rem; padding: 0; border: 0; background: none; color: #000; }
+.icon:hover { background: none; color: #555; }
+.icon:disabled { background: none; color: #bbb; }
+.icon svg { display: block; width: 100%; fill: currentColor; }
+/* Green while a PDF is being made. The script dims it a little now and then. */
+#generate { margin: 0 .25rem 0 1rem; transition: opacity .1s; }
+#generate.on { color: #00b377; opacity: var(--light); }
+#pages { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
 #clock-dialog { min-width: 16rem; padding: .5rem; text-align: center; }
 #clock-dialog form { text-align: right; }
 #clock-close { padding: 0 .5rem; border: 0; background: none; color: #000; font-size: 1.5rem; }

@@ -86,38 +86,14 @@ async function jobEnd(job) {
   }
 }
 
-// The most pages the PDF can have: the stops of the slider, from left to right. The same as in scraper/request.py.
+// The most pages the PDF can have, from the shortest to the longest. The same as in scraper/request.py.
 const PAGES = ["5", "10", "15", "20", "25", "30", "35", "40", "45"];
-const showPages = () => {
-  const words = `up to ${PAGES[$("pages").value]} pages`;
-  $("pages-words").textContent = words;
-  $("pages").setAttribute("aria-valuetext", words);
-};
-
-// The knob clicks at every stop it passes, and phones that can also give a small buzz. The sound is made here:
-// a very short burst of noise, a little higher towards the long end.
-let sound;
-let stop = 0;
-function click(at, later) {
-  const start = sound.currentTime + later;
-  const noise = sound.createBufferSource();
-  noise.buffer = sound.createBuffer(1, sound.sampleRate * 0.03, sound.sampleRate);
-  noise.buffer.getChannelData(0).forEach((_, i, wave) => { wave[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sound.sampleRate * 0.003)); });
-  const tone = new BiquadFilterNode(sound, { type: "bandpass", frequency: 1600 + 110 * at, Q: 1.2 });
-  noise.connect(tone).connect(new GainNode(sound, { gain: 0.9 })).connect(sound.destination);
-  noise.start(start);
-}
-function slide() {
-  showPages();
-  const to = Number($("pages").value);
-  const way = Math.sign(to - stop);
-  try {
-    sound ??= new AudioContext();
-    sound.resume();
-    for (let at = stop + way, n = 0; way && n < Math.abs(to - stop); at += way, n++) click(at, n * 0.035);
-  } catch {} // the slider works without sound
-  if (way) navigator.vibrate?.(Array(Math.abs(to - stop) * 2 - 1).fill(12));
-  stop = to;
+let length = PAGES.length - 1; // its place in that list
+function setLength(place) {
+  length = place;
+  $("pages").textContent = `PDF length: up to ${PAGES[length]} pages`;
+  $("shorter").disabled = length === 0;
+  $("longer").disabled = length === PAGES.length - 1;
 }
 
 // Everything the reader chose, as one string: what to read about, whether to use the new model, and how long the PDF can be.
@@ -125,15 +101,13 @@ function slide() {
 let model = "no";
 const choice = () => JSON.stringify({
   text: $("subject").value.trim().replace(/\s+/g, " "), model,
-  pages: PAGES[$("pages").value],
+  pages: PAGES[length],
 });
 const choose = (value) => {
   const { text, pages } = JSON.parse(value);
   model = JSON.parse(value).model;
   $("subject").value = text;
-  $("pages").value = PAGES.includes(pages) ? PAGES.indexOf(pages) : PAGES.length - 1;
-  stop = Number($("pages").value);
-  showPages();
+  setLength(PAGES.includes(pages) ? PAGES.indexOf(pages) : PAGES.length - 1);
 };
 let saved = "";
 let saving = null;
@@ -146,8 +120,16 @@ async function changed() {
 }
 
 $("subject").addEventListener("change", changed);
-$("pages").addEventListener("input", slide);
-$("pages").addEventListener("change", changed); // when it is let go
+
+// Pressing + or - several times saves once, after the last press.
+let pressed;
+for (const [id, step] of [["longer", 1], ["shorter", -1]]) {
+  $(id).addEventListener("click", () => {
+    setLength(length + step);
+    clearTimeout(pressed);
+    pressed = setTimeout(changed, 800);
+  });
+}
 
 // Closing the page saves what is still being typed.
 addEventListener("pagehide", () => {
@@ -213,6 +195,8 @@ async function makeToday() {
   try {
     let tag;
     if (!run) {
+      clearTimeout(pressed);
+      if (choice() !== saved) localStorage.setItem(TYPED, choice());
       await save();
       if (localStorage.getItem(TYPED) !== null) throw new Error("This is not saved. Try again.");
       tag = crypto.randomUUID();
@@ -246,11 +230,12 @@ function show(text, link) {
   }
 }
 
-// The lamp is green while a PDF is being made. Now and then it dims a little for a moment, but it never goes out.
+// The triangle is green while a PDF is being made. Now and then it dims a little for a moment, but it never goes out.
 let flickering;
 function light(on) {
   clearTimeout(flickering);
-  $("generate").style.setProperty("--light", on ? 1 : 0);
+  $("generate").classList.toggle("on", on);
+  $("generate").style.setProperty("--light", 1);
   $("generate").title = on ? "Making the PDF. Press to see the time left" : "Make today's PDF now";
   $("generate").ariaLabel = $("generate").title;
   if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) flicker();
@@ -273,7 +258,7 @@ function generate() {
     .finally(() => { generating = null; light(false); });
 }
 
-// The first press starts it. While the lamp is on, a press shows the time left.
+// The first press starts it. While it is green, a press shows the time left.
 $("generate").addEventListener("click", async () => {
   if (generating) return $("clock-dialog").showModal();
   if (await askForKey()) generating || generate();
