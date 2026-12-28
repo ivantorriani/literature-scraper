@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "failed_sources": [],
  "without_sources": [],
  "topics": [
@@ -8,94 +8,22 @@
    "title": "Building an effective team of subagents",
    "articles": [
     {
-     "id": "3b4983c59ec6",
-     "title": "Exact Information States for Bounded-Budget Multi-Agent Recovery and Fault-Support Attribution",
+     "id": "aa043ea44ecb",
+     "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
      "source": "arXiv",
-     "date": "2026-12-24",
-     "link": "https://arxiv.org/abs/2612.40230v1",
-     "extract": "A coordinator delegates an exclusive resource to $m$ agents; after asynchronous revocation, agent $i$ may execute up to $K_i \\in \\mathbb{N}_0$ stale operations. We study worst-case recovery and post-hoc fault-support attribution under budgets $K \\in \\mathbb{N}_0^m$, attribution meaning fault-count…",
-     "kind": "paper"
-    },
-    {
-     "id": "5b374122f6d7",
-     "title": "LLMs as Trustors: Trustworthiness Evaluation and Task Delegation in Large Language Models",
-     "source": "arXiv",
-     "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.37295v1",
-     "extract": "LLM-based agents increasingly act as trustors in hybrid multi-agent systems, delegating tasks to humans and other agents. According to the socio-cognitive model of trust, task delegation should depend on the trustee's competence and willingness, which form its trustworthiness, and on the adequacy…",
-     "kind": "paper"
-    },
-    {
-     "id": "55db44130e20",
-     "title": "FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems",
-     "source": "arXiv",
-     "date": "2026-12-21",
-     "link": "https://arxiv.org/abs/2612.35728v1",
-     "extract": "LLM agents are increasingly deployed as teams, in which some agents read untrusted external data while more privileged agents take consequential actions. We ask how this division of labor changes a system's exposure to indirect prompt injection, where an attacker hides an instruction in the data an…",
-     "kind": "paper"
-    },
-    {
-     "id": "1f51ad6b166b",
-     "title": "When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative Reporting in Multi-Agent Incident Forensics",
-     "source": "arXiv",
-     "date": "2026-12-21",
-     "link": "https://arxiv.org/abs/2612.35142v1",
-     "extract": "Autonomous multi-agent systems built on large language models delegate tasks, spawn subordinate agents, exchange intermediate claims and propagate compromised states. After an incident, the surviving records may be incomplete, mutually dependent, false, or cryptographically intact without…",
-     "kind": "paper"
-    },
-    {
-     "id": "131735590c77",
-     "title": "What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems",
-     "source": "arXiv",
-     "date": "2026-12-17",
-     "link": "https://arxiv.org/abs/2612.28759v1",
-     "extract": "Should developers optimize a single-agent system (SAS) or build a multi-agent system (MAS)? Intuition suggests that additional agents, through specialized workflows and separate context windows, should improve performance by scaling test-time compute, dividing subtasks, and avoiding context…",
-     "kind": "paper"
-    },
-    {
-     "id": "0ea11aacdbdc",
-     "title": "MetaGrail: An Agent Guardrail via Meta-Reasoning over Meta-Knowledge",
-     "source": "arXiv",
-     "date": "2026-12-17",
-     "link": "https://arxiv.org/abs/2612.28644v1",
-     "extract": "Large language models (LLMs) have evolved from passive content generators into autonomous agents capable of making tool calls, accessing diverse resources, and acting in real-world environments. Across agent harnesses, this expanded access creates risks such as sensitive data leakage, unauthorized…",
-     "kind": "paper"
-    },
-    {
-     "id": "ddbd55f526b5",
-     "title": "The BESSER method: a Low-Code Workflow for Reliable Agentic Development",
-     "source": "arXiv",
-     "date": "2026-12-17",
-     "link": "https://arxiv.org/abs/2612.29338v1",
-     "extract": "Low-code platforms generate reliable code from models, but their modeling languages cannot express every requirement and require some technical expertise, whereas LLM-based coding agents can implement any requirement from natural language inputs at the cost of predictability and tokens. We present…",
-     "kind": "paper"
-    },
-    {
-     "id": "32739ac92ca9",
-     "title": "Not Done Yet: Preserving Resource Obligations for Opaque Agent Tools",
-     "source": "arXiv",
-     "date": "2026-12-15",
-     "link": "https://arxiv.org/abs/2612.23645v1",
-     "extract": "Agents increasingly delegate work to external software. A diagnostic tool can deliver exactly the inventory an operator requested while also reading sensitive configuration returned by the same query. We study how a resource owner can constrain such effects when the agent delegates correctly and…",
-     "kind": "paper"
-    },
-    {
-     "id": "e6e1208bacce",
-     "title": "I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind.",
-     "source": "Lenny's Newsletter",
      "date": "2026-12-11",
-     "link": "https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed",
-     "extract": "Watch now (34 mins) | 🎙️ My hands-on GPT-6.3 Astra review: Codex Persistent Mode, 70 subagents deleting nearly 250,000 lines of code overnight, Blender animations made entirely with code, and why OpenAI won me back.",
-     "kind": "blog"
+     "link": "https://arxiv.org/abs/2612.19034v1",
+     "extract": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining…",
+     "kind": "paper"
     },
     {
-     "id": "1e54159e9464",
-     "title": "ELG: Lineage-Aware Governance for Intent Fidelity in Multi-Agent Systems",
-     "source": "arXiv",
-     "date": "2026-12-14",
-     "link": "https://arxiv.org/abs/2612.22093v1",
-     "extract": "A delegated multi-agent workflow can drift from a user's request even when every downstream output appears reasonable in its immediate context. We study this root-conditioned failure and introduce Execution Lineage Governance (ELG), a monitoring framework built around observable execution records.…",
-     "kind": "paper"
+     "id": "9344274eaade",
+     "title": "How to Organize a Team of AI Agents: 15+ Ways",
+     "source": "Turing Post",
+     "date": "2026-12-06",
+     "link": "https://www.turingpost.com/p/how-to-organize-a-team-of-ai-agents-15-ways",
+     "extract": "18 ways to decide what to delegate, who should talk to whom, and who checks the result in Multi-Agent Systems",
+     "kind": "blog"
     }
    ]
   },
@@ -104,93 +32,165 @@
    "title": "Latest company research",
    "articles": [
     {
-     "id": "f564efeca539",
-     "title": "Dedicated cryptanalysis safeguards for Gemini",
-     "source": "Google DeepMind",
-     "date": "2026-12-27",
-     "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "c15348a3ff04",
-     "title": "Preserving human understanding in the age of superintelligence",
+     "id": "8354ce9f79aa",
+     "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
      "source": "OpenAI",
      "date": "2026-12-14",
-     "link": "https://openai.com/index/preserving-human-understanding",
-     "extract": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
+     "link": "https://openai.com/index/norad-tracks-santa-2026",
+     "extract": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
      "kind": "blog"
     },
     {
-     "id": "ccd83c0240d7",
-     "title": "Fine-Tune NVIDIA Nemotron 3.5 Decision with PyTorch",
-     "source": "NVIDIA",
-     "date": "2026-12-17",
-     "link": "https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/",
-     "extract": "Domain-specific workflows need decisions that reflect their own categories and criteria. Financial news, for example, can describe an earnings surprise, a...",
-     "kind": "blog"
-    },
-    {
-     "id": "d5ae8ad6e684",
-     "title": "How Brex is testing Daybreak to speed up security reviews",
+     "id": "32c886b5c610",
+     "title": "Meet Skydive",
      "source": "OpenAI",
-     "date": "2026-12-16",
-     "link": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
-     "extract": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
-     "kind": "blog"
-    },
-    {
-     "id": "253e479b2ae0",
-     "title": "Flexible Floating Point Precision and Analysis in CCCL",
-     "source": "NVIDIA",
-     "date": "2026-12-17",
-     "link": "https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/",
-     "extract": "Choosing floating-point precision means balancing numerical accuracy and performance. But what if float isn’t precise enough, native double limits...",
-     "kind": "blog"
-    },
-    {
-     "id": "b55da5854a7c",
-     "title": "Hugging Face Memo Series",
-     "source": "Hugging Face",
-     "date": "2026-12-16",
-     "link": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "7433469b545e",
-     "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
-     "source": "NVIDIA",
      "date": "2026-12-14",
-     "link": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
-     "extract": "In MLPerf Training v6.1, submissions using NVIDIA TensorRT LLM as the rollout engine achieved the fastest times to train on NVIDIA Vera Rubin at 56, 64, and...",
+     "link": "https://openai.com/index/meet-skydive",
+     "extract": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
      "kind": "blog"
     },
     {
-     "id": "8871cb1e8da7",
-     "title": "Lyria 4: Evolving music generation into co-production",
-     "source": "Google DeepMind",
-     "date": "2026-12-15",
-     "link": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "7d18f058c8c1",
-     "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-     "source": "Hugging Face",
-     "date": "2026-12-16",
-     "link": "https://huggingface.co/blog/tokenizers-v1-release",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "297e70201dec",
-     "title": "The judgement bubble",
+     "id": "193dc2c9cd93",
+     "title": "At CodeRabbit, a designer turns ideas into software with Codex",
      "source": "OpenAI",
-     "date": "2026-12-15",
-     "link": "https://openai.com/index/the-judgement-bubble",
-     "extract": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+     "date": "2026-12-14",
+     "link": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+     "extract": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
+     "kind": "blog"
+    },
+    {
+     "id": "a526ebf635a1",
+     "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
+     "source": "NVIDIA",
+     "date": "2026-12-10",
+     "link": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
+     "extract": "Safety validation of autonomous vehicles (AVs) requires coverage of a wide range of driving scenarios, including rare, high-risk interactions. The volume of...",
+     "kind": "blog"
+    },
+    {
+     "id": "cc463c7fa665",
+     "title": "How teams across MIXI build software with Codex",
+     "source": "OpenAI",
+     "date": "2026-12-14",
+     "link": "https://openai.com/business/customer-stories/mixi-codex",
+     "extract": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
+     "kind": "blog"
+    },
+    {
+     "id": "126be40834bf",
+     "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
+     "source": "NVIDIA",
+     "date": "2026-12-11",
+     "link": "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/",
+     "extract": "Third-party AI agents have opened a new channel for retailers to reach shoppers. But because those agents sit between the retailer and the shopper, a...",
+     "kind": "blog"
+    },
+    {
+     "id": "210f2c117636",
+     "title": "A Unified Framework for Probability Estimation of Data-Dependent Events",
+     "source": "Apple Machine Learning",
+     "date": "2026-12-10",
+     "link": "https://machinelearning.apple.com/research/unified-framework-probability-estimation",
+     "extract": "We study the general problem of estimating D(G(S)), the probability that an unknown distribution D assigns to an event determined by a sample S of n i.i.d. draws from D through a known mapping G. The estimation algorithm knows G and S but does not have access to any additional samples from D. This…",
+     "kind": "blog"
+    },
+    {
+     "id": "3c93b320885e",
+     "title": "Accelerating Color’s beta development with open models",
+     "source": "Hugging Face",
+     "date": "2026-12-10",
+     "link": "https://huggingface.co/blog/color-speech",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "ab1e161fbd92",
+     "title": "Introducing GPT‑6.3 Astra",
+     "source": "OpenAI",
+     "date": "2026-12-11",
+     "link": "https://openai.com/index/introducing-gpt-6-3-astra",
+     "extract": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+     "kind": "blog"
+    },
+    {
+     "id": "236eefe5a1a1",
+     "title": "AI Agents Need Persistent Awareness, Not Just External Memory",
+     "source": "Apple Machine Learning",
+     "date": "2026-12-09",
+     "link": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
+     "extract": "Agentic AI systems are increasingly expected to operate over long horizons, yet current architectures lack a scalable mechanism for maintaining awareness of past interactions. We formalize awareness of the past as an agent’s ability to condition its behavior on a structured, selective…",
+     "kind": "blog"
+    },
+    {
+     "id": "2d605dc0db13",
+     "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+     "source": "Hugging Face",
+     "date": "2026-12-10",
+     "link": "https://huggingface.co/blog/evaleval-eu-ai-office",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "0c1af1faf031",
+     "title": "Easing power grid congestion",
+     "source": "Google DeepMind",
+     "date": "2026-12-11",
+     "link": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+     "extract": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+     "kind": "blog"
+    },
+    {
+     "id": "434ad0aad180",
+     "title": "Can coding agents accelerate social science?",
+     "source": "Anthropic Research",
+     "date": "2026-12-07",
+     "link": "https://www.anthropic.com/research/social-science-rct",
+     "extract": "We randomly gave 400 social scientists access to Claude Code. After six months, they had started 14% more empirical projects than a control group, but hadn’t submitted or posted more papers.",
+     "kind": "blog"
+    },
+    {
+     "id": "7ece0903ba46",
+     "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
+     "source": "NVIDIA",
+     "date": "2026-12-10",
+     "link": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
+     "extract": "AI coding agents can quickly refactor your NVIDIA OptiX application or add a new feature. A change to an API call or the contents of a complex structure can...",
+     "kind": "blog"
+    },
+    {
+     "id": "2264d7d67e3f",
+     "title": "Firmware Vulnerability Research With Codex",
+     "source": "OpenAI",
+     "date": "2026-12-10",
+     "link": "https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
+     "extract": "Learn how security teams use Codex to inspect firmware binaries, trace reachable attack paths, and validate findings on devices they’re authorized to test.",
+     "kind": "blog"
+    },
+    {
+     "id": "236ef534d857",
+     "title": "Global models, local rivers: our flood forecasting pilot with the WMO",
+     "source": "Google Research",
+     "date": "2026-12-08",
+     "link": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
+     "extract": "Climate & Sustainability",
+     "kind": "blog"
+    },
+    {
+     "id": "0d3e13fd8de3",
+     "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+     "source": "Hugging Face",
+     "date": "2026-12-09",
+     "link": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+     "extract": "",
+     "kind": "blog"
+    },
+    {
+     "id": "e66e0a5121b7",
+     "title": "Understanding the acceleration in AI capabilities",
+     "source": "Anthropic Research",
+     "date": "2026-12-10",
+     "link": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+     "extract": "Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does?",
      "kind": "blog"
     }
    ]
