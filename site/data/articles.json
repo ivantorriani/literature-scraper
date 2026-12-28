@@ -1,7 +1,104 @@
 {
  "date": "2026-12-27",
  "failed_sources": [],
+ "without_sources": [],
  "topics": [
+  {
+   "id": "building-an-effective-team-of-subagents",
+   "title": "Building an effective team of subagents",
+   "articles": [
+    {
+     "id": "3b4983c59ec6",
+     "title": "Exact Information States for Bounded-Budget Multi-Agent Recovery and Fault-Support Attribution",
+     "source": "arXiv",
+     "date": "2026-12-24",
+     "link": "https://arxiv.org/abs/2612.40230v1",
+     "extract": "A coordinator delegates an exclusive resource to $m$ agents; after asynchronous revocation, agent $i$ may execute up to $K_i \\in \\mathbb{N}_0$ stale operations. We study worst-case recovery and post-hoc fault-support attribution under budgets $K \\in \\mathbb{N}_0^m$, attribution meaning fault-count…",
+     "kind": "paper"
+    },
+    {
+     "id": "5b374122f6d7",
+     "title": "LLMs as Trustors: Trustworthiness Evaluation and Task Delegation in Large Language Models",
+     "source": "arXiv",
+     "date": "2026-12-22",
+     "link": "https://arxiv.org/abs/2612.37295v1",
+     "extract": "LLM-based agents increasingly act as trustors in hybrid multi-agent systems, delegating tasks to humans and other agents. According to the socio-cognitive model of trust, task delegation should depend on the trustee's competence and willingness, which form its trustworthiness, and on the adequacy…",
+     "kind": "paper"
+    },
+    {
+     "id": "55db44130e20",
+     "title": "FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems",
+     "source": "arXiv",
+     "date": "2026-12-21",
+     "link": "https://arxiv.org/abs/2612.35728v1",
+     "extract": "LLM agents are increasingly deployed as teams, in which some agents read untrusted external data while more privileged agents take consequential actions. We ask how this division of labor changes a system's exposure to indirect prompt injection, where an attacker hides an instruction in the data an…",
+     "kind": "paper"
+    },
+    {
+     "id": "1f51ad6b166b",
+     "title": "When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative Reporting in Multi-Agent Incident Forensics",
+     "source": "arXiv",
+     "date": "2026-12-21",
+     "link": "https://arxiv.org/abs/2612.35142v1",
+     "extract": "Autonomous multi-agent systems built on large language models delegate tasks, spawn subordinate agents, exchange intermediate claims and propagate compromised states. After an incident, the surviving records may be incomplete, mutually dependent, false, or cryptographically intact without…",
+     "kind": "paper"
+    },
+    {
+     "id": "131735590c77",
+     "title": "What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems",
+     "source": "arXiv",
+     "date": "2026-12-17",
+     "link": "https://arxiv.org/abs/2612.28759v1",
+     "extract": "Should developers optimize a single-agent system (SAS) or build a multi-agent system (MAS)? Intuition suggests that additional agents, through specialized workflows and separate context windows, should improve performance by scaling test-time compute, dividing subtasks, and avoiding context…",
+     "kind": "paper"
+    },
+    {
+     "id": "0ea11aacdbdc",
+     "title": "MetaGrail: An Agent Guardrail via Meta-Reasoning over Meta-Knowledge",
+     "source": "arXiv",
+     "date": "2026-12-17",
+     "link": "https://arxiv.org/abs/2612.28644v1",
+     "extract": "Large language models (LLMs) have evolved from passive content generators into autonomous agents capable of making tool calls, accessing diverse resources, and acting in real-world environments. Across agent harnesses, this expanded access creates risks such as sensitive data leakage, unauthorized…",
+     "kind": "paper"
+    },
+    {
+     "id": "ddbd55f526b5",
+     "title": "The BESSER method: a Low-Code Workflow for Reliable Agentic Development",
+     "source": "arXiv",
+     "date": "2026-12-17",
+     "link": "https://arxiv.org/abs/2612.29338v1",
+     "extract": "Low-code platforms generate reliable code from models, but their modeling languages cannot express every requirement and require some technical expertise, whereas LLM-based coding agents can implement any requirement from natural language inputs at the cost of predictability and tokens. We present…",
+     "kind": "paper"
+    },
+    {
+     "id": "32739ac92ca9",
+     "title": "Not Done Yet: Preserving Resource Obligations for Opaque Agent Tools",
+     "source": "arXiv",
+     "date": "2026-12-15",
+     "link": "https://arxiv.org/abs/2612.23645v1",
+     "extract": "Agents increasingly delegate work to external software. A diagnostic tool can deliver exactly the inventory an operator requested while also reading sensitive configuration returned by the same query. We study how a resource owner can constrain such effects when the agent delegates correctly and…",
+     "kind": "paper"
+    },
+    {
+     "id": "e6e1208bacce",
+     "title": "I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind.",
+     "source": "Lenny's Newsletter",
+     "date": "2026-12-11",
+     "link": "https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed",
+     "extract": "Watch now (34 mins) | 🎙️ My hands-on GPT-6.3 Astra review: Codex Persistent Mode, 70 subagents deleting nearly 250,000 lines of code overnight, Blender animations made entirely with code, and why OpenAI won me back.",
+     "kind": "blog"
+    },
+    {
+     "id": "1e54159e9464",
+     "title": "ELG: Lineage-Aware Governance for Intent Fidelity in Multi-Agent Systems",
+     "source": "arXiv",
+     "date": "2026-12-14",
+     "link": "https://arxiv.org/abs/2612.22093v1",
+     "extract": "A delegated multi-agent workflow can drift from a user's request even when every downstream output appears reasonable in its immediate context. We study this root-conditioned failure and introduce Execution Lineage Governance (ELG), a monitoring framework built around observable execution records.…",
+     "kind": "paper"
+    }
+   ]
+  },
   {
    "id": "latest-company-research",
    "title": "Latest company research",
@@ -94,96 +191,6 @@
      "date": "2026-12-15",
      "link": "https://openai.com/index/the-judgement-bubble",
      "extract": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
-     "kind": "blog"
-    },
-    {
-     "id": "fe619720f74d",
-     "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
-     "source": "Microsoft Research",
-     "date": "2026-12-11",
-     "link": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/",
-     "extract": "Each December, NeurIPS brings the machine learning community together to share the ideas that will carry the field forward. Microsoft's AI is at work across businesses, governments, and communities around the world. Research is happening across the company on nearly every area of AI, where new…",
-     "kind": "blog"
-    },
-    {
-     "id": "1aa5790f1a53",
-     "title": "Dynamic Weird Machine Programming",
-     "source": "OpenAI",
-     "date": "2026-12-15",
-     "link": "https://openai.com/index/dynamic-weird-machine-programming",
-     "extract": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
-     "kind": "blog"
-    },
-    {
-     "id": "28f367bf0599",
-     "title": "Streaming Market Data at Scale with NVIDIA Holoscan Finance",
-     "source": "NVIDIA",
-     "date": "2026-12-16",
-     "link": "https://developer.nvidia.com/blog/streaming-market-data-at-scale-with-nvidia-holoscan-finance/",
-     "extract": "Market data arrives continuously, but rolling analytics need a consistent history of observations. If a calculation falls behind, processing every queued window...",
-     "kind": "blog"
-    },
-    {
-     "id": "b8ca5373aa8e",
-     "title": "How Meesho lets AI clear low-risk pull requests",
-     "source": "OpenAI",
-     "date": "2026-12-15",
-     "link": "https://openai.com/business/customer-stories/meesho-code-review-codex",
-     "extract": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.",
-     "kind": "blog"
-    },
-    {
-     "id": "25abd9c8de19",
-     "title": "ASTRA-bench: Evaluating Tool-Use Agent Reasoning and Action Planning with Personal User Context",
-     "source": "Apple Machine Learning",
-     "date": "2026-12-10",
-     "link": "https://machinelearning.apple.com/research/astra-bench",
-     "extract": "Next-generation AI must manage vast personal data, diverse tools, and multi-step reasoning, yet most benchmarks remain context-free and single-turn. We present ASTRA-bench (Assistant Skills in Tool-use, Reasoning & Action-planning), a benchmark that uniquely unifies time-evolving personal context…",
-     "kind": "blog"
-    },
-    {
-     "id": "c5231bb68be1",
-     "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-     "source": "Hugging Face",
-     "date": "2026-12-15",
-     "link": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "94c97c4d7ea8",
-     "title": "10 years: From a landmark paper to one million AI eye screenings",
-     "source": "Google Research",
-     "date": "2026-12-11",
-     "link": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
-     "extract": "Health & Bioscience",
-     "kind": "blog"
-    },
-    {
-     "id": "72ab196e2975",
-     "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
-     "source": "Hugging Face",
-     "date": "2026-12-15",
-     "link": "https://huggingface.co/blog/diffusersjs",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "93664f95b4b4",
-     "title": "Knack: Sample-Efficient On-the-Job Learning for Fixed-Option and Ranking Tasks",
-     "source": "Apple Machine Learning",
-     "date": "2026-12-10",
-     "link": "https://machinelearning.apple.com/research/knack-sample-efficient-learning",
-     "extract": "Small language models rarely run production decisions because they trail large models without fine-tuning. Yet parameter count mainly limits knowledge and single-pass depth limits multi-step reasoning. For classification, tagging and reranking, a 0.8B model’s pretrained features already suffice and…",
-     "kind": "blog"
-    },
-    {
-     "id": "fbe32ea18401",
-     "title": "The political economy of multi-agent governance",
-     "source": "Anthropic Research",
-     "date": "2026-12-09",
-     "link": "https://www.anthropic.com/research/multi-agent-governance",
-     "extract": "Groups of AI agents can fail together even when each one acts sensibly. We look at five classic failures of collective action, four of them observed in our own systems, and test potential mitigations drawn from the history of “multi-human systems.”",
      "kind": "blog"
     }
    ]

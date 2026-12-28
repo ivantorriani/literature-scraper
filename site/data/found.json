@@ -1,0 +1,52 @@
+{
+ "text": "How to build a team of subagents effectively",
+ "date": "2026-12-28",
+ "subjects": [
+  {
+   "title": "Building an effective team of subagents",
+   "asked": "How to build a team of subagents effectively",
+   "searches": [
+    "subagents",
+    "delegates",
+    "distributed workforce"
+   ],
+   "words": [
+    "subagents",
+    "delegates",
+    "distributed workforce",
+    "autonomous agents",
+    "multi-agent systems",
+    "team coordination",
+    "agent orchestration",
+    "collaborative robots",
+    "swarm intelligence",
+    "delegation tools",
+    "distributed computing",
+    "agent management",
+    "cooperative learning",
+    "task distribution"
+   ],
+   "own": [],
+   "general": [
+    {
+     "name": "Lenny's Newsletter",
+     "type": "feed",
+     "url": "https://www.lennysnewsletter.com/feed",
+     "trust": 1
+    },
+    {
+     "name": "Turing Post",
+     "type": "feed",
+     "url": "https://www.turingpost.com/feed",
+     "trust": 0.7
+    },
+    {
+     "name": "arXiv",
+     "type": "arxiv",
+     "trust": 0.5,
+     "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22subagents%22%20OR%20abs%3A%22delegates%22%20OR%20abs%3A%22distributed%20workforce%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+    }
+   ]
+  }
+ ]
+}
