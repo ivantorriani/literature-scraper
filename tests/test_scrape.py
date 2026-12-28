@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from scraper import request, sources
+from scraper import sources
 from scraper.scrape import scrape
 
 NOW = datetime(2026, 12, 22, 16, 0, tzinfo=timezone.utc)
@@ -51,7 +51,8 @@ def web(pages):
 
 
 def run(root, pages, today=TODAY, topics=TOPICS):
-    scrape(root, web(pages), NOW, today, topics)
+    names = PICKED.get(root, sources.USUAL)
+    scrape(root, web(pages), NOW, today, {name: topics[name] for name in topics if name in names or name == sources.ALWAYS})
     return json.loads((root / "data" / "articles.json").read_text())
 
 
@@ -63,9 +64,11 @@ def with_sources(*own):
     return {**TOPICS, "computer-vision": {**TOPICS["computer-vision"], "own": list(own)}}
 
 
+PICKED = {}
+
+
 def pick(root, *names):
-    (root / "data").mkdir(exist_ok=True)
-    (root / "data" / "request.json").write_text(json.dumps({"topics": names}))
+    PICKED[root] = names
 
 
 def test_shows_ten_articles_for_each_topic(tmp_path):
@@ -206,22 +209,34 @@ def test_an_article_is_shown_under_one_topic_only(tmp_path):
     assert sum(len(t["articles"]) for t in result["topics"]) == 1
 
 
-def test_picks_are_saved_without_unknown_topics_and_used_until_they_change(tmp_path):
-    (tmp_path / "data").mkdir()
-    assert request.read(tmp_path) == sources.USUAL
-    request.save(tmp_path, "space,nonsense,robotics,space")
-    assert request.read(tmp_path) == ["latest-company-research", "robotics", "space"]
-    with pytest.raises(ValueError):
-        request.save(tmp_path, "nonsense")
-    assert request.read(tmp_path) == ["latest-company-research", "robotics", "space"]
-    request.save(tmp_path, ",".join(sources.TOPICS))
-    assert request.read(tmp_path) == list(sources.TOPICS)
+def judged(judge):
+    return {**TOPICS, "cooking": {**TOPICS["cooking"], "judge": judge}}
 
 
-def test_the_website_shows_the_topics_there_are(tmp_path):
-    sources.write_grid(tmp_path / "topics.json")
-    shown = Path(__file__).parents[1] / "site" / "data" / "topics.json"
-    assert shown.read_text() == (tmp_path / "topics.json").read_text(), "run python -m scraper.sources site/data/topics.json"
+STEW = ("How to make a stew without a recipe", "https://general.test/a", 20, "")
+CRUMBS = ("Bread and circuses: a week in politics", "https://general.test/b", 0, "")
+
+
+def test_the_model_decides_which_headlines_are_about_a_typed_subject_and_they_can_be_a_month_old(tmp_path):
+    pick(tmp_path, "cooking")
+    result = run(tmp_path, {GENERAL["url"]: feed(STEW, CRUMBS), COMPANY["url"]: feed()},
+                 topics=judged(lambda articles: [a for a in articles if "politics" not in a["title"]]))
+    assert [a["title"] for a in topic(result, "cooking")] == [STEW[0]]
+
+
+def test_without_the_model_only_headlines_with_several_of_the_words_are_kept(tmp_path):
+    def broken(articles):
+        raise OSError("Ollama is not running")
+    pick(tmp_path, "cooking")
+    good = ("Baking bread: an easy recipe", "https://general.test/c", 0, "")
+    result = run(tmp_path, {GENERAL["url"]: feed(CRUMBS, good), COMPANY["url"]: feed()}, topics=judged(broken))
+    assert [a["title"] for a in topic(result, "cooking")] == [good[0]]
+
+
+def test_a_subject_without_any_sources_is_named(tmp_path):
+    pick(tmp_path, "cooking")
+    nothing = {**TOPICS, "cooking": subject("Cooking", "bread", [])}
+    assert run(tmp_path, {COMPANY["url"]: feed(*posts(3, 0, "company"))}, topics=nothing)["without_sources"] == ["Cooking"]
 
 
 def test_every_topic_has_sources_of_its_own_and_valid_words():

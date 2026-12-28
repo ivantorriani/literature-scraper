@@ -1,19 +1,18 @@
-"""Black and white city photographs from Wikimedia Commons, all in the public domain or CC0."""
+"""Photographs from the golden age of Hollywood, from Wikimedia Commons, all in the public domain or CC0.
+
+They come from its collection of stills from American films, which includes studio portraits and pictures of film sets."""
 import io
 import json
+import re
 import sys
 from urllib.parse import urlencode
 
 from PIL import Image
 
 API = "https://commons.wikimedia.org/w/api.php?"
-PLACES = ("street scene|skyline|skyscraper|city at night|broadway|times square|brooklyn bridge|manhattan|rooftops|"
-          "street in|streets of|at night|avenue|boulevard|rue d|downtown|straatbeeld|verkeer op|state street|"
-          "piccadilly|platz|flatiron|street corner|wall street|bowery|harlem|sidewalk|traffic|tram |streetcar|"
-          "place de|quai |gran via|strasse|straße|cityscape|city view|night view|market street|main street")
-SEARCH = ('deepcat:"Black and white photographs of cities" haslicense:unrestricted filemime:image/jpeg filew:>1200 '
-          "-HABS -HAER -HALS -war -raid -ceremonies -committee -parade -portrait -panoramic -funeral -church -LCCN -map -drawing -soldiers -riot "
-          f"intitle:/({PLACES})/i")
+SEARCH = ('deepcat:"Film stills of films of the United States" haslicense:unrestricted filemime:image/jpeg filew:>800 '
+          "-trailer -screenshot -poster -documentary -convention -supporters -intro -lobby -Screenland -minstrel -blackface")
+GOLDEN_AGE = range(1920, 1961)
 WIDTH = 960  # one of the sizes Wikimedia keeps ready
 LONGEST_SIDE = 800  # pixels, about 155 per inch in the PDF
 
@@ -58,6 +57,13 @@ def _search(fetch):
     answer = json.loads(fetch(API + urlencode({
         "action": "query", "format": "json", "formatversion": 2, "generator": "search", "gsrnamespace": 6,
         "gsrlimit": 50, "gsrsort": "random", "gsrsearch": SEARCH,
-        "prop": "imageinfo", "iiprop": "url|size", "iiurlwidth": WIDTH})))
-    images = [page["imageinfo"][0] for page in answer.get("query", {}).get("pages", []) if page.get("imageinfo")]
+        "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiextmetadatafilter": "DateTimeOriginal", "iiurlwidth": WIDTH})))
+    pages = [page for page in answer.get("query", {}).get("pages", []) if page.get("imageinfo") and _year(page) in GOLDEN_AGE]
+    images = [page["imageinfo"][0] for page in pages]
     return {image["thumburl"]: None for image in images if 0.6 < image["width"] / image["height"] < 1.8}
+
+
+def _year(page):
+    """The earliest year in the photo's title or date, or None."""
+    dated = (page["imageinfo"][0].get("extmetadata") or {}).get("DateTimeOriginal", {}).get("value", "")
+    return min((int(year) for year in re.findall(r"(?<!\d)(?:18|19|20)\d\d(?!\d)", f"{page.get('title', '')} {re.sub('<[^>]+>', ' ', str(dated))}")), default=None)

@@ -8,6 +8,7 @@ import pytest
 from PIL import Image
 from pypdf import PdfReader
 
+from scraper import photos
 from scraper.digest import build_digest, write_up_article
 
 TODAY = "2026-12-22"
@@ -64,7 +65,8 @@ def commons(url, pool=60):
     """Wikimedia Commons: a search that finds `pool` photos, each a different size so they can be told apart."""
     if "api.php" in url:
         return json.dumps({"query": {"pages": [
-            {"imageinfo": [{"thumburl": f"https://upload.wikimedia.org/{n}.jpg", "width": 1500, "height": 1000}]}
+            {"title": f"File:Star number {n} in 1941.jpg", "imageinfo": [
+                {"thumburl": f"https://upload.wikimedia.org/{n}.jpg", "width": 1500, "height": 1000, "extmetadata": []}]}
             for n in range(pool)]}}).encode()
     file = io.BytesIO()
     Image.new("RGB", (400 + int(url.split("/")[-1][:-4]), 300), "red").save(file, "JPEG")
@@ -144,6 +146,15 @@ def test_photos_are_new_every_day_on_the_website_too(site):
     make_digest(site, fetch, fake_model)
     tuesday = set(photo_sizes(pdf(site, "2026-12-23")))
     assert not monday & tuesday and front not in monday and Image.open(site / "photo.jpg").size not in {front} | tuesday
+
+
+def test_photos_are_only_from_the_golden_age_of_hollywood():
+    def found(title, dated=""):
+        page = {"title": title, "imageinfo": [{"thumburl": title, "width": 1500, "height": 1000,
+                                               "extmetadata": {"DateTimeOriginal": {"value": dated}}}]}
+        return list(photos._search(lambda url: json.dumps({"query": {"pages": [page]}}).encode()))
+    assert found("Gene Tierney.jpg", "<time>22 November 1944</time>") and found("Citizen Kane (1941).jpg", "2012-05-01")
+    assert not found("Doc Savage 1975.jpg") and not found("The Bank 1915.jpg") and not found("Unknown actress.jpg")
 
 
 def test_the_digest_is_still_made_when_the_photos_cannot_be_reached(site):

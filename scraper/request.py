@@ -1,35 +1,31 @@
-"""What the reader picked on the website: the topics, and which model writes up the papers.
+"""What the reader asked for on the website: what to read about, in their own words, and which model writes up the papers.
 
-They are used every morning until the reader changes them."""
+It is used every morning until the reader changes it."""
 import json
 import sys
 from pathlib import Path
 
-from .sources import ALWAYS, TOPICS, USUAL
+LONGEST = 300  # characters
 
 
-def save(root, picked, new_model="no"):
-    """`picked` is the ids of the topics, separated by commas. `new_model` is "yes" or "no"."""
-    ids = _known(picked.split(","), TOPICS)
-    if not ids:
-        raise ValueError("None of those topics exist. Reload the page and pick again.")
-    saved = {"topics": ids, "new_model": new_model == "yes"}
-    _file(root).write_text(json.dumps(saved, indent=1) + "\n")
+def save(root, text, new_model="no"):
+    """`text` is what the reader typed. Nothing typed means the usual topics. `new_model` is "yes" or "no"."""
+    saved = {"text": " ".join(text.split())[:LONGEST].strip(), "new_model": new_model == "yes"}
+    _file(root).write_text(json.dumps(saved, indent=1, ensure_ascii=False) + "\n")
 
 
-def read(root, topics=TOPICS):
-    """The ids of the picked topics, or the usual ones if there are none, and always the companies' research."""
-    saved = json.loads(_file(root).read_text()).get("topics", []) if _file(root).exists() else []
-    return _known([*(_known(saved, topics) or USUAL), ALWAYS], topics)
+def read(root):
+    """What the reader typed, or nothing."""
+    return _saved(root).get("text", "")
 
 
 def uses_new_model(root):
     """Whether the reader asked for our own model to write up the papers. Off unless they turned it on."""
-    return bool(json.loads(_file(root).read_text()).get("new_model")) if _file(root).exists() else False
+    return bool(_saved(root).get("new_model"))
 
 
-def _known(names, topics):
-    return [name for name in topics if name in names]
+def _saved(root):
+    return json.loads(_file(root).read_text()) if _file(root).exists() else {}
 
 
 def _file(root):

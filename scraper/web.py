@@ -14,8 +14,10 @@ for _site in PAUSE:
     _turns[_site] = threading.Semaphore(1)
 
 
-def fetch(url):
-    """Try twice, because arXiv in particular is sometimes slow to answer."""
+def fetch(url, patient=True):
+    """Try twice, because arXiv in particular is sometimes slow to answer. If not `patient`, once and for less long."""
+    if not patient:
+        return _get(url, 10)
     try:
         return _get(url)
     except urllib.error.HTTPError as error:
@@ -27,12 +29,12 @@ def fetch(url):
     return _get(url)
 
 
-def _get(url):
+def _get(url, timeout=30):
     site = urlsplit(url).netloc
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (literature-scraper)"})
     with _turns[site]:
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
                 body = response.read()
                 # Google DeepMind compresses its feed without being asked to.
                 return gzip.decompress(body) if response.headers.get("Content-Encoding") == "gzip" else body

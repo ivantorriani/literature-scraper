@@ -1,10 +1,9 @@
 const REPO = "ivantorriani/literature-scraper";
 const API = `https://api.github.com/repos/${REPO}`;
 const KEY = "literature-scraper-key";
-const JOB = "literature-scraper-job";
-const PICKED = "literature-scraper-picked"; // topics that are picked but not known to be saved yet
+const JOB = "literature-scraper-saving";
+const TYPED = "literature-scraper-typed"; // what is chosen but not known to be saved yet
 const CHECK_EVERY = 5000;
-const SETTLE = 1500; // after the last click, so that several clicks are saved together
 
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $("status").textContent = text; };
@@ -22,7 +21,7 @@ async function github(path, options = {}) {
   });
   if (response.status === 401 || response.status === 403) {
     localStorage.removeItem(KEY);
-    throw new Error("GitHub refused the key. Click a topic to enter a new one.");
+    throw new Error("GitHub refused the key. Type again to enter a new one.");
   }
   if (!response.ok) {
     const error = new Error(`GitHub answered with an error (${response.status}). Try again in a minute.`);
@@ -47,15 +46,15 @@ function askForKey() {
   });
 }
 
-// Start the job on GitHub that saves the topics, then follow it to the end.
+// Start the job on GitHub that saves what is chosen, then follow it to the end.
 // The job is remembered in this browser, so a reloaded or reopened page can pick it up again.
 async function runJob(chosen) {
   const job = { chosen, tag: crypto.randomUUID(), started: Date.now() };
-  const { topics, model } = parts(chosen);
+  const { text, model } = JSON.parse(chosen);
   await github("/actions/workflows/request.yml/dispatches", {
     method: "POST",
     keepalive: true, // finishes even if the page is being closed
-    body: JSON.stringify({ ref: "main", inputs: { topics, new_model: model, tag: job.tag } }),
+    body: JSON.stringify({ ref: "main", inputs: { text, new_model: model, tag: job.tag } }),
   });
   localStorage.setItem(JOB, JSON.stringify(job));
   return followJob(job);
@@ -87,42 +86,32 @@ async function jobEnd(job) {
   }
 }
 
-// A topic that is always included is picked and can't be changed.
-function showTopics(topics) {
-  $("grid").replaceChildren(...topics.map(({ id, title, always }) => {
-    const cell = document.createElement("label");
-    cell.append(Object.assign(document.createElement("input"), { type: "checkbox", value: id, disabled: always }),
-      always ? `${title} (always included)` : title);
-    return cell;
-  }));
-  $("request").hidden = false;
-}
-
-const boxes = () => [...document.querySelectorAll("#grid input")];
-const picks = () => boxes().filter((box) => box.checked).map((box) => box.value).join();
-const pick = (topics) => boxes().forEach((box) => { box.checked = box.disabled || topics.split(",").includes(box.value); });
-
-// Everything the reader chose, as one string: the topics, then whether to use the new model.
-const choice = () => `${picks()}|${$("new-model").checked ? "yes" : "no"}`;
-const parts = (value) => { const [topics, model] = value.split("|"); return { topics, model: model ?? "no" }; };
-const choose = (value) => { const { topics, model } = parts(value); pick(topics); $("new-model").checked = model === "yes"; };
+// Everything the reader chose, as one string: what to read about, then whether to use the new model.
+const choice = () => JSON.stringify({
+  text: $("subject").value.trim().replace(/\s+/g, " "), model: $("new-model").checked ? "yes" : "no",
+});
+const choose = (value) => { const { text, model } = JSON.parse(value); $("subject").value = text; $("new-model").checked = model === "yes"; };
 let saved = "";
 let saving = null;
-let settling;
 
+// Enter, or leaving the line, saves it.
 async function changed() {
-  if (!(await askForKey())) return choose(saved);
-  localStorage.setItem(PICKED, choice());
-  clearTimeout(settling);
-  settling = setTimeout(save, SETTLE);
+  if (!(await askForKey())) return;
+  localStorage.setItem(TYPED, choice());
+  save();
 }
 
-$("grid").addEventListener("change", changed);
+$("subject").addEventListener("change", changed);
 $("new-model").addEventListener("change", changed);
 
-addEventListener("pagehide", save);
+// Closing the page saves what is still being typed.
+addEventListener("pagehide", () => {
+  if (!saved || !localStorage.getItem(KEY)) return;
+  if (choice() !== saved) localStorage.setItem(TYPED, choice());
+  save();
+});
 
-// Save what is picked, one job at a time. Topics clicked in the meantime are saved right after.
+// Save what is chosen, one job at a time. Anything typed in the meantime is saved right after.
 // Asking again while it is saving waits for the same save.
 function save() {
   return (saving ??= saveNow().finally(() => { saving = null; }));
@@ -133,17 +122,18 @@ async function saveNow() {
   try {
     const unfinished = JSON.parse(localStorage.getItem(JOB));
     if (unfinished) await followJob(unfinished);
-    for (let failures = 0; (localStorage.getItem(PICKED) ?? saved) !== saved;) {
-      if (await runJob(localStorage.getItem(PICKED))) failures = 0;
-      else if (++failures === 3) throw new Error("GitHub could not save them. Click a topic to try again.");
+    for (let failures = 0; (localStorage.getItem(TYPED) ?? saved) !== saved;) {
+      if (await runJob(localStorage.getItem(TYPED))) failures = 0;
+      else if (++failures === 3) throw new Error("GitHub could not save it. Press Enter to try again.");
     }
-    localStorage.removeItem(PICKED);
+    if (localStorage.getItem(TYPED) !== null) say("Saved for the next morning.");
+    localStorage.removeItem(TYPED);
   } catch (error) {
-    say(`Your topics are not saved. ${error instanceof TypeError ? "Check your connection, then refresh." : error.message}`);
+    say(`This is not saved. ${error instanceof TypeError ? "Check your connection, then refresh." : error.message}`);
   }
 }
 
-// Generate: make today's PDF now from what is picked, and count down until it should be ready.
+// Generate: make today's PDF now from what is typed, and count down until it should be ready.
 const DIGEST = "/actions/workflows/digest.yml";
 const USUAL_TIME = 70 * 60000; // until there are past runs to go by
 let generating = null;
@@ -178,9 +168,8 @@ async function makeToday() {
   try {
     let tag;
     if (!run) {
-      clearTimeout(settling);
       await save();
-      if (localStorage.getItem(PICKED) !== null) throw new Error("Your topics are not saved. Try again.");
+      if (localStorage.getItem(TYPED) !== null) throw new Error("This is not saved. Try again.");
       tag = crypto.randomUUID();
       await github(`${DIGEST}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { tag } }) });
       end = Date.now() + usual;
@@ -227,15 +216,18 @@ async function publicFile(path) {
 $("photo").addEventListener("error", () => { $("photo").style.visibility = "hidden"; });
 
 try {
-  const [topics, request, digest] = await Promise.all(["topics", "request", "digest"].map((name) => publicFile(`data/${name}.json`)));
-  showTopics(topics);
-  choose(`${request.topics.join()}|${request.new_model ? "yes" : "no"}`);
+  const [request, digest] = await Promise.all(["request", "digest"].map((name) => publicFile(`data/${name}.json`)));
+  choose(JSON.stringify({ text: request?.text ?? "", model: request?.new_model ? "yes" : "no" }));
+  $("request").hidden = false;
   saved = choice();
-  if (digest?.failed_sources.length) $("note").textContent = `Could not read: ${digest.failed_sources.join(", ")}.`;
-  if (localStorage.getItem(PICKED) && localStorage.getItem(KEY)) { // the page was closed before they were saved
-    choose(localStorage.getItem(PICKED));
+  $("note").textContent = [
+    digest?.without_sources?.length && `Found no sources for: ${digest.without_sources.join(", ")}.`,
+    digest?.failed_sources.length && `Could not read: ${digest.failed_sources.join(", ")}.`,
+  ].filter(Boolean).join(" ");
+  if (localStorage.getItem(TYPED) && localStorage.getItem(KEY)) { // the page was closed before it was saved
+    choose(localStorage.getItem(TYPED));
     save();
   }
 } catch {
-  say("The topics could not be loaded. Refresh to try again.");
+  say("The page could not be loaded. Refresh to try again.");
 }

@@ -2,7 +2,7 @@
 [hidden] { display: none !important; }
 body { margin: 0; background: #fff; color: #000; font: 16px/1.5 system-ui, sans-serif; }
 main { max-width: 44rem; min-height: 100vh; margin: 0 auto; padding: 3rem 1.25rem; }
-/* The space above puts the photo in the middle of the first screen. The topics follow right below it. */
+/* The space above puts the photo in the middle of the first screen. The question follows right below it. */
 #top { display: grid; gap: 1.5rem; padding-top: max(0px, 30vh - 7.75rem); justify-items: center; }
 #library { color: #000; }
 #library:hover { color: #555; }
@@ -14,16 +14,11 @@ figcaption { position: absolute; top: 100%; left: 0; margin-top: .35rem; font: 1
 #below { width: 100%; padding-top: 1rem; }
 #request { width: min(60rem, 100vw - 2.5rem); margin: 1rem 0 0 50%; transform: translateX(-50%); }
 #request h1 { margin: 0; text-align: center; }
-#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .5rem; margin-top: 1.5rem; }
-#grid label {
-  position: relative; display: grid; place-items: center; min-height: 5rem; padding: .6rem; border-radius: 6px;
-  background: rgb(0 0 0 / 4%); text-align: center; line-height: 1.25; cursor: pointer;
+#subject {
+  display: block; width: min(36rem, 100%); margin: 2.25rem auto 0; padding: .4rem 0; border: 0; border-bottom: 2px solid #000;
+  border-radius: 0; background: none; color: #000; font: inherit; font-size: 1.25rem; text-align: center;
 }
-#grid label:hover { background: rgb(0 0 0 / 9%); }
-#grid label:has(:checked) { background: #000; color: #fff; }
-#grid label:has(:disabled) { cursor: default; }
-#grid label:has(:focus-visible) { outline: 3px solid #06f; outline-offset: 2px; }
-#grid input { position: absolute; opacity: 0; pointer-events: none; }
+#subject:focus { outline: none; border-bottom-color: #06f; }
 #model-choice {
   display: flex; align-items: center; justify-content: center; gap: .55rem;
   margin-top: 1.5rem; cursor: pointer;

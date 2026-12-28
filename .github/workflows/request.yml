@@ -1,10 +1,10 @@
-# Saves the topics the reader picked. The next morning's run uses it.
+# Saves what the reader typed. The next morning's run uses it.
 name: Request
 run-name: Request ${{ inputs.tag }}
 on:
   workflow_dispatch:
     inputs:
-      topics: { description: "Topic ids from site/data/topics.json, separated by commas", required: true }
+      text: { description: "What to read about, in your own words. Leave empty for the usual topics", required: false, default: "" }
       new_model: { description: "yes to write up papers with our own model", required: false, default: "no" }
       tag: { description: "Leave empty", required: false }
 permissions: { contents: read }
@@ -16,8 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
-      - run: python3 -m scraper.request site "$TOPICS" "$NEW_MODEL"
-        env: { TOPICS: "${{ inputs.topics }}", NEW_MODEL: "${{ inputs.new_model }}" }
+      - run: python3 -m scraper.request site "$TEXT" "$NEW_MODEL"
+        env: { TEXT: "${{ inputs.text }}", NEW_MODEL: "${{ inputs.new_model }}" }
       - run: ./.github/save.sh "Request"
   publish:
     needs: save

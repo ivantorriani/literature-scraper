@@ -1,0 +1,23 @@
+Iteration 4 - December 27, 2026
+
+Typing instead of picking
+- The grid of topics is gone. Under "What do you want to read about?" there is one line to type on
+- Anything can be typed, in my own words. Commas separate subjects, up to 6. Enter saves it
+- An empty line means the usual topics. Latest company research is still always included
+- The repo is public, so anyone can see what is typed
+
+Finding sources at night
+- The title of one of the old topics, such as Robotics, still uses the sources that were chosen for it
+- For anything else, the morning run looks for sources itself: Feedly, Google News and Substack suggest sites, and each one is read before it is kept
+- A small model, Qwen3.5 4B, reads the headlines and decides which are about the subject. It runs inside the job, like the others. Still no paid services and no AI services
+- Matching words alone did not work: in December, most news with "Rome" in it was about the Pope
+- What was found is kept in site/data/found.json and looked for again every week, or when the text changes
+- A new subject takes about 10 minutes. After 45 minutes the rest wait for the next night
+- If nothing is found, the website says so
+
+Photos
+- Now from the golden age of Hollywood, 1920 to 1960: film stills and studio portraits from Wikimedia Commons, all public domain or CC0
+
+Still to check
+- The first real morning run with a typed subject
+- Narrow subjects can have only a few articles, and some that are only loosely related still get in

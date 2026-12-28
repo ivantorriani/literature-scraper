@@ -2,7 +2,7 @@
 
 A specialist model drafts an accurate summary, one for papers and one for blog posts. Then a general model
 rewrites the draft for someone who is new to the subject.
-Ollama must be installed. Each model is 7 to 9 GB and is downloaded the first time it is used.
+Ollama must be installed. Most models are 7 to 9 GB, and each is downloaded the first time it is used.
 """
 import json
 import re
@@ -23,6 +23,8 @@ MODELS = {
     # Our own: Qwen3-4B tuned on eLife papers to summarize them plainly and label every claim.
     # Used for papers instead of "paper" when the reader asks for it on the site.
     "summarizer": "hf.co/1torriani/paper-summarizer-qwen3-4b-GGUF:Q4_K_M",
+    # Reads what the reader typed. Alibaba's Qwen3.5 4B (Apache 2.0), a 3.4 GB download.
+    "reader": "qwen3.5:4b",
 }
 CONTEXT = 16384  # tokens the model can hold, including its answer
 MOST_WORDS = 8000  # longer articles are shortened to fit
@@ -80,6 +82,11 @@ def write_up(kind, text, related, summarizer=False):
             return parts
     print("  the rewrite was incomplete, so the draft is used", flush=True)
     return {"background": context, "idea": [], "specifics": draft}
+
+
+def answer(prompt, form):
+    """A small model's answer, as JSON text in the given form."""
+    return _ask("reader", prompt, think=False, format=form)
 
 
 def _parts(text):
@@ -167,7 +174,7 @@ def _post(path, body, timeout):
 def _ask(kind, prompt, stop=(), seed=1, **more):
     _download(kind)
     body = {"model": MODELS[kind], "prompt": prompt, "stream": False, **more,
-            "keep_alive": "10m" if kind == "writer" else 0,  # there is only room in memory for one model
+            "keep_alive": "10m" if kind in ("writer", "reader") else 0,  # there is only room in memory for one model
             "options": {"temperature": 0.2, "seed": seed, "num_ctx": CONTEXT, "num_predict": 2500, "stop": list(stop)}}
     answer = _post("generate", body, timeout=5400)
     seconds = {k: round(answer.get(k, 0) / 1e9) for k in ("load_duration", "prompt_eval_duration", "eval_duration")}

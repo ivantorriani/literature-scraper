@@ -5,7 +5,7 @@ A personal reading tool that gathers recent writing on chosen subjects.
 ## Language
 
 **Topic**:
-A broad subject in the grid on the website, such as Computer vision or Space, with its own sources. The ones I pick share the 20 articles of each morning.
+A subject I typed on the website, such as Computer vision or beekeeping, with its own sources. Some have sources I chose earlier. For the rest, the morning run finds them. The Topics share the 20 articles of each morning.
 _Avoid_: Category, source
 
 **Library**:
@@ -13,7 +13,7 @@ A separate page listing, by date, the PDF I chose that day.
 _Avoid_: Archive (its old name), history
 
 **Latest company research**:
-The Topic covering the newest research from AI companies, in any field. It is always included, whatever I pick. It is not limited to computer vision.
+The Topic covering the newest research from AI companies, in any field. It is always included, whatever I type. It is not limited to computer vision.
 
 **Digest**:
 The one PDF for a day, holding the title, source, date, link and Write-up of each article, with a photo page before each one.
@@ -24,5 +24,5 @@ One article explained for a reader with no background in the subject, in three p
 _Avoid_: Summary, except for the technical draft it is made from
 
 **Request**:
-The Topics I picked on the website. They are used every morning until I change them.
+What I typed on the website, in my own words. It is used every morning until I change it.
 _Avoid_: Prompt, search

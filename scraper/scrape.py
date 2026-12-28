@@ -1,4 +1,4 @@
-"""The scrape job: read the sources of the topics the reader picked and save the best recent articles for each."""
+"""The scrape job: read the sources of the reader's subjects and save the best recent articles for each."""
 import hashlib
 import html
 import json
@@ -13,24 +13,23 @@ from urllib.parse import urljoin
 import feedparser
 import trafilatura
 
-from . import request
-from .sources import ALWAYS, TOPICS
+from .sources import ALWAYS
 from .web import fetch as fetch_from_web
 
-TOTAL = 20  # articles a day, shared between the picked topics
-LEAST = 3  # of them are always companies' research, however many topics are picked
+TOTAL = 20  # articles a day, shared between the subjects
+LEAST = 3  # of them are always companies' research, however many subjects there are
 EXTRACT = 300  # characters of each article's own description that may be saved
+JUDGED = 60  # articles the model reads the headlines of, for each subject the reader typed
 PAGE_ARTICLES = 12  # newest links to open on a site without a feed
 
 
-def scrape(root, fetch, now, today, topics=TOPICS):
-    """Save data/articles.json under root. `today` is the reader's own date, as YYYY-MM-DD."""
+def scrape(root, fetch, now, today, topics):
+    """Save data/articles.json under root. `today` is the reader's own date, as YYYY-MM-DD. `topics` is {id: topic}."""
     data = Path(root) / "data"
     shown_file = data / "shown.json"
     shown = json.loads(shown_file.read_text()) if shown_file.exists() else {}
 
-    picked = request.read(root, topics)
-    sources = {source["url"]: source for name in picked for source in topics[name]["own"] + topics[name]["general"]}
+    sources = {source["url"]: source for name in topics for source in topics[name]["own"] + topics[name]["general"]}
     with ThreadPoolExecutor(24) as pool:
         found = dict(zip(sources, pool.map(lambda source: _read(source, fetch), sources.values())))
     failed = sorted({sources[url]["name"] for url, articles in found.items() if articles is None})
@@ -41,11 +40,13 @@ def scrape(root, fetch, now, today, topics=TOPICS):
         return [a for source in sources for a in found[source["url"]] or [] if shown.get(a["id"], today) >= today]
 
     ranked = {}
-    for name in picked:
-        words = topics[name]["words"]
-        articles = new(topics[name]["own"]) + [a for a in new(topics[name]["general"]) if _about(a, words) >= 2]
-        share = TOTAL // len(picked)
-        if name == ALWAYS:
+    for name in topics:
+        topic, words, share = topics[name], topics[name]["words"], TOTAL // len(topics)
+        judge = topic.get("judge")
+        articles = new(topic["own"]) + [a for a in new(topic["general"]) if _about(a, words) >= (1 if judge else 2)]
+        if judge:  # a subject the reader typed. It can be too narrow to have something every week
+            ranked[name] = _choose(_judged(judge, articles, now, words), now, words, share, (1, 7, 30))
+        elif name == ALWAYS:
             ranked[name] = _choose(articles, now, words, max(share, LEAST), (1, 7, 30))
         else:
             ranked[name] = _choose(articles, now, words, share)
@@ -55,7 +56,8 @@ def scrape(root, fetch, now, today, topics=TOPICS):
             shown.setdefault(article["id"], today)
 
     data.mkdir(parents=True, exist_ok=True)
-    _save(data / "articles.json", {"date": today, "failed_sources": failed, "topics": [
+    _save(data / "articles.json", {"date": today, "failed_sources": failed, "without_sources": [
+        topic["title"] for topic in topics.values() if not topic["own"] + topic["general"]], "topics": [
         {"id": name, "title": topics[name]["title"], "articles": [
             {key: a[key] for key in ("id", "title", "source", "date", "link", "extract", "kind")} for a in articles
         ]} for name, articles in chosen.items()]})
@@ -86,12 +88,12 @@ def _deal(ranked):
 
 # --- Reading sources ---
 
-def _read(source, fetch):
+def _read(source, fetch, quiet=False):
     """The source's articles, or None if it could not be read."""
     try:
         return READERS[source["type"]](source, fetch)
     except Exception as error:
-        print(f"{source['name']}: {type(error).__name__}: {error}", file=sys.stderr)
+        quiet or print(f"{source['name']}: {type(error).__name__}: {error}", file=sys.stderr)
         return None
 
 
@@ -177,7 +179,7 @@ def _about(article, words):
     return 2 * used(article["title"]) + used(article["text"])
 
 
-def _choose(articles, now, words, enough, days=(1, 7)):
+def _choose(articles, now, words, enough, days=(1, 7), most=TOTAL):
     """The best articles, best first. It looks back as few of the given days as it can to find enough."""
     merged = {}
     for article in articles:
@@ -189,10 +191,20 @@ def _choose(articles, now, words, enough, days=(1, 7)):
         recent = [a for a in merged.values() if date.fromisoformat(a["date"]) >= now.date() - timedelta(days=back)]
         if len(recent) >= enough:
             break
-    return _rank(recent, now.date(), words)
+    return _rank(recent, now.date(), words, most)
 
 
-def _rank(articles, today, words):
+def _judged(judge, articles, now, words):
+    """The best of the articles that `judge` says are about the subject. Without the model, those that use its words most."""
+    articles = _choose(articles, now, words, len(articles) + 1, (30,), JUDGED)
+    try:
+        return judge(articles)
+    except Exception as error:
+        print(f"The model could not judge the headlines: {type(error).__name__}: {error}", file=sys.stderr)
+        return [a for a in articles if _about(a, words) >= 4]
+
+
+def _rank(articles, today, words, most=TOTAL):
     def score(article):
         age = max(0, (today - date.fromisoformat(article["date"])).days)
         strength = _about(article, words)
@@ -201,7 +213,7 @@ def _rank(articles, today, words):
 
     # Each article already taken from a source counts against its next one, so no source fills the list.
     remaining, chosen, taken = [(score(a), a) for a in articles], [], {}
-    while remaining and len(chosen) < TOTAL:
+    while remaining and len(chosen) < most:
         best = max(remaining, key=lambda pair: pair[0] - 0.5 * taken.get(pair[1]["source"], 0))
         remaining.remove(best)
         chosen.append(best[1])
@@ -210,6 +222,9 @@ def _rank(articles, today, words):
 
 
 if __name__ == "__main__":
+    from . import subjects  # here because it uses this file
+    from .models import answer
     site, reader_date = sys.argv[1:3]
     date.fromisoformat(reader_date)
-    scrape(site, fetch_from_web, datetime.now(timezone.utc), reader_date)
+    now = datetime.now(timezone.utc)
+    scrape(site, fetch_from_web, now, reader_date, subjects.topics(site, fetch_from_web, answer, now))

@@ -1,4 +1,4 @@
-"""The topics the reader can pick, and the sources each one is gathered from.
+"""The topics whose sources are already chosen. Sources for anything else the reader types are found by subjects.py.
 
 They are broad on purpose, so that every one of them has something new every day.
 A topic has a title, the words that show an article is about it, an arXiv search if there is one, its own sources,
@@ -6,10 +6,7 @@ and general sources, which cover many subjects, so only their articles with the 
 
 trust adds to the ranking: 2 = the biggest AI companies, 1 = company or well-known site, 0 = anyone can post.
 """
-import json
 import re
-import sys
-from pathlib import Path
 from urllib.parse import quote
 
 
@@ -388,15 +385,5 @@ TOPICS = _topics([
      ]),
 ])
 
-ALWAYS = "latest-company-research"  # gathered whatever the reader picks
-USUAL = ["computer-vision", ALWAYS]  # until the reader picks some
-
-
-def write_grid(path):
-    """Save the topics for the website's grid."""
-    grid = [{"id": name, "title": topic["title"], "always": name == ALWAYS} for name, topic in TOPICS.items()]
-    Path(path).write_text(json.dumps(grid, indent=1) + "\n")
-
-
-if __name__ == "__main__":  # python -m scraper.sources site/data/topics.json
-    write_grid(sys.argv[1])
+ALWAYS = "latest-company-research"  # gathered whatever the reader types
+USUAL = ["computer-vision", ALWAYS]  # when the reader has typed nothing
