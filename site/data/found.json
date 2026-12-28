@@ -1,33 +1,95 @@
 {
- "text": "How to build a team of subagents effectively",
+ "text": "Building my own team of subagents with Claude Code",
  "date": "2026-12-28",
  "subjects": [
   {
-   "title": "Building an effective team of subagents",
-   "asked": "How to build a team of subagents effectively",
+   "title": "Building a team of subagents with Claude Code",
+   "asked": "Building my own team of subagents with Claude Code",
    "searches": [
-    "subagents",
-    "delegates",
-    "distributed workforce"
+    "claude code agents",
+    "subagent automation",
+    "multi-agent ai systems"
    ],
    "words": [
+    "claude code agents",
+    "subagent automation",
+    "multi-agent ai systems",
+    "claude",
+    "code",
     "subagents",
-    "delegates",
-    "distributed workforce",
-    "autonomous agents",
-    "multi-agent systems",
-    "team coordination",
-    "agent orchestration",
-    "collaborative robots",
-    "swarm intelligence",
-    "delegation tools",
-    "distributed computing",
-    "agent management",
-    "cooperative learning",
-    "task distribution"
+    "autonomous",
+    "orchestration",
+    "workflow",
+    "deployment",
+    "llm",
+    "collaboration",
+    "tasks",
+    "agents",
+    "framework"
    ],
-   "own": [],
+   "own": [
+    {
+     "name": "Claude Developers",
+     "type": "feed",
+     "url": "https://claude.dev/rss.xml",
+     "trust": 2
+    },
+    {
+     "name": "JetBrains",
+     "type": "feed",
+     "url": "https://blog.jetbrains.com/ai/feed/",
+     "trust": 1
+    },
+    {
+     "name": "PyImageSearch",
+     "type": "feed",
+     "url": "https://pyimagesearch.com/feed/",
+     "trust": 1
+    },
+    {
+     "name": "Code with Andrea",
+     "type": "feed",
+     "url": "https://codewithandrea.com/rss.xml",
+     "trust": 1
+    },
+    {
+     "name": "Simon Willison",
+     "type": "feed",
+     "url": "https://simonwillison.net/tags/coding-agents.atom",
+     "trust": 1
+    },
+    {
+     "name": "dev.to",
+     "type": "feed",
+     "url": "https://dev.to/feed/tag/agenticcoding",
+     "trust": 0
+    }
+   ],
    "general": [
+    {
+     "name": "BBC",
+     "type": "feed",
+     "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+     "trust": 1
+    },
+    {
+     "name": "The Verge",
+     "type": "feed",
+     "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+     "trust": 1
+    },
+    {
+     "name": "Wired Security",
+     "type": "feed",
+     "url": "https://www.wired.com/feed/category/security/latest/rss",
+     "trust": 1
+    },
+    {
+     "name": "Just Security",
+     "type": "feed",
+     "url": "https://www.justsecurity.org/feed/",
+     "trust": 1
+    },
     {
      "name": "Lenny's Newsletter",
      "type": "feed",
@@ -35,16 +97,94 @@
      "trust": 1
     },
     {
-     "name": "Turing Post",
+     "name": "Latent Space",
      "type": "feed",
-     "url": "https://www.turingpost.com/feed",
+     "url": "https://www.latent.space/feed",
+     "trust": 1
+    },
+    {
+     "name": "Check Point Blog",
+     "type": "feed",
+     "url": "https://blog.checkpoint.com/feed/",
+     "trust": 0.5
+    },
+    {
+     "name": "Schneier",
+     "type": "feed",
+     "url": "https://www.schneier.com/feed/atom/",
+     "trust": 1
+    },
+    {
+     "name": "War on the Rocks",
+     "type": "feed",
+     "url": "https://warontherocks.com/feed/",
+     "trust": 1
+    },
+    {
+     "name": "Terence Tao",
+     "type": "feed",
+     "url": "https://terrytao.wordpress.com/feed/",
+     "trust": 1
+    },
+    {
+     "name": "MIT News",
+     "type": "feed",
+     "url": "https://news.mit.edu/rss/feed",
+     "trust": 1
+    },
+    {
+     "name": "Eurogamer",
+     "type": "feed",
+     "url": "https://www.eurogamer.net/feed",
+     "trust": 1
+    },
+    {
+     "name": "Armin Ronacher",
+     "type": "feed",
+     "url": "https://lucumr.pocoo.org/feed.atom",
+     "trust": 1
+    },
+    {
+     "name": "TechCrunch",
+     "type": "feed",
+     "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+     "trust": 1
+    },
+    {
+     "name": "Pragmatic Engineer",
+     "type": "feed",
+     "url": "https://newsletter.pragmaticengineer.com/feed",
+     "trust": 1
+    },
+    {
+     "name": "Stack Overflow",
+     "type": "feed",
+     "url": "https://stackoverflow.blog/feed/",
+     "trust": 1
+    },
+    {
+     "name": "NeoTeo",
+     "type": "feed",
+     "url": "https://www.neoteo.com/en/feed",
+     "trust": 0.5
+    },
+    {
+     "name": "explainx.ai",
+     "type": "feed",
+     "url": "https://explainx.ai/blog/rss.xml",
+     "trust": 0.5
+    },
+    {
+     "name": "The New Stack",
+     "type": "feed",
+     "url": "https://thenewstack.io/feed/",
      "trust": 0.7
     },
     {
-     "name": "arXiv",
-     "type": "arxiv",
-     "trust": 0.5,
-     "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22subagents%22%20OR%20abs%3A%22delegates%22%20OR%20abs%3A%22distributed%20workforce%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+     "name": "Builder.io",
+     "type": "feed",
+     "url": "https://www.builder.io/blog/feed/xml",
+     "trust": 0.7
     }
    ]
   }

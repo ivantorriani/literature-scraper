@@ -1,28 +1,38 @@
 {
  "date": "2026-12-28",
+ "pages": 10,
  "failed_sources": [],
  "without_sources": [],
  "topics": [
   {
-   "id": "building-an-effective-team-of-subagents",
-   "title": "Building an effective team of subagents",
+   "id": "building-a-team-of-subagents-with-claude-code",
+   "title": "Building a team of subagents with Claude Code",
    "articles": [
     {
-     "id": "aa043ea44ecb",
-     "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
-     "source": "arXiv",
-     "date": "2026-12-11",
-     "link": "https://arxiv.org/abs/2612.19034v1",
-     "extract": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining…",
-     "kind": "paper"
+     "id": "8866e5139fd8",
+     "title": "Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight.",
+     "source": "The New Stack",
+     "date": "2026-12-28",
+     "link": "https://thenewstack.io/claude-generated-ci-checks/",
+     "extract": "Claude Code creator Boris Cherny prompted Claude to review a project’s entire bug history and to write CI checks that The post Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight. appeared first on The New Stack .",
+     "kind": "blog"
     },
     {
-     "id": "9344274eaade",
-     "title": "How to Organize a Team of AI Agents: 15+ Ways",
-     "source": "Turing Post",
-     "date": "2026-12-06",
-     "link": "https://www.turingpost.com/p/how-to-organize-a-team-of-ai-agents-15-ways",
-     "extract": "18 ways to decide what to delegate, who should talk to whom, and who checks the result in Multi-Agent Systems",
+     "id": "55b7f3ce1e84",
+     "title": "LiteLoaderCC: The 2,300-Star Claude Desktop Plugin Framework and Its Terms Risk",
+     "source": "explainx.ai",
+     "date": "2026-12-28",
+     "link": "https://explainx.ai/blog/liteloadercc-claude-desktop-plugin-framework-2300-stars-terms-risks-december-2026?utm_source=rss&utm_medium=feed&utm_campaign=blog",
+     "extract": "LiteLoaderCC is an unofficial open-source loader that patches Claude Desktop to run plugins; its README warns it modifies app files, runs plugins with main-process rights, and may violate the terms.",
+     "kind": "blog"
+    },
+    {
+     "id": "413f94192e25",
+     "title": "Human code review may not survive 2027",
+     "source": "The New Stack",
+     "date": "2026-12-28",
+     "link": "https://thenewstack.io/human-code-review-2027/",
+     "extract": "AI agents now write code faster than people can read it. Engineering leaders expect automated checks to take over, leaving humans to decide what's worth building. The post Human code review may not survive 2027 appeared first on The New Stack .",
      "kind": "blog"
     }
    ]
@@ -47,150 +57,6 @@
      "date": "2026-12-14",
      "link": "https://openai.com/index/meet-skydive",
      "extract": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
-     "kind": "blog"
-    },
-    {
-     "id": "193dc2c9cd93",
-     "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-     "source": "OpenAI",
-     "date": "2026-12-14",
-     "link": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
-     "extract": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
-     "kind": "blog"
-    },
-    {
-     "id": "a526ebf635a1",
-     "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
-     "source": "NVIDIA",
-     "date": "2026-12-10",
-     "link": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
-     "extract": "Safety validation of autonomous vehicles (AVs) requires coverage of a wide range of driving scenarios, including rare, high-risk interactions. The volume of...",
-     "kind": "blog"
-    },
-    {
-     "id": "cc463c7fa665",
-     "title": "How teams across MIXI build software with Codex",
-     "source": "OpenAI",
-     "date": "2026-12-14",
-     "link": "https://openai.com/business/customer-stories/mixi-codex",
-     "extract": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
-     "kind": "blog"
-    },
-    {
-     "id": "126be40834bf",
-     "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
-     "source": "NVIDIA",
-     "date": "2026-12-11",
-     "link": "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/",
-     "extract": "Third-party AI agents have opened a new channel for retailers to reach shoppers. But because those agents sit between the retailer and the shopper, a...",
-     "kind": "blog"
-    },
-    {
-     "id": "210f2c117636",
-     "title": "A Unified Framework for Probability Estimation of Data-Dependent Events",
-     "source": "Apple Machine Learning",
-     "date": "2026-12-10",
-     "link": "https://machinelearning.apple.com/research/unified-framework-probability-estimation",
-     "extract": "We study the general problem of estimating D(G(S)), the probability that an unknown distribution D assigns to an event determined by a sample S of n i.i.d. draws from D through a known mapping G. The estimation algorithm knows G and S but does not have access to any additional samples from D. This…",
-     "kind": "blog"
-    },
-    {
-     "id": "3c93b320885e",
-     "title": "Accelerating Color’s beta development with open models",
-     "source": "Hugging Face",
-     "date": "2026-12-10",
-     "link": "https://huggingface.co/blog/color-speech",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "ab1e161fbd92",
-     "title": "Introducing GPT‑6.3 Astra",
-     "source": "OpenAI",
-     "date": "2026-12-11",
-     "link": "https://openai.com/index/introducing-gpt-6-3-astra",
-     "extract": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
-     "kind": "blog"
-    },
-    {
-     "id": "236eefe5a1a1",
-     "title": "AI Agents Need Persistent Awareness, Not Just External Memory",
-     "source": "Apple Machine Learning",
-     "date": "2026-12-09",
-     "link": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
-     "extract": "Agentic AI systems are increasingly expected to operate over long horizons, yet current architectures lack a scalable mechanism for maintaining awareness of past interactions. We formalize awareness of the past as an agent’s ability to condition its behavior on a structured, selective…",
-     "kind": "blog"
-    },
-    {
-     "id": "2d605dc0db13",
-     "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
-     "source": "Hugging Face",
-     "date": "2026-12-10",
-     "link": "https://huggingface.co/blog/evaleval-eu-ai-office",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "0c1af1faf031",
-     "title": "Easing power grid congestion",
-     "source": "Google DeepMind",
-     "date": "2026-12-11",
-     "link": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
-     "extract": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
-     "kind": "blog"
-    },
-    {
-     "id": "434ad0aad180",
-     "title": "Can coding agents accelerate social science?",
-     "source": "Anthropic Research",
-     "date": "2026-12-07",
-     "link": "https://www.anthropic.com/research/social-science-rct",
-     "extract": "We randomly gave 400 social scientists access to Claude Code. After six months, they had started 14% more empirical projects than a control group, but hadn’t submitted or posted more papers.",
-     "kind": "blog"
-    },
-    {
-     "id": "7ece0903ba46",
-     "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
-     "source": "NVIDIA",
-     "date": "2026-12-10",
-     "link": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
-     "extract": "AI coding agents can quickly refactor your NVIDIA OptiX application or add a new feature. A change to an API call or the contents of a complex structure can...",
-     "kind": "blog"
-    },
-    {
-     "id": "2264d7d67e3f",
-     "title": "Firmware Vulnerability Research With Codex",
-     "source": "OpenAI",
-     "date": "2026-12-10",
-     "link": "https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
-     "extract": "Learn how security teams use Codex to inspect firmware binaries, trace reachable attack paths, and validate findings on devices they’re authorized to test.",
-     "kind": "blog"
-    },
-    {
-     "id": "236ef534d857",
-     "title": "Global models, local rivers: our flood forecasting pilot with the WMO",
-     "source": "Google Research",
-     "date": "2026-12-08",
-     "link": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
-     "extract": "Climate & Sustainability",
-     "kind": "blog"
-    },
-    {
-     "id": "0d3e13fd8de3",
-     "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
-     "source": "Hugging Face",
-     "date": "2026-12-09",
-     "link": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
-     "extract": "",
-     "kind": "blog"
-    },
-    {
-     "id": "e66e0a5121b7",
-     "title": "Understanding the acceleration in AI capabilities",
-     "source": "Anthropic Research",
-     "date": "2026-12-10",
-     "link": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
-     "extract": "Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does?",
      "kind": "blog"
     }
    ]
