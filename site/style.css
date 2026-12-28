@@ -13,7 +13,7 @@ figure { position: relative; margin: 0; }
 figcaption { position: absolute; top: 100%; left: 0; margin-top: .35rem; font: 1.1rem/1.3 "Times New Roman", Times, serif; }
 #below { width: 100%; padding-top: 1rem; }
 #request { width: min(60rem, 100vw - 2.5rem); margin: 1rem 0 0 50%; transform: translateX(-50%); }
-#request h1 { margin: 0; text-align: center; }
+#request h1 { margin: 0; text-align: center; font-family: "Times New Roman", Times, serif; }
 #ask { display: flex; gap: .25rem; align-items: center; width: min(40rem, 100%); margin: 2rem auto 0; }
 #subject {
   flex: 1; min-width: 0; padding: .4rem 0; border: 0; border-bottom: 2px solid #000;
