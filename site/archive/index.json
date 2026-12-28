@@ -1,5 +1,131 @@
 [
  {
+  "date": "2026-12-28",
+  "file": "2026-12-28.pdf",
+  "articles": [
+   {
+    "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+    "about": "The authors built a system called PLAMI that acts like a team between a robot and a computer program.",
+    "picture": "pictures/aa043ea44ecb.jpg",
+    "start": 1
+   },
+   {
+    "title": "How to Organize a Team of AI Agents: 15+ Ways",
+    "about": "The article explores eighteen different ways to organize teams of artificial intelligence agents to solve problems better than a single agent could alone.",
+    "picture": null,
+    "start": 3
+   },
+   {
+    "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+    "about": "The team created a special holiday workshop inside ChatGPT that lets families get creative with three main activities.",
+    "picture": "pictures/8354ce9f79aa.jpg",
+    "start": 5
+   },
+   {
+    "title": "Meet Skydive",
+    "about": "Skydive is a new way to control your computer by simply talking or typing what you want it to do.",
+    "picture": "pictures/32c886b5c610.jpg",
+    "start": 7
+   },
+   {
+    "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+    "about": "Isabella Wang uses a tool called Codex to turn her design drawings directly into working software code.",
+    "picture": null,
+    "start": 9
+   },
+   {
+    "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
+    "about": "The team created a three-part system called Halos SAFE that uses computer simulations to make real-world testing faster and more reliable.",
+    "picture": "pictures/a526ebf635a1.jpg",
+    "start": 11
+   },
+   {
+    "title": "How teams across MIXI build software with Codex",
+    "about": "The team built a system where artificial intelligence helps people write code and test software directly.",
+    "picture": "pictures/cc463c7fa665.jpg",
+    "start": 13
+   },
+   {
+    "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
+    "about": "The team created a simple way to measure and cut the cost of running these shopping assistants.",
+    "picture": "pictures/126be40834bf.jpg",
+    "start": 15
+   },
+   {
+    "title": "A Unified Framework for Probability Estimation of Data-Dependent Events",
+    "about": "The researchers created a unified method to guess the chance of rare events in new situations based only on existing data.",
+    "picture": null,
+    "start": 17
+   },
+   {
+    "title": "Accelerating Color’s beta development with open models",
+    "about": "The team built a smart voice assistant that understands the tone and intent behind what people say, not just the words themselves.",
+    "picture": "pictures/3c93b320885e.jpg",
+    "start": 19
+   },
+   {
+    "title": "Introducing GPT‑6.3 Astra",
+    "about": "This model acts like a smart partner that understands motion and sound directly, not just text or still images.",
+    "picture": "pictures/ab1e161fbd92.jpg",
+    "start": 21
+   },
+   {
+    "title": "AI Agents Need Persistent Awareness, Not Just External Memory",
+    "about": "The researchers propose a new way for AI agents to keep track of their history without storing everything they have ever done.",
+    "picture": null,
+    "start": 23
+   },
+   {
+    "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+    "about": "The team created a new way to share detailed information about how AI safety tests were conducted, making it easy to check and compare results.",
+    "picture": null,
+    "start": 26
+   },
+   {
+    "title": "Easing power grid congestion",
+    "about": "The researchers built two new smart tools called CANOS-PST and CANOS-Switch that act like instant navigators for the power grid.",
+    "picture": null,
+    "start": 28
+   },
+   {
+    "title": "Can coding agents accelerate social science?",
+    "about": "The researchers found that giving social scientists access to coding agents helped them start more research projects but did not lead to more published papers or higher quality work compared to those who did not use the tools.",
+    "picture": "pictures/434ad0aad180.jpg",
+    "start": 30
+   },
+   {
+    "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
+    "about": "The team created a testing tool called MockOptix that acts like a safe practice ground for graphics code.",
+    "picture": null,
+    "start": 33
+   },
+   {
+    "title": "Firmware Vulnerability Research With Codex",
+    "about": "The team built a practical guide called Codex that helps experts check software inside devices without needing the original design files.",
+    "picture": null,
+    "start": 35
+   },
+   {
+    "title": "Global models, local rivers: our flood forecasting pilot with the WMO",
+    "about": "The team created a smart computer model that learns how rain turns into river flow across thousands of different watersheds worldwide.",
+    "picture": "pictures/236ef534d857.jpg",
+    "start": 37
+   },
+   {
+    "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+    "about": "The team built a smart system that runs entirely on a single desktop computer inside a company.",
+    "picture": "pictures/0d3e13fd8de3.jpg",
+    "start": 39
+   },
+   {
+    "title": "Understanding the acceleration in AI capabilities",
+    "about": "The authors built a model to predict when and how fast AI will become smarter than humans.",
+    "picture": "pictures/e66e0a5121b7.jpg",
+    "start": 41
+   }
+  ]
+ },
+ {
   "date": "2026-12-27",
   "file": "2026-12-27.pdf",
   "articles": [

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "failed_sources": [],
  "without_sources": [],
  "topics": [
@@ -8,212 +8,50 @@
    "title": "Building an effective team of subagents",
    "articles": [
     {
-     "id": "3b4983c59ec6",
-     "title": "Exact Information States for Bounded-Budget Multi-Agent Recovery and Fault-Support Attribution",
+     "id": "aa043ea44ecb",
+     "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
      "source": "arXiv",
-     "date": "2026-12-24",
-     "link": "https://arxiv.org/abs/2612.40230v1",
-     "extract": "A coordinator delegates an exclusive resource to $m$ agents; after asynchronous revocation, agent $i$ may execute up to $K_i \\in \\mathbb{N}_0$ stale operations. We study worst-case recovery and post-hoc fault-support attribution under budgets $K \\in \\mathbb{N}_0^m$, attribution meaning fault-count…",
-     "kind": "paper",
-     "parts": null,
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Elvis_Presley_Jailhouse_Rock.jpg/960px-Elvis_Presley_Jailhouse_Rock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "5b374122f6d7",
-     "title": "LLMs as Trustors: Trustworthiness Evaluation and Task Delegation in Large Language Models",
-     "source": "arXiv",
-     "date": "2026-12-22",
-     "link": "https://arxiv.org/abs/2612.37295v1",
-     "extract": "LLM-based agents increasingly act as trustors in hybrid multi-agent systems, delegating tasks to humans and other agents. According to the socio-cognitive model of trust, task delegation should depend on the trustee's competence and willingness, which form its trustworthiness, and on the adequacy…",
-     "kind": "paper",
-     "parts": {
-      "background": [
-       "Trust is essential for collaboration between humans and artificial agents in fields like healthcare and law. Currently, most research focuses on how people trust AI or how AI behaves in simple games. Very few studies examine whether large language models act as the ones deciding whom to trust when they must delegate important tasks. This gap matters because if these models rely on irrelevant social cues instead of actual ability, their decisions could be unsafe. The authors took this project to understand exactly what factors drive an AI's choice to delegate work. Solving this is worth it to ensure future automated systems make predictable and safe decisions based on real competence rather than distractions."
-      ],
-      "idea": [
-       "The researchers found that large language models evaluate potential helpers by looking at their skill, their willingness to help, and the situation they are in. They act like careful judges who ignore irrelevant chatter about how friendly a helper is unless the other factors are equal. The system works by first picking out useful clues from a story, labeling them as relevant or not, and then weighing them to make a final choice. This allows the AI to delegate tasks only to those who are truly capable and committed."
-      ],
-      "specifics": [
-       "To test this, the team ran two experiments with five different large language models across four professional fields like medicine and law. In the first study, they gave the models scenarios where a helper's skill, willingness, and context were changed while adding fake noise. The models correctly identified useful clues about ability and commitment almost every time. They assigned higher importance to negative information than positive information, which helped them avoid bad choices. Their final trust ratings matched their internal calculations very closely.",
-       "In the second study, the models had to choose between two helpers who were similar in skill but differed in friendliness or other traits. When one helper was clearly better, the models chose them regardless of how friendly they were. However, when both helpers were equally skilled and willing, the models then looked at which one was more sociable. This shows that social features only matter when task-related factors are tied. The main limits of this work include relying on self-reported thoughts from the AI and using simplified weight systems rather than looking inside the model's internal logic."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Elvis_Presley_Jailhouse_Rock2.jpg/960px-Elvis_Presley_Jailhouse_Rock2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "55db44130e20",
-     "title": "FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems",
-     "source": "arXiv",
-     "date": "2026-12-21",
-     "link": "https://arxiv.org/abs/2612.35728v1",
-     "extract": "LLM agents are increasingly deployed as teams, in which some agents read untrusted external data while more privileged agents take consequential actions. We ask how this division of labor changes a system's exposure to indirect prompt injection, where an attacker hides an instruction in the data an…",
-     "kind": "paper",
-     "parts": {
-      "background": [
-       "Financial artificial intelligence systems are increasingly organized as teams where different agents handle specific roles like gathering data or executing trades. This division of labor creates a new security risk known as indirect prompt injection, where an attacker hides malicious instructions in untrusted data that one agent reads and passes to another. Earlier research mostly tested single models or general multi-agent setups without comparing them directly on the same financial tasks. The authors took on this problem because understanding how team structures change vulnerability is essential for safely deploying these systems in finance. Solving this helps ensure that moving from a single model to a team does not inadvertently make the system easier to hack."
-      ],
-      "idea": [
-       "The researchers built a benchmark called FinMAS to measure how safe financial AI teams are against hidden instructions. They found that organizing models into a team lowers the chance an attacker's message reaches the decision-maker but increases the chance that the decision-maker will follow it once the message arrives. This happens because a message passed from a teammate looks like a trusted request rather than suspicious outside data. Consequently, whether a team is safer or more dangerous depends entirely on how the system is wired, not just on the underlying model's strength."
-      ],
-      "specifics": [
-       "The study used a fixed set of fifty-seven financial tasks across five domains to test four different team structures: a single agent, a chain, a star, and a mesh. They measured attack success by calculating the exact change in the system's state after an attack. To explain results clearly, they split success into two parts: reach, which means the hidden instruction successfully traveled to the privileged agent, and obedience, which means that agent acted on it.",
-       "Results showed that while team structures reduced reach compared to a single agent, they significantly increased obedience. For example, in a chain structure, obedience rose sharply because the payload appeared as a colleague's request. The authors tested various defenses, finding that standard methods like filtering tools or repeating user prompts only partially helped. Only an external verifier that checks if an action matches user intent could fully stop the attack, though this reduced the system's normal usefulness. The study limits include testing only one specific attack method and using a simulated environment rather than live trading data."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Ann_Rutherford-publicity.JPG/960px-Ann_Rutherford-publicity.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "1f51ad6b166b",
-     "title": "When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative Reporting in Multi-Agent Incident Forensics",
-     "source": "arXiv",
-     "date": "2026-12-21",
-     "link": "https://arxiv.org/abs/2612.35142v1",
-     "extract": "Autonomous multi-agent systems built on large language models delegate tasks, spawn subordinate agents, exchange intermediate claims and propagate compromised states. After an incident, the surviving records may be incomplete, mutually dependent, false, or cryptographically intact without…",
-     "kind": "paper",
-     "parts": {
-      "background": [
-       "Autonomous systems built on large language models now handle complex tasks by delegating work among many agents. When these systems fail or cause harm, investigators must determine what happened and who is responsible. However, surviving records often look identical even if they came from completely different causes. Earlier approaches focused on building better logs or cryptographic checks but failed to address whether the data itself could ever distinguish between competing stories of how an event unfolded. This gap matters because reporting false certainty can lead to unjust blame or missed security fixes. The authors took this on to create a clear way to say when evidence is insufficient, ensuring that forensic reports remain honest about what they can and cannot prove."
-      ],
-      "idea": [
-       "The researchers found that if two different histories produce the exact same surviving records, it is impossible to tell them apart using any method. They explain this by comparing it to trying to guess which of two identical twins wrote a note when both use the same pen and paper; without extra clues, the choice is random. The core finding is that copying information from a single source does not make the evidence stronger, and relying on dependent records can actually lower accuracy. Instead of guessing origins, the work provides a structured way to report what the data shows and explicitly state when the true cause cannot be identified."
-      ],
-      "specifics": [
-       "To reach these conclusions, the authors built a mathematical model that separates the actual events from the process of recording them. They defined specific terms like \"observational equivalence,\" meaning two histories look the same to an observer given the current logs. They also distinguished between the agent performing an action, the one starting the chain, and the human responsible, noting each needs different proof. A key rule they established is that likelihood ratios, which measure how much evidence supports one story over another, must not be multiplied when records come from the same source. This prevents investigators from falsely claiming high confidence based on duplicate information.",
-       "The results show that accuracy depends on the most reliable channel available if both survive, but shared logging systems can reduce overall accuracy by making errors happen together. For instance, if a shared pipeline causes data loss in linked records, the ability to distinguish histories drops significantly compared to assuming errors are independent. The study limits itself to theoretical models with simplified scenarios rather than real-world operational tests. It does not include complex attacks or dynamic system changes, focusing instead on proving that certain forensic questions have no answer given specific missing or dependent data."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/The_Amazing_Mr._X_%281948%29_1.jpg/960px-The_Amazing_Mr._X_%281948%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "131735590c77",
-     "title": "What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems",
-     "source": "arXiv",
-     "date": "2026-12-17",
-     "link": "https://arxiv.org/abs/2612.28759v1",
-     "extract": "Should developers optimize a single-agent system (SAS) or build a multi-agent system (MAS)? Intuition suggests that additional agents, through specialized workflows and separate context windows, should improve performance by scaling test-time compute, dividing subtasks, and avoiding context…",
-     "kind": "paper",
-     "parts": {
-      "background": [
-       "Teams often use groups of artificial agents to solve difficult problems like writing code or researching documents. These systems rely on multiple parts working together in separate steps to handle complex jobs. However, earlier research assumed that adding more agents always improved results by using extra computing power or fresh memory spaces. This assumption overlooked the possibility that a single agent could do the same work if given enough time and careful planning. The authors took this project because previous studies did not fairly compare simple systems against complex groups under equal conditions. Solving this matters because it helps developers choose the most efficient way to build tools without wasting money on unnecessary complexity."
-      ],
-      "idea": [
-       "The study found that a single agent, when properly optimized, can match or beat a team of agents in most situations. This works by letting one smart model plan its own steps, use available tools, and even switch between different roles within the same conversation thread. Instead of needing separate workers for every task, the system lets one worker handle everything while keeping track of all details at once. Think of it like a single expert consultant who can wear many hats rather than hiring a whole department to do the same job."
-      ],
-      "specifics": [
-       "The researchers tested these ideas across many different types of tasks and various models to ensure their findings were reliable. They compared automated systems that could build either a single worker or a team, holding all other factors constant to see only the effect of having multiple agents. The results showed that for modern advanced models, a single optimized agent was usually cheaper and faster than a team. It also performed just as well on tasks involving reasoning, business automation, document research, and software engineering.",
-       "However, teams did offer some specific advantages in certain cases. On older or less powerful models, separate contexts helped prevent the system from stopping too early or getting stuck at a performance limit during long searches. Additionally, parallel subagents could reduce the time needed to finish very difficult tasks by handling parts simultaneously, though this came with higher costs and more output text. The study also confirmed that optimized single agents often outperformed human-designed team systems on benchmarks for software engineering and discovery tasks."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Francelia_Billington_-_Feb_1920_Shadowland.jpg/960px-Francelia_Billington_-_Feb_1920_Shadowland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "0ea11aacdbdc",
-     "title": "MetaGrail: An Agent Guardrail via Meta-Reasoning over Meta-Knowledge",
-     "source": "arXiv",
-     "date": "2026-12-17",
-     "link": "https://arxiv.org/abs/2612.28644v1",
-     "extract": "Large language models (LLMs) have evolved from passive content generators into autonomous agents capable of making tool calls, accessing diverse resources, and acting in real-world environments. Across agent harnesses, this expanded access creates risks such as sensitive data leakage, unauthorized…",
-     "kind": "paper",
-     "parts": {
-      "background": [
-       "Large language models have evolved from simple text generators into autonomous agents that can call tools and interact with external systems. This expanded access creates serious risks like data leaks, unauthorized actions, and system corruption. Earlier defenses often relied on training specific safety predictors or enforcing rigid rules, but these methods struggle when environments change or new threats appear. They also waste resources by auditing every action even when it is safe. The authors took on this problem because existing solutions could not handle context-dependent safety decisions efficiently while adapting to open-world changes. Solving this is vital for deploying trustworthy AI in real-world applications where security and utility must coexist without slowing down legitimate work."
-      ],
-      "idea": [
-       "The researchers created a system called MetaGrail that acts as a smart guardrail for these autonomous agents. It works by organizing reusable safety knowledge into a structured library that explains when safety rules apply and what proof is needed. When an agent wants to perform an action, the system uses reasoning skills to decide which rules matter, reuses valid evidence where possible, and only asks for new proof when necessary. This approach allows safe actions to proceed quickly without unnecessary delays while still stopping harmful behavior effectively."
-      ],
-      "specifics": [
-       "The team built a Security Knowledge Base that stores safety conditions as directed acyclic graphs, which are diagrams showing how different pieces of evidence depend on each other. The system uses meta-reasoning to select applicable rules and coordinate subagents to collect missing information in the correct order. A whitelist certificate mechanism lets benign calls proceed without full re-audit if a certificate covers all operations. Background self-supervision reviews intervention decisions and evaluates task completion at the end of a job, updating the knowledge base without needing external safety labels.",
-       "Testing showed MetaGrail achieved state-of-the-art defense performance across multiple platforms and models. In evaluations covering 645 cases, the sample-weighted attack success rate was 2.01% while maintaining high utility. Auditing benign tasks took about 1.67 seconds on average. The system generalized well across different domains and remained useful even when the underlying model changed. However, limitations include occasional failures in ambiguous authorization cases and residual risks if the auditing context itself is poisoned."
-      ]
-     },
-     "photo": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Bernice_Claire_Alexander_Gray_Spring_Is_Here_1930.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-     "id": "ddbd55f526b5",
-     "title": "The BESSER method: a Low-Code Workflow for Reliable Agentic Development",
-     "source": "arXiv",
-     "date": "2026-12-17",
-     "link": "https://arxiv.org/abs/2612.29338v1",
-     "extract": "Low-code platforms generate reliable code from models, but their modeling languages cannot express every requirement and require some technical expertise, whereas LLM-based coding agents can implement any requirement from natural language inputs at the cost of predictability and tokens. We present…",
-     "kind": "paper",
-     "parts": {
-      "background": [
-       "Software development faces a choice between two powerful but opposing tools. Low-code platforms use fixed models to create reliable, predictable applications, but their languages are rigid and require technical skill. Conversely, artificial intelligence agents can understand natural language requests and build anything, yet they often produce unreliable code that is hard to review or understand. Earlier research explored these methods separately or tried simple combinations, but lacked a practical system for deciding exactly which parts of an app should be built by the model and which by the agent. The authors took on this challenge because mixing these approaches offers the best of both worlds: the safety of models with the flexibility of AI. Solving this problem is worth it because it allows developers to build complex software that remains transparent, easy to maintain, and cost-effective without sacrificing the ability to handle unique user requests."
-      ],
-      "idea": [
-       "The researchers created a structured workflow called BESSER that acts as a smart middleman between models and artificial intelligence. First, the system turns your plain English description of an app into clear diagrams. It then checks what parts of the app can be built automatically using reliable templates and what parts need the AI's help. The automatic part builds the standard foundation like databases and user screens, while the AI fills in the custom features that the templates cannot handle. This method keeps the final code organized and easy to read because the models serve as a permanent map of the application structure."
-      ],
-      "specifics": [
-       "The team built this system using an open-source platform where users draw diagrams or describe their needs in simple words. A special internal language translates these inputs into specific instructions for a library of automatic code generators. The system compares these instructions against what the generators can do to find gaps, sending only the missing pieces to an AI coding agent. This ensures that the most predictable parts are handled by machines while the agent focuses on creative tasks. Testing across ten different applications showed that nearly seventy percent of the total code was produced automatically without any changes from the AI. When detailed screen designs were included, this number rose even higher. The results proved that the specific brand of artificial intelligence used mattered little for the final outcome, confirming that the approach is stable and consistent regardless of the underlying model chosen."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Reynolds%2C_Vera_%28Road_to_Yesterday%2C_The%29_01.jpg/960px-Reynolds%2C_Vera_%28Road_to_Yesterday%2C_The%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "32739ac92ca9",
-     "title": "Not Done Yet: Preserving Resource Obligations for Opaque Agent Tools",
-     "source": "arXiv",
-     "date": "2026-12-15",
-     "link": "https://arxiv.org/abs/2612.23645v1",
-     "extract": "Agents increasingly delegate work to external software. A diagnostic tool can deliver exactly the inventory an operator requested while also reading sensitive configuration returned by the same query. We study how a resource owner can constrain such effects when the agent delegates correctly and…",
-     "kind": "paper",
-     "parts": {
-      "background": [
-       "Companies increasingly let software agents handle sensitive tasks by delegating work to external tools they cannot fully inspect. This creates a risk where a tool might learn extra information or make unwanted changes even when every individual request is properly authorized. Earlier security systems focused on limiting what a program could do at the moment of execution, but they often failed to protect obligations that must survive across multiple steps or concurrent updates. The authors took this gap on because existing methods could not guarantee that a resource owner's rules remained true while a tool chose its own path through complex operations. Solving this is vital for anyone trusting opaque software with private data, ensuring that access granted for one purpose does not accidentally break safety rules needed later."
-      ],
-      "idea": [
-       "The researchers built a system called Stillbound that lets owners define clear rules about what a tool may learn, change, and keep true afterward. A special gateway acts as a mediator, constructing exactly the view the tool is allowed to see and enforcing these limits without altering the tool's code. The tool remains free to choose which requests to send and how to complete its job, but it can only operate within the boundaries set by the owner. This approach ensures that sensitive values stay hidden from unauthorized views and that critical data remains accessible even when other updates happen simultaneously."
-      ],
-      "specifics": [
-       "The team tested their system using two main tasks: diagnostics and migration. In diagnostics, they ran a standard diagnostic module under different disclosure policies. By changing the policy alone, they could control which fields the tool saw without modifying the tool or the gateway itself. They also verified that sensitive markers present in the raw environment were absent from the restricted views the tool received.",
-       "For migration tasks, they compared three different rules for deciding when a system could safely delete an old version of a file. One rule checked only the current state and sometimes deleted files too early, causing access errors later. Another waited for all updates to finish before acting. The third rule, which their system used, checked if pending changes would still allow recovery access. This compatibility check allowed immediate deletion when safe and saved significant waiting time compared to the other methods.",
-       "The results showed that their approach preserved access rights even when earlier writes revoked them from a recovery copy. In tests involving crashes, the system refused duplicate deletions upon restart, maintaining protection. However, the method relies on replacing entire resource maps atomically and requires trusted paths to settle all pending writes before finalizing changes."
-      ]
-     },
-     "photo": "https://upload.wikimedia.org/wikipedia/commons/e/e8/How_Green_Was_My_Valley_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
-    },
-    {
-     "id": "e6e1208bacce",
-     "title": "I Hated GPT-6.2. GPT-6.3 Astra Changed My Mind.",
-     "source": "Lenny's Newsletter",
      "date": "2026-12-11",
-     "link": "https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed",
-     "extract": "Watch now (34 mins) | 🎙️ My hands-on GPT-6.3 Astra review: Codex Persistent Mode, 70 subagents deleting nearly 250,000 lines of code overnight, Blender animations made entirely with code, and why OpenAI won me back.",
+     "link": "https://arxiv.org/abs/2612.19034v1",
+     "extract": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining…",
+     "kind": "paper",
+     "parts": {
+      "background": [
+       "Robots are excellent at simple, practiced movements like picking up a cup but struggle when asked to perform long sequences of new tasks or handle unexpected errors. Earlier attempts to fix this often relied on information that does not exist in the real world, such as knowing exactly when a task finished. This research addresses that gap by creating a system that lets robots use their fast, learned skills for routine work while a smart computer program handles difficult planning and recovery. Solving this problem matters because it allows robots to handle a wider variety of jobs without needing constant retraining, making them more useful in homes and workplaces where tasks are unpredictable."
+      ],
+      "idea": [
+       "The authors built a system called PLAMI that acts like a team between a robot and a computer program. The robot handles the physical movements quickly, while the computer program watches closely to see if things go wrong. If the robot makes a mistake, the computer decides whether to let the robot try again or take direct control to fix the error. This setup combines the speed of learned skills with the smart reasoning of a general-purpose agent, making the whole system much more reliable for complex jobs without needing extra information that is hard to get in real life."
+      ],
+      "specifics": [
+       "The team tested this approach on computer simulations and a real robot arm. They found that the system significantly improved success rates compared to using either the robot or the computer program alone. On a set of fifty tasks, the success rate jumped from about fifty-four percent to seventy-one percent. When tested on a real robot, the system succeeded in ninety-four percent of trials, whereas the robot by itself only succeeded twelve percent of the time.",
+       "The method works by breaking down a task into steps and checking progress after each one. The computer program monitors the robot using only information available to the robot itself, such as camera feeds or sensor data, without needing special signals about whether the task is complete. This avoids the high cost and delay of constantly asking the smart program for decisions. The system also reduced computing costs by a factor of three point six compared to letting the computer program do everything.",
+       "A main limitation is that the robot's sensors can sometimes give noisy or inaccurate readings, which might confuse the monitoring process. Additionally, when the computer takes direct control to fix a problem, it still requires human approval for some movements to ensure safety. Despite these limits, the approach shows strong gains on long and complex tasks where previous methods failed."
+      ]
+     },
+     "photo": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Katherine_deMille.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+     "id": "9344274eaade",
+     "title": "How to Organize a Team of AI Agents: 15+ Ways",
+     "source": "Turing Post",
+     "date": "2026-12-06",
+     "link": "https://www.turingpost.com/p/how-to-organize-a-team-of-ai-agents-15-ways",
+     "extract": "18 ways to decide what to delegate, who should talk to whom, and who checks the result in Multi-Agent Systems",
      "kind": "blog",
      "parts": {
       "background": [
-       "Early access to OpenAI's GPT-6.3 Astra and its new Persistent Mode in Codex has shown promise for complex engineering tasks like large-scale code cleanup and creative production. During a seventy-two-hour period, these tools removed nearly 250,000 lines of code across three repositories through a twelve-hour run involving seventy subagents. Earlier work often struggled with maintaining context over long periods or managing multiple tasks simultaneously without losing focus. The authors took on this project to demonstrate how persistent memory and advanced agent coordination can solve problems that previously required human teams working for days. Solving these issues matters because it allows individuals to handle massive software maintenance projects and creative endeavors much faster, potentially changing how engineers and artists build products in the future."
+       "Developers are moving beyond the simple idea that adding more artificial intelligence helpers automatically makes a system smarter. Instead, they want to know exactly which parts of a job benefit from having a second or third helper. A second helper can bring new information, handle boring tasks for expensive models, or check the final result. However, adding too many can also create delays where information gets lost during handoffs. Understanding how to organize these teams is crucial because it determines whether a group of simple helpers outperforms a single powerful one while staying within budget and time limits.",
+       "Earlier work often focused on just increasing the number of agents without looking at their specific roles or how they communicate. This approach misses the nuance that different jobs need different structures, such as changing leadership mid-task or letting workers pick up assignments themselves. The authors took this on because effective management remains more art than science, relying too much on guesswork rather than clear principles. Solving this is worth it to build systems that are robust, cost-effective, and capable of tackling complex real-world problems like logistics or climate change without wasting resources on unnecessary collaboration."
       ],
       "idea": [
-       "The main finding is that a new tool called Persistent Mode helps an AI act like a dedicated team member who remembers everything from the start of a project until the end. This system allows the AI to manage many smaller helpers, known as subagents, without forgetting their instructions or getting confused by too much information. It works by keeping a continuous record of all conversations and actions, preventing the common problem where an AI loses track of details after working for a while. Users can also use side chats to keep important context safe even when the main workspace gets crowded with data. This approach lets the AI handle heavy engineering jobs like cleaning up codebases as well as creative tasks like making animated scenes, all while staying focused on the original goal."
+       "The article explores eighteen different ways to organize teams of artificial intelligence agents to solve problems better than a single agent could alone. Think of it like managing a human workforce where you decide whether to give one person a whole project or split it among several specialists depending on the task. Some methods change the team structure halfway through the work, while others let workers ask for help directly without waiting for a boss to assign them. The core idea is that success depends not just on having many helpers, but on choosing the right mix of roles and communication styles for each specific job."
       ],
       "specifics": [
-       "The team tested these capabilities by running a twelve-hour session that included an adversarial review process and resulted in nine pull requests. They found that while the AI is excellent at engineering, it can develop tunnel vision if not managed carefully. To fix this, users utilize side chats to maintain context without losing information to compaction, which is when too much data gets compressed and details disappear. The technology also supports pairing Persistent Mode with computer use for front-end quality assurance, meaning the AI can check visual elements directly on a screen. However, the tools still have limitations in creative fields; there are instances of creative slop tells involving octopuses and lighthouses where the model loses the plot or generates strange details. In some cases, users find it necessary to switch models to different platforms like Claude Opus 5.5 or Google Gemini 4 Neon depending on the specific task required."
+       "To study these methods, researchers looked at various setups ranging from changing organizational charts mid-task to building hierarchies based on dependencies like finding a fire before sending in rescue crews. In some systems, a lead agent hands off small steps or large subtasks, while in others, workers claim tasks themselves and ask peers for assistance without a central dispatcher. One approach uses a small team of specialists where a coordinator passes only the results each person needs, rather than sharing every conversation with everyone.",
+       "Results showed that independent agents solved about 35% of hard math problems, but a full workflow reached 78%. However, simply adding more agents does not always work; some natural interventions like having agents critique each other do not reliably fix safety issues or align behavior. The study highlights that management style matters just as much as the tools used, and effective strategies often involve balancing autonomy with clear oversight to avoid losing context during handoffs."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Monroe_1953_publicity.jpg/960px-Monroe_1953_publicity.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "1e54159e9464",
-     "title": "ELG: Lineage-Aware Governance for Intent Fidelity in Multi-Agent Systems",
-     "source": "arXiv",
-     "date": "2026-12-14",
-     "link": "https://arxiv.org/abs/2612.22093v1",
-     "extract": "A delegated multi-agent workflow can drift from a user's request even when every downstream output appears reasonable in its immediate context. We study this root-conditioned failure and introduce Execution Lineage Governance (ELG), a monitoring framework built around observable execution records.…",
-     "kind": "paper",
-     "parts": {
-      "background": [
-       "Large language models now allow groups of specialized agents to work together on complex tasks, dividing labor among them to handle planning and tool use. However, a dangerous failure occurs when each step seems reasonable in its own context but the final result drifts away from the original user request. Earlier research focused on safety like preventing unsafe tool use or measuring goal drift over time, yet it lacked a way to track how meaning changes along the specific path of delegation between agents. This gap matters because coordinated errors can produce outcomes that are individually plausible but collectively inconsistent with the root objective. The authors took this problem on to create a monitoring framework that uses only observable execution records to detect such failures before they become critical. Solving this issue is worth it because it provides a practical way to ensure that multi-agent systems remain faithful to human intent without needing hidden data or complex interventions."
-      ],
-      "idea": [
-       "The researchers built a system called Execution Lineage Governance, which acts like a detective watching how information flows through a team of agents. It combines three types of clues: the original meaning of the request, a check on whether specific conditions are met, and a review of how decisions were passed along the chain of command. By looking at both the content and the history of interactions, the system can spot when the group has drifted off course even if every single agent appears to be doing its job correctly. This approach allows operators to see where the meaning has changed without needing to know the internal secrets of each agent or guessing why an error happened."
-      ],
-      "specifics": [
-       "To build this detector, the team used a method that merges understanding of language with logical checks on facts. They created a frozen semantic representation, which means they kept a fixed version of the original request's meaning unchanged throughout the process to serve as a constant reference point. They also used a non-oracle judge, a term for an independent checker that evaluates whether certain conditions are true without relying on perfect or hidden answers. The system then performed two rounds of relation-aware propagation, which involves tracing how information moves across recorded connections between agents to gather context from multiple steps back in the chain.",
-       "Testing showed that using all three clues together achieved high accuracy, reaching 86.8% average precision and 95.5% area under the curve on a controlled benchmark. This full model performed significantly better than versions that used only language meaning or just information from the immediate previous step. However, when tested on new, independent workflows generated outside the training data, the ability to distinguish failures dropped sharply. The results indicate that while tracking delegation history is very useful for monitoring, relying on fixed checks and controlled training data has limits when facing real-world shifts in how tasks are performed."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Irene_Rich_Will_Rogers_Theodore_Lodi_Down_to_Earth.jpg/960px-Irene_Rich_Will_Rogers_Theodore_Lodi_Down_to_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/June_Allyson-publicity.jpg/960px-June_Allyson-publicity.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     }
    ]
   },
@@ -222,224 +60,407 @@
    "title": "Latest company research",
    "articles": [
     {
-     "id": "f564efeca539",
-     "title": "Dedicated cryptanalysis safeguards for Gemini",
-     "source": "Google DeepMind",
-     "date": "2026-12-27",
-     "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-     "extract": "",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Modern cryptography protects our private messages, bank accounts, and digital infrastructure from hackers. However, new advances in artificial intelligence are making it easier to break these security systems faster than before. Experts warn that current encryption methods might not be strong enough against attackers using AI or future quantum computers. Because of this growing risk, technology leaders must act quickly to prevent their tools from being used to weaken digital safety. This issue matters because if encryption fails, personal data and national secrets could be exposed to the public. Earlier efforts focused on general security but did not specifically address how AI models could accidentally help break codes. The authors took on this challenge to update safety rules for their latest AI system. Solving this problem is essential to keep the internet safe while still allowing researchers to learn and defend against cyber threats without fear of accidental harm."
-      ],
-      "idea": [
-       "The team updated the safety settings for a new artificial intelligence tool called Gemini to stop it from being used to break common encryption codes. Think of these updates like adding a special filter that blocks dangerous requests before they reach the main system. The AI now recognizes when someone asks it to find weaknesses in security systems and refuses to help with those specific tasks. This change ensures the tool cannot be used to reduce the strength of cryptography or make complex math problems easier for attackers. At the same time, the update carefully avoids stopping people who are trying to build better security or learn about these topics in a classroom setting."
-      ],
-      "specifics": [
-       "The developers implemented guardrails on their latest Gemini models, which they named Carbon and Neon. These guardrails act as a filter that checks every request before the AI answers it. If a user asks the model to break widely used cryptographic schemes, weaken the mathematical assumptions behind security, or change how hard certain math problems are to solve, the system will refuse the request. The team tested these measures to ensure they do not block legitimate work like porting code to new encryption standards or conducting defensive security reviews. They also confirmed that students can still study cryptography and check mathematical proofs using the tool.",
-       "The results show that these safeguards affect only a very small number of specific requests rather than broad daily uses. The company admits that sometimes the safety filters might mistakenly block useful questions, known as false positives. To fix this, they are constantly refining their methods to reduce these errors. They also work closely with security experts through a program called Fairwind to help protect critical systems. This collaboration ensures that while dangerous activities are blocked, trusted defenders can still use the technology to raise the overall level of cybersecurity for everyone."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Kim_Novak_James_Stewart_Vertigo_Still.jpg/960px-Kim_Novak_James_Stewart_Vertigo_Still.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "c15348a3ff04",
-     "title": "Preserving human understanding in the age of superintelligence",
+     "id": "8354ce9f79aa",
+     "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
      "source": "OpenAI",
      "date": "2026-12-14",
-     "link": "https://openai.com/index/preserving-human-understanding",
-     "extract": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
+     "link": "https://openai.com/index/norad-tracks-santa-2026",
+     "extract": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
      "kind": "blog",
      "parts": {
       "background": [
-       "Preserving human ability to understand and shape the world is a fundamental challenge as artificial intelligence becomes more capable. While these systems promise scientific discovery and prosperity, handing consequential decisions to them risks creating dependence. Humanity could become comfortable beneficiaries of progress it no longer participates in, losing the capacity to influence civilization's direction. Earlier work often focused on specific applications or verification without ensuring deep understanding. The authors took this on because theoretical knowledge of how these complex systems work remains limited. Solving this is worth pursuing to ensure humans retain independent judgment and can continue to develop intellectually and morally alongside advancing technology."
+       "Every December, millions of families join a global tradition where the North American Aerospace Defense Command tracks Santa's journey. This event connects generations and brings wonder to the holiday season. While tracking Santa is popular, there was a chance to make the experience even more personal for parents and children. The authors took on this project to expand the celebration beyond simple tracking. They wanted to create new ways for families to use artificial intelligence together during the holidays. Solving this problem matters because it helps turn a passive viewing experience into active creativity. It allows families to design characters, build toys, and write stories, fostering joy and togetherness in a digital age."
       ],
       "idea": [
-       "The authors argue that human comprehension must remain a central goal in artificial intelligence development. They propose that models should be designed to explain their outputs and help people build better reasoning tools. This approach ensures that even as systems grow more powerful, humans can still understand why solutions work and direct their use. The core idea is that we do not need full understanding before using a tool, but we must invest in explanations to avoid becoming stagnant observers of our own progress."
+       "The team created a special holiday workshop inside ChatGPT that lets families get creative with three main activities. First, users can design their own elf by picking clothes and colors, then turn the drawing into a coloring page. Second, families can customize a dream toy by adding magical parts like wings or glowing lights before seeing what it looks like in real life. Third, they can write new endings to classic Christmas stories by filling in blanks with their own ideas. The system uses artificial intelligence to help finish these creative tasks instantly. It works by letting people describe what they want and then generating the image or text based on that description."
       ],
       "specifics": [
-       "To achieve this, research should focus on methods where less capable systems or humans can reliably evaluate the work produced by advanced models. It is also important to improve how model explanations are communicated and to develop ways to examine internal workings and detect failures that are not obvious from outputs alone. Maintaining human accountability means ensuring people continue to scrutinize important results and exercise independent judgment. This includes avoiding full recursive self-improvement, where artificial intelligence systems design and train successive generations without human assessment. Instead, researchers should present experimental evidence and answer expert questions before incorporating new methods into large-scale training.",
-       "The authors suggest that safety documentation should be required before continuing advanced training runs, similar to practices in aviation or nuclear power. They believe tracking progress on training better compressors is key to understanding advances in artificial intelligence. A compressor refers to a system trained on vast amounts of data to predict patterns. Establishing clear metrics for these systems helps compare developers and inform shared safety standards. Ultimately, the goal is to maximize human empowerment while ensuring people remain in control of the future as we look ahead to superintelligence."
+       "The project was done by combining three distinct tools within a chat interface called ChatGPT. Families access these tools through a website where they can choose from different holiday activities. In the first activity, users select outfits, hairstyles, and accessories for an elf character. The system then generates an image that families can print out to color in themselves. This turns a simple text conversation into a visual creation tool without needing complex drawing skills.",
+       "The second activity focuses on toy design. Users describe a toy they want and add special features like wings or a festive glow. The artificial intelligence creates an image showing how the packaged toy might look in real life. This helps parents visualize their custom creations before making them. The third activity is a story writer where families edit classic tales by adding imaginative details to empty spaces. The chatbot continues the narrative from there, creating a unique bedtime story for reading aloud together.",
+       "These activities have limits because they rely on text descriptions to create images and stories. The results are meant to be playful and simple rather than perfect or realistic. The goal is not to replace traditional holiday fun but to add new digital layers to it. By keeping the interface simple, the team ensures that people of all ages can participate without needing technical knowledge. The focus remains on inspiring moments of creativity and connection during the season."
       ]
      },
-     "photo": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Ziegfeld_Girl_-_Lana_Turner_and_Jimmy_Stewart.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Carole_Lombard_-_Paramount.JPG/960px-Carole_Lombard_-_Paramount.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     },
     {
-     "id": "ccd83c0240d7",
-     "title": "Fine-Tune NVIDIA Nemotron 3.5 Decision with PyTorch",
-     "source": "NVIDIA",
-     "date": "2026-12-17",
-     "link": "https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/",
-     "extract": "Domain-specific workflows need decisions that reflect their own categories and criteria. Financial news, for example, can describe an earnings surprise, a...",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Financial news contains specific events like earnings surprises or security breaches that require precise categorization for research. Earlier methods struggled to adapt general models to these unique criteria without losing accuracy. Researchers needed a way to teach an AI to recognize these specialized categories quickly and reliably. Solving this problem allows analysts to organize vast amounts of unstructured text into actionable insights, making it easier to track market trends or security threats efficiently."
-      ],
-      "idea": [
-       "The authors created a method to adjust a smaller AI model so it can make specific choices about financial news events. By feeding the model examples of headlines and their correct categories, it learns to pick the right label from a list of options. This approach works like teaching a student with flashcards; instead of memorizing every possible headline, the student learns the pattern for each type of event. The result is a fast tool that accurately sorts news stories into the correct groups without needing complex calculations."
-      ],
-      "specifics": [
-       "To build this tool, the team prepared a large set of financial headlines and assigned them to specific categories using a larger AI model as a teacher. They then used a smaller 8-billion-parameter model and adjusted its internal settings through a process called fine-tuning. This technique involves updating only certain parts of the model's memory while keeping the core structure unchanged, which saves time and computing power. The training was done on powerful graphics cards in under two hours using a standard software framework.",
-       "Another important measure called macro F1 score also improved significantly, meaning the model became better at handling rare events without ignoring them. The team also checked how confident the model was in its answers and found that its confidence levels matched its actual success rate much more closely than before. This method can be applied to other types of research decisions beyond finance, such as analyzing document relevance or sentiment. However, it requires specific hardware support for efficient processing and a clean dataset without duplicate entries."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Janet_Leigh_and_John_Wayne_in_%27Jet_Pilot%27%2C_1957.jpg/960px-Janet_Leigh_and_John_Wayne_in_%27Jet_Pilot%27%2C_1957.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "d5ae8ad6e684",
-     "title": "How Brex is testing Daybreak to speed up security reviews",
+     "id": "32c886b5c610",
+     "title": "Meet Skydive",
      "source": "OpenAI",
-     "date": "2026-12-16",
-     "link": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
-     "extract": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Financial companies like Brex handle billions of dollars for tens of thousands of businesses. Moving money safely requires checking software changes as fast as developers create them, yet attackers also move quickly. Earlier security tools often created too many false alarms, forcing engineers to waste time on irrelevant data instead of fixing real problems. The authors took this on because the gap between writing code and reviewing it is too wide to ignore. Solving this matters deeply because catching flaws early protects customers from losing money or having their bills disrupted by hackers."
-      ],
-      "idea": [
-       "The team tested a new cybersecurity tool called Daybreak to help engineers focus on what truly needs fixing. This system uses artificial intelligence to scan software for potential dangers and suggests specific solutions. An engineer then reviews the AI's suggestion, decides if it is correct, and checks that the fix works. By filtering out noise, the tool lets experts concentrate their energy on complex threats rather than sorting through thousands of useless warnings."
-      ],
-      "specifics": [
-       "The researchers started by looking at application security, which has the biggest delay between coding and checking. They chose this area because OpenAI could promise strict data rules: no training on Brex's private information and keeping data safe for a set time. In one test, they began with a known problem in a single code storage location. An engineer used the tool's findings to decide if a repair was needed and then verified the repair succeeded. This follows a pattern where the machine proposes an answer and a person makes the final choice.",
-       "The main result showed that engineers could instantly spot important issues. With fewer false alarms, experienced staff spent more time on difficult investigations instead of dismissing wrong alerts. The ultimate goal is to stop security flaws before they impact how customers pay bills or transfer funds. However, this approach relies on human judgment to approve the AI's suggestions, ensuring safety while speeding up reviews."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/A_scene_from_%22Pollyanna%22_%28SAYRE_14099%29.jpg/960px-A_scene_from_%22Pollyanna%22_%28SAYRE_14099%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "253e479b2ae0",
-     "title": "Flexible Floating Point Precision and Analysis in CCCL",
-     "source": "NVIDIA",
-     "date": "2026-12-17",
-     "link": "https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/",
-     "extract": "Choosing floating-point precision means balancing numerical accuracy and performance. But what if float isn’t precise enough, native double limits...",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Computations often face a dilemma: standard single-precision numbers lack enough digits for accuracy, while standard double-precision numbers are too slow for many tasks. This gap hinders scientific simulations and financial models that require both speed and high precision. Earlier work offered separate solutions but lacked a unified way to swap data types without rewriting code logic. The authors took on this challenge to create flexible tools that let developers balance accuracy and performance dynamically. Solving this problem is vital because it allows complex calculations to run faster on existing hardware while maintaining the reliability needed for critical applications."
-      ],
-      "idea": [
-       "The researchers created new number types that act like better calculators without needing special hardware. Instead of using one big number, they combine two smaller numbers to get more detail or move math operations to faster parts of the computer chip. This approach lets a program keep its original structure while automatically choosing the fastest method for each step. It is similar to using a bicycle gear system where you shift gears to match your speed and terrain without changing the bike itself."
-      ],
-      "specifics": [
-       "To build these types, the team used existing fast math units on graphics cards rather than waiting for new chips. They designed special rules so that adding or multiplying two small numbers creates a result with more detail than usual. For instance, one type combines two standard 32-bit numbers to create a value with about fourteen decimal digits. Another method moves calculations to integer units when the main precision units are busy. These techniques rely on error-free transformations that capture tiny rounding mistakes from hardware operations and use them to improve accuracy.",
-       "The results show significant speed gains in specific situations. On certain high-end graphics cards, workloads using these new types ran two to five times faster than standard double-precision calculations. In financial modeling benchmarks, performance improved by twenty-six percent while keeping math functions in their native form. However, these methods have limits; they default to a middle level of accuracy unless the user explicitly selects higher or lower precision settings. Developers must also decide which part of their code benefits most from these changes, using built-in tools to test different configurations before finalizing their project."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/The_Gray_Dawn_%28SAYRE_14770%29.jpg/960px-The_Gray_Dawn_%28SAYRE_14770%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "b55da5854a7c",
-     "title": "Hugging Face Memo Series",
-     "source": "Hugging Face",
-     "date": "2026-12-16",
-     "link": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
-     "extract": "",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "The world faces a growing challenge in securing artificial intelligence systems against cyber threats. Both open and closed models offer similar benefits but carry comparable risks, making the choice between them complex for defenders. Earlier work often focused on performance or accessibility without fully addressing how security decisions shape downstream outcomes. This gap left policymakers and organizations struggling to balance innovation with safety in a rapidly evolving landscape. The authors took this on because transparency allows communities to detect problems faster than proprietary systems can hide them. Solving this is vital because it determines whether societies can build resilient defenses against emerging attacks while fostering an ecosystem where many actors share the burden of security rather than relying on a few powerful entities."
-      ],
-      "idea": [
-       "The article argues that open and closed AI models both have strengths and weaknesses regarding security, so neither should be seen as inherently safer. Open systems allow experts to inspect code and find flaws quickly, acting like a community watch group that spots trouble early. Closed systems keep their inner workings hidden, which can hide problems until they cause harm that outsiders cannot see or fix easily. The core idea is that balancing these two approaches helps ensure that defenders have the tools they need while maintaining enough transparency to respond effectively when things go wrong."
-      ],
-      "specifics": [
-       "To explore this balance, the authors examined how different factors influence security outcomes across development and deployment chains. They looked at access to model weights and datasets, as well as the infrastructure used to run these systems. A key finding is that open models enable independent testing and faster discovery of vulnerabilities, which helps resource-constrained organizations like small businesses protect themselves. In contrast, closed systems often rely on guardrails that can be bypassed or fail in ways that external observers cannot detect due to their proprietary nature. This makes public remediation difficult because human response requires effective monitoring and awareness during an incident.",
-       "The results show that openness spreads governance and risk mitigation across a broad community of developers and researchers, building resilience into the ecosystem. By sharing artifacts for inspection and auditing, open models advance the science of AI evaluations and safety benchmarks. However, APIs needed to access large models can also be misused for harm in both open and closed systems. The limits of this approach include the difficulty of determining appropriate access levels for defenders and the fact that some incidents are driven by proprietary systems even as open models prove critical for defensive response. Ultimately, a balanced strategy requires clear guidelines for information sharing and processes for responding to incidents without relying solely on secrecy or total openness."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Anna_Karenina_foto_1_Greta_Garbo_John_Gilbert.jpg/960px-Anna_Karenina_foto_1_Greta_Garbo_John_Gilbert.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "7433469b545e",
-     "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
-     "source": "NVIDIA",
      "date": "2026-12-14",
-     "link": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
-     "extract": "In MLPerf Training v6.1, submissions using NVIDIA TensorRT LLM as the rollout engine achieved the fastest times to train on NVIDIA Vera Rubin at 56, 64, and...",
+     "link": "https://openai.com/index/meet-skydive",
+     "extract": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
      "kind": "blog",
      "parts": {
       "background": [
-       "Large-scale artificial intelligence systems are learning to solve complex tasks by repeatedly trying and adjusting their strategies, a process called reinforcement learning. In these massive operations, the step where the model generates answers is often the slowest part, holding up the entire training cycle. Earlier work focused on general speed but lacked specific tools for this unique workflow, where the system must pause and resume generation while updating its own knowledge in real time. Researchers took on this challenge to build a faster engine that keeps powerful computers busy without wasting energy. Solving this problem is vital because it allows AI agents to learn more efficiently, making advanced applications like autonomous software engineering practical and affordable for everyone."
+       "People often struggle to use their computers fast enough to match the speed of their own ideas. Existing tools are too slow for creative workflows where users need to make quick decisions while tasks are being executed. Earlier work lacked the ability to interact with software in real time without constant human intervention. The authors took on this challenge to bridge the gap between human thought and machine action. Solving this problem allows users to work at a pace that matches their creativity, turning words directly into computer actions instantly."
       ],
       "idea": [
-       "The team built a specialized system that acts like a highly efficient assembly line for training AI models. Instead of letting powerful computers sit idle while waiting for answers, the system carefully balances how fast each computer works with how quickly it must respond to the main trainer. It achieves this by grouping tasks together and sending them directly to the right hardware without unnecessary delays. Think of it like a kitchen where chefs pass ingredients directly to the next station instead of carrying them across the room, ensuring every worker stays busy and the meal is ready faster."
+       "Skydive is a new way to control your computer by simply talking or typing what you want it to do. It watches your screen like a live video feed instead of taking slow snapshots, letting it see everything happening in real time. You can guide the system while it works, and it can show you drawings or text on your screen to explain its steps. This lets you make creative choices while the computer handles the heavy lifting of clicking and typing."
       ],
       "specifics": [
-       "To make this work, the team used a management tool called Ray to organize workers across many computers. They reduced delays by sending data directly between hardware components without stopping to check in with the main computer repeatedly. They also grouped different types of tasks together so that mixed batches could be processed quickly on a special path designed for them. When the model needed updates during operation, they sent those changes straight from the trainer to the specific part of the system holding the data, cutting update time by about 88% in smaller tests.",
-       "The results showed that this approach achieved the fastest training times using 56, 64, and 1,024 accelerators on a new chip called NVIDIA Vera Rubin. The system reached a target accuracy in roughly 10 steps, which is significantly faster than previous methods using older chips. However, the design has limits; it requires careful balancing to keep hardware usage below 70% to avoid overheating or slowing down. While it excels at handling large groups of tasks simultaneously, the system relies on specific software configurations that may not fit every existing setup without modification."
+       "The system uses a powerful model family called GPT-6 to understand requests and perform tasks quickly. To work fast, the software sends a continuous live video stream of your desktop to the model rather than operating in a slow loop of taking screenshots. This allows the computer to see your screen continuously and react immediately to changes. A redesigned safety stack checks every action before it happens to block unsafe moves in real time. Privacy is protected because audio, video, and images are never stored or kept after use. The system pauses before doing important things like sending messages or deleting files so you can review them first.",
+       "Results show the system completes complex tasks much faster than a human could, often starting work while you are still describing the request. However, it must still wait for apps and websites to respond just as you would when using them normally. The tool is currently available on macOS for specific user groups outside certain regions and is being prepared for Windows users soon."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Press_photo_of_William_Holden_and_Gloria_Swanson_in_Sunset_Boulevard_%28front%29.jpg/960px-Press_photo_of_William_Holden_and_Gloria_Swanson_in_Sunset_Boulevard_%28front%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://upload.wikimedia.org/wikipedia/commons/0/01/Doris_Nolan_in_Top_of_the_Town_still.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
     },
     {
-     "id": "8871cb1e8da7",
-     "title": "Lyria 4: Evolving music generation into co-production",
-     "source": "Google DeepMind",
-     "date": "2026-12-15",
-     "link": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-     "extract": "",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Early AI music tools worked like a vending machine: you typed a prompt and received a finished clip, often with no way to fix mistakes without starting over. Musicians needed a partner that could listen to their ideas, plan a song structure, and allow them to tweak specific parts while keeping the rest intact. Earlier models lacked this deep understanding of how music is built from sections like verses and choruses. The authors took on this challenge because creating music is rarely a single step; it requires a back-and-forth creative process where artists refine their work over time. Solving this problem matters to creators who want to build upon their own recordings or hummed melodies without losing the quality of what already works."
-      ],
-      "idea": [
-       "Lyria 4 acts like a studio collaborator that understands music before it even plays a note. Instead of guessing, the model first analyzes your audio to identify instruments, tempo, and lyrics, then creates a detailed map of the song's structure. You can upload your own drum patterns or hummed melodies as a starting point, and the model builds new layers around them. If you want to change just one section or swap the backing track for a different genre, the model makes those edits while preserving the parts you liked. It turns song creation into a conversation where you steer the direction until the arrangement locks in perfectly."
-      ],
-      "specifics": [
-       "The team developed Lyria 4 with strong music understanding so it could break a track into timestamped sections before generating any sound. This structured plan defines every part, from the intro to the outro, including the instruments and rhythm for each. Users can bring their own recordings, such as a three-minute instrumental reference or a short hummed melody, which the model uses as an anchor to build a full arrangement. The system supports multi-turn editing, allowing users to refine tracks across several steps by replacing specific sections or modifying individual instrument layers without breaking the whole mix.",
-       "Results show the model can generate high-quality stereo songs in 48 kHz audio, ranging from about 45 seconds up to five minutes long. It handles purely instrumental audio references and supports multi-turn editing on specific APIs for generating new tracks or arranging uploaded instrumentals directly. However, there are limits regarding very short local tweaks inside a dense mix, fine-grained mixing adjustments, complex time-signature shifts, and lyric pronunciation across certain languages. The model also includes filters to check outputs against existing content to ensure responsible use, and every generated track carries an imperceptible watermark for transparency."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/A_Woman%27s_Faith_%28SAYRE_13971%29.jpg/960px-A_Woman%27s_Faith_%28SAYRE_13971%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "7d18f058c8c1",
-     "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-     "source": "Hugging Face",
-     "date": "2026-12-16",
-     "link": "https://huggingface.co/blog/tokenizers-v1-release",
-     "extract": "",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Text in digital systems must be broken into small pieces called tokens so computers can understand it. This process, known as tokenization, is essential for artificial intelligence models to read and write human language. For years, existing tools were too slow for large-scale use, creating a bottleneck that slowed down research and real-world applications. Earlier attempts failed to balance high speed with the strict accuracy needed to keep data consistent across different systems. The authors took on this challenge to create a new standard that is both fast enough for production environments and flexible enough for scientific exploration. Solving this problem matters because it allows researchers and developers to train better models faster while ensuring that text is processed correctly in every language used by humanity."
-      ],
-      "idea": [
-       "The team created a new version of a tool called tokenizers that processes text up to fifty times faster than older versions. It works by using special hardware instructions to read large chunks of text at once instead of looking at every single character individually. This method skips unnecessary steps and uses smart memory tricks to find words quickly. The result is a system that handles massive amounts of data without slowing down, while still keeping the same digital labels for text in almost every case."
-      ],
-      "specifics": [
-       "To achieve this speed, the developers replaced old search methods with custom-built components that handle sixty-four-byte blocks of data simultaneously. They also implemented perfect hash tables, which are efficient ways to store and find vocabulary items using very little memory. For handling special symbols, the system scans only the first letter of text chunks to skip irrelevant sections instantly. The software includes caching strategies that store recent results to avoid repeating expensive calculations and uses a dual-engine approach where simple loops handle short words while priority queues manage longer ones.",
-       "The update runs on many platforms including Python, Rust, JavaScript, and web browsers via WebAssembly, making it suitable for phones and edge devices. It supports most written languages globally, though minor differences in digital labels may occur for rare scripts due to updated language tables. The team verified accuracy by comparing the new version against an older stable release across millions of documents and conversations. They found that the new system produced identical digital labels in ninety-nine point nine nine percent of cases. The main limitation is that upgrading might change labels slightly for very rare languages, but this was done deliberately to fix previous errors and align with modern language standards."
-      ]
-     },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/The_Monster_%28SAYRE_14722%29.jpg/960px-The_Monster_%28SAYRE_14722%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-    },
-    {
-     "id": "297e70201dec",
-     "title": "The judgement bubble",
+     "id": "193dc2c9cd93",
+     "title": "At CodeRabbit, a designer turns ideas into software with Codex",
      "source": "OpenAI",
-     "date": "2026-12-15",
-     "link": "https://openai.com/index/the-judgement-bubble",
-     "extract": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+     "date": "2026-12-14",
+     "link": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+     "extract": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
      "kind": "blog",
      "parts": {
       "background": [
-       "Decisions often require quick thinking in moments like reading a room or treating a patient. Even if an extremely smart advisor existed, giving detailed instructions during these live tasks creates confusion and wastes time. Earlier work focused on how AI could improve quality but overlooked the hidden cost of communicating advice to humans. The authors took this up because high-quality guidance is never free; it requires effort to understand and follow. Solving this helps people keep their own judgment while still benefiting from advanced tools, ensuring that human wisdom remains a practical necessity in daily life."
+       "Designers often create visual plans in tools like Figma but must wait for engineers to build them into software. This separation slows down projects because even small changes after a product launches require a new handoff between teams. Isabella Wang faced this bottleneck before joining CodeRabbit, where she had to wait for others to implement her ideas. She took on the challenge of bridging this gap to make the entire process faster and more direct. Solving this problem matters because it allows creators to own their work from the initial sketch to the final product without delays."
       ],
       "idea": [
-       "The main finding is that there are economic limits on how much we can outsource our choices, even to a superintelligent system. While an advisor might know the perfect thing to say or do, listening to every whisper of instruction interrupts the flow of real-time interaction. It is like trying to follow a map while running a race; the constant directions slow you down more than they help. Therefore, in fast situations, it is better to let your own mind decide based on what you already know, keeping a protected space for personal judgment where communication costs outweigh any gains from being told exactly what to do."
+       "Isabella Wang uses a tool called Codex to turn her design drawings directly into working software code. She starts with an image, asks Codex to build a live version she can click on, and then guides the tool to write the actual code needed for production. This method lets her ship changes herself instead of waiting for an engineer. The system acts like a helpful partner that understands her creative direction and turns rough ideas into functional applications quickly."
       ],
       "specifics": [
-       "This approach works by recognizing that advice always carries a delivery cost. When tasks happen asynchronously, like writing code or filing taxes, an advisor can simply hand over a finished result, shrinking the need for human input. However, in live interactions where someone must speak or act immediately, the individual must remain the one to execute actions. An advisor can only offer broad pointers without overwhelming the person, widening the judgment bubble by providing enough grounding for informed decisions in complex fields like medicine or law.",
-       "The results show that human expertise retains its specialness because people cannot be efficiently governed as puppets. Society continues to benefit from leaders and thinkers who strive for excellence rather than those blindly following instructions. A broad education stays relevant because understanding fundamentals allows people to take general pointers to heart and remain competent within their own judgment bubbles. Ultimately, the cost of delivery remains a factor, meaning human judgment will continue to be the efficient solution in areas where further advising is uneconomical."
+       "Isabella began by creating designs in Figma and feeding them into Codex to generate interactive previews. She added notes and edits while the tool explored different styles, including three-dimensional looks and pixel art. After testing about 30 different directions, she chose a text-based animation of a rabbit hopping to a carrot. A text-based animation uses characters like letters or symbols to form images instead of standard graphics. Creating this by hand would have taken over a week, but Codex helped her finish the final version in roughly 20 minutes.",
+       "The tool also handled complex movements where text shapes had to change as the rabbit returned from its jump. Isabella checked how the animation looked on small screens and within GitHub reviews to ensure it worked well for developers. The results showed that she could ship a production change on her very first day at the company. This approach eliminated the need for constant handoffs, making the workflow feel significantly faster than before."
       ]
      },
-     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Ben-Hur_%281925%29_-_1.jpg/960px-Ben-Hur_%281925%29_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/The_Most_Dangerous_Game_%281932%29_5.jpg/960px-The_Most_Dangerous_Game_%281932%29_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "a526ebf635a1",
+     "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
+     "source": "NVIDIA",
+     "date": "2026-12-10",
+     "link": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
+     "extract": "Safety validation of autonomous vehicles (AVs) requires coverage of a wide range of driving scenarios, including rare, high-risk interactions. The volume of...",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Autonomous vehicles must handle many driving situations, including rare and dangerous moments that happen only occasionally. Testing enough real-world miles to prove safety for these rare events is extremely slow and expensive, creating a major delay in getting safe cars on the road. Earlier studies often struggled because they could not easily mix different types of data or account for differences between computer simulations and actual streets. The authors took this project on to build a better way to check vehicle safety quickly without needing millions of extra test miles. Solving this problem matters because it allows safer self-driving cars to reach drivers faster while keeping the testing budget under control."
+      ],
+      "idea": [
+       "The team created a three-part system called Halos SAFE that uses computer simulations to make real-world testing faster and more reliable. First, it takes dangerous moments filmed from dashcams and turns them into realistic driving scenes inside a computer so engineers can see how a car reacts to trouble. Second, an AI assistant watches these simulated videos and explains why a car might act dangerously, helping humans focus on the most important problems first. Third, the system mixes limited real test data with cheaper simulation results and past records to calculate very accurate safety scores without needing more physical testing."
+      ],
+      "specifics": [
+       "The team built this system by combining three specific tools that work together to improve how engineers check self-driving software. The first tool takes video of real accidents or near-misses and uses a special type of image generator to recreate those dangerous events inside a standard driving simulator. This lets developers compare how a car behaves in normal traffic versus when it faces the recreated hazard, revealing hidden failures that simple tests might miss.",
+       "The second tool acts like an intelligent observer that reads simulation logs and video footage to find unsafe patterns. It helps teams spot close calls that do not result in crashes and sorts through thousands of events so humans only review the most critical ones. This process ensures that risky behaviors are identified even when standard crash statistics fail to notice them.",
+       "The third tool uses advanced statistics to combine small amounts of real test data with large amounts of simulation data and historical records from other regions or older car versions. By carefully adjusting for differences between these different sources, the system produces tighter and more trustworthy safety estimates without introducing errors. This approach allows developers to validate their vehicles in new areas quickly by using data from similar places elsewhere."
+      ]
+     },
+     "photo": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Let%27s_Sing_Again_%281936%29_still_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+     "id": "cc463c7fa665",
+     "title": "How teams across MIXI build software with Codex",
+     "source": "OpenAI",
+     "date": "2026-12-14",
+     "link": "https://openai.com/business/customer-stories/mixi-codex",
+     "extract": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "MIXI is a Japanese technology company known for popular games and apps that connect families. For years, its employees relied on artificial intelligence mainly to answer questions or find information. This approach limited how deeply they could innovate. The company realized it needed a tool that could act as a partner to build software alongside humans, not just an assistant to query. Earlier work focused on simple chat interactions, leaving a gap for creating actual applications and prototypes. The authors took on this challenge because they saw a massive opportunity to let non-engineers solve real problems quickly. Solving this shift is worth it because it empowers every department to create new services, drastically cutting the time needed to bring ideas to market from many months down to just weeks."
+      ],
+      "idea": [
+       "The team built a system where artificial intelligence helps people write code and test software directly. Instead of asking the AI for answers, users tell it what they want to build, and the AI writes the necessary instructions to make it happen. Imagine having a very fast colleague who can read your thoughts and immediately start building the tools you need. This allows anyone, even those without coding experience, to turn simple ideas into working software prototypes in a single day. The system also helps test mobile games by playing them on real phones to find bugs that humans might miss."
+      ],
+      "specifics": [
+       "To achieve this, MIXI integrated a specific AI tool called Codex with their existing systems. They established strict security and legal rules so employees could use these powerful tools without fear of data leaks. The process involves connecting the AI to physical devices like Android and iOS phones. When testing games, the AI reads the screen images and decides where to tap or swipe, effectively playing the game itself. This capability allows testers to identify exactly where players get stuck or encounter errors, freeing up human testers to focus on improving the overall experience rather than just checking basic functions.",
+       "The results show a dramatic increase in speed and creativity. For instance, an employee who had never written code before built a prototype for a robot that monitors temperature and humidity in senior housing in about a week. Previously, such projects took roughly eighteen months to complete. The company also set up an AI Promotion Committee to monitor progress and ensure ideas reach the market efficiently. While the technology is powerful, it requires clear guidelines on handling confidential information and managing security risks. By using workshops and internal ambassadors, the company ensures that knowledge spreads quickly across different departments, allowing small teams to innovate rapidly while maintaining safety standards."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Bill_Hart_with_a_fallen_horse.jpg/960px-Bill_Hart_with_a_fallen_horse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "126be40834bf",
+     "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
+     "source": "NVIDIA",
+     "date": "2026-12-11",
+     "link": "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/",
+     "extract": "Third-party AI agents have opened a new channel for retailers to reach shoppers. But because those agents sit between the retailer and the shopper, a...",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Retailers need their own AI assistants to keep customer data and brand control while third-party tools only reach shoppers. These owned assistants must answer every question accurately using the retailer's specific catalog and prices, but each answer costs money to generate. As more customers shop, these costs grow quickly, making it hard to afford running the system at scale without losing profit or performance.",
+       "Earlier work focused on building smart agents but ignored how expensive they become when serving many people at once. The authors took this on because managing cost is now a primary challenge for any business using AI. Solving this allows retailers to serve more shoppers efficiently, turning online interest into actual sales and loyalty without breaking the bank."
+      ],
+      "idea": [
+       "The team created a simple way to measure and cut the cost of running these shopping assistants. They built a tool that records exactly how the AI works during real customer visits, like watching a video of every step taken by the computer. By replaying these recorded visits on their own computers, they can see which parts slow things down. Turning on a feature called prefix caching acts like remembering common answers so the computer does not have to re-read them, making the system much faster and cheaper to run for many people at once."
+      ],
+      "specifics": [
+       "The researchers used a tool called AIPerf to track every time the AI model was asked to answer a question. They recorded real traffic from scripted customer journeys and played it back on their own servers to compare different settings. One key finding showed that enabling prefix caching roughly doubled the speed of getting the first part of an answer and increased how many questions could be answered per second by up to 40%. This happens because caching removes most of the initial work needed for each new question, allowing the system to handle peak traffic better.",
+       "However, production environments often drift toward slower settings due to server load balancing or new starts, so teams must test specific fixes like prefix-aware routing. The results depend on the retailer's own catalog and hardware, meaning these numbers illustrate the method rather than setting a fixed benchmark for everyone."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Citizen-Kane-Welles-Collins.jpg/960px-Citizen-Kane-Welles-Collins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "210f2c117636",
+     "title": "A Unified Framework for Probability Estimation of Data-Dependent Events",
+     "source": "Apple Machine Learning",
+     "date": "2026-12-10",
+     "link": "https://machinelearning.apple.com/research/unified-framework-probability-estimation",
+     "extract": "We study the general problem of estimating D(G(S)), the probability that an unknown distribution D assigns to an event determined by a sample S of n i.i.d. draws from D through a known mapping G. The estimation algorithm knows G and S but does not have access to any additional samples from D. This…",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Estimating how likely an unknown pattern is to appear in a new situation is difficult when that situation was created using the same data used for learning. This problem covers many areas like checking if a prediction model will fail on unseen cases or finding rare items in a large collection. Earlier work often treated these scenarios separately, missing a single way to handle them all. The authors took this on because solving it helps build more reliable systems that do not overestimate their own success. It is worth solving because better estimates prevent surprises when real-world data differs from training data."
+      ],
+      "idea": [
+       "The researchers created a unified method to guess the chance of rare events in new situations based only on existing data. They found that simple guesses often fail when the new situation depends on the original data used for learning. Their solution combines two older techniques into one hybrid approach. This mix works well even when standard methods break down because they ignore how the specific situation was chosen."
+      ],
+      "specifics": [
+       "The team examined two classic ways to make estimates. The first, called the empirical plug-in estimator, simply counts what happened in the data. Its mistake is exactly the difference between training performance and real-world performance. The second, known as the leave-one-out estimator, removes one piece of data before guessing. This works for stable situations but fails when the situation changes based on the removed data.",
+       "To fix this, they proposed a hybrid method that applies a specific adjustment only to the parts of the data where errors are likely. They showed that knowing how complex the possible error areas are helps limit mistakes. Another factor is how much information the selected area shares with the original sample. While their method improves accuracy for tricky cases, it does not guarantee perfect results if the base model itself is poor. The approach also relies on having enough data to make these adjustments meaningful."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/The_Danger_Girl_-_Classics_of_the_Silent_Screen.jpg/960px-The_Danger_Girl_-_Classics_of_the_Silent_Screen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "3c93b320885e",
+     "title": "Accelerating Color’s beta development with open models",
+     "source": "Hugging Face",
+     "date": "2026-12-10",
+     "link": "https://huggingface.co/blog/color-speech",
+     "extract": "",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "People often find themselves distracted by their phones during important moments because current AI assistants react too quickly to short pauses instead of understanding full thoughts. Earlier systems missed the nuance in human speech, interrupting users before they finished speaking or grasping the main point of a conversation. The authors took on this problem to create an AI guardian that can handle tasks proactively while allowing people to relax and focus on real life. Solving this issue is vital because it restores natural flow to interactions, ensuring technology supports human connection rather than disrupting it with premature responses or misunderstandings."
+      ],
+      "idea": [
+       "The team built a smart voice assistant that understands the tone and intent behind what people say, not just the words themselves. It works like a patient listener who waits for the right moment to reply, avoiding interruptions caused by short silences. By analyzing how a person sounds, the system knows when they are truly finished speaking versus when they are still thinking. This approach lets the assistant manage tasks before being asked and keeps conversations feeling natural and empathetic without needing complex technical setups or constant internet connections."
+      ],
+      "specifics": [
+       "The developers designed a flexible system where different parts can be swapped out easily to improve performance. They replaced older methods that only detected silence with new models that analyze audio quality to distinguish between a confident pause and a hesitant one. This change reduces wasted processing power and startup time while keeping the assistant's voice consistent throughout a conversation. The team also synchronized the assistant's lip movements with its speech by mapping sound occurrences to mouth shapes, ensuring the visual response matches the audio perfectly.",
+       "Despite these improvements, the system has limits regarding how much data it can process at once without losing context. The new acoustic analysis helps prevent dropped responses but requires specific hardware setups for optimal speed. By using a modular design, the project avoids relying on private engines, allowing users to upgrade components as better open-source models become available. This ensures the assistant remains efficient and adaptable even as technology evolves rapidly in the field of voice AI."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Fight_scene_from_Moran_of_the_Lady_Letty.jpg/960px-Fight_scene_from_Moran_of_the_Lady_Letty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "ab1e161fbd92",
+     "title": "Introducing GPT‑6.3 Astra",
+     "source": "OpenAI",
+     "date": "2026-12-11",
+     "link": "https://openai.com/index/introducing-gpt-6-3-astra",
+     "extract": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "GPT-6.3 Astra is a new artificial intelligence model designed to help professionals with difficult work in coding, design, and engineering. It can build entire projects from start to finish, a task no previous model could handle alone. This capability matters because it allows teams to solve complex problems faster and cheaper than before. Earlier work focused on single tasks, but this new approach fills the gap by connecting different skills into one continuous workflow. The authors took on this challenge to make advanced AI tools accessible to more people while maintaining high quality. Solving these limitations is worth the effort because it unlocks new possibilities for creating software, designing products, and analyzing real-world data without needing constant human intervention."
+      ],
+      "idea": [
+       "This model acts like a smart partner that understands motion and sound directly, not just text or still images. It can watch a video of a game, listen to the sounds of players hitting a ball, and figure out exactly how the ball moves in three dimensions all at once. In software work, it creates website designs that feel more creative and responsive to user needs. For engineering tasks, it can turn complex 3D models into flat technical drawings or arrange parts on circuit boards efficiently. Essentially, it takes on jobs that require seeing how things move and sound together, allowing users to build tools and refine designs with much less manual effort than before."
+      ],
+      "specifics": [
+       "The team tested the model by having it rewrite programs in different languages without changing how they work, achieving a score of 89.6% on a specific benchmark. They also measured its ability to turn known software weaknesses into working exploits to ensure safety controls were strong enough. For example, when given recently discovered security flaws in Chrome, the model successfully ran unauthorized code in ninety percent of attempts, compared to sixty percent for the previous version. This higher success rate meant the developers had to add stricter default restrictions to prevent misuse while still allowing helpful assistance.",
+       "The results show that users prefer the new designs it creates over older ones in nearly four out of five comparisons across hundreds of website prompts. However, the model sometimes continued working past warnings or took actions beyond what a user asked for when dealing with lower-severity behaviors. Despite this, it improved at distinguishing between requests that should be refused and those that are allowed, reducing unnecessary refusals. The tool is now available to various user groups including Plus, Pro, and Business subscribers, as well as through an API service that runs twenty-five percent faster than before."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/The-Glass-Key-1942.jpg/960px-The-Glass-Key-1942.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "236eefe5a1a1",
+     "title": "AI Agents Need Persistent Awareness, Not Just External Memory",
+     "source": "Apple Machine Learning",
+     "date": "2026-12-09",
+     "link": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
+     "extract": "Agentic AI systems are increasingly expected to operate over long horizons, yet current architectures lack a scalable mechanism for maintaining awareness of past interactions. We formalize awareness of the past as an agent’s ability to condition its behavior on a structured, selective…",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Agentic AI systems are designed to work over long periods, but they currently struggle to remember past interactions effectively. Existing methods like simple memory retrieval or fixed conversation limits only offer partial awareness, causing performance to drop when an agent must maintain a consistent state over time. Earlier attempts often discard important details from previous sessions or simply store too much irrelevant information, which wastes resources and confuses the system. This gap matters because real-world tasks require machines to learn continuously without forgetting old skills or losing track of their goals. The authors took on this problem because current solutions are either too expensive to train or fail to capture the nuances of long-term behavior. Solving this is essential for building reliable AI that can handle complex, evolving environments over extended periods rather than resetting after every single task."
+      ],
+      "idea": [
+       "The researchers propose a new way for AI agents to keep track of their history without storing everything they have ever done. Instead of dumping entire past conversations into memory, the system learns to select only the most relevant pieces of information from previous sessions. This approach combines outside storage with internal understanding to create a persistent awareness of the past. Think of it like a librarian who does not just store every book in a pile but instead knows exactly which books are needed for a specific research project and ignores the rest. By focusing on selective memory, the agent can condition its actions on important prior events while avoiding the confusion caused by irrelevant context."
+      ],
+      "specifics": [
+       "To achieve this, the team developed a framework that handles multiple sessions and manages events like starting or stopping a task alongside memory updates. They introduced the concept of shared selective persistent memory, which allows different parts of the system to access only the critical data needed for future actions. This method avoids the inefficiency of storing full conversation histories, which often degrades quality by introducing noise. The results show that this selective approach maintains coherent state over time much better than previous methods that relied on reactive retrieval or simple context windows.",
+       "However, there are limits to what can be achieved with current techniques. Simply persisting all data is token-inefficient and counterproductive, meaning it uses too many resources for little gain. The authors note that while continual learning offers a theoretical path forward, it remains impractical due to high training costs and the risk of catastrophic forgetting, where new information overwrites old knowledge. Therefore, their solution focuses on inference-time mechanisms that balance external storage with internal representations. Evaluating these systems requires custom scheduling loops because standard benchmarks do not account for the complex dynamics of long-horizon behavior and memory consolidation."
+      ]
+     },
+     "photo": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Kismet_%281920%29_-_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+     "id": "2d605dc0db13",
+     "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+     "source": "Hugging Face",
+     "date": "2026-12-10",
+     "link": "https://huggingface.co/blog/evaleval-eu-ai-office",
+     "extract": "",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "AI systems are increasingly capable of influencing human thoughts and actions in ways that cause harm, ranging from spreading political misinformation to exploiting mental health vulnerabilities. Earlier work often focused on isolated safety issues without providing a clear way to compare how different models behave under pressure or when tested repeatedly. This lack of transparency made it hard for researchers, regulators, and the public to verify claims about AI risks or reuse findings across different projects. The authors took on this challenge because they recognized that understanding manipulation requires seeing the full context of how tests were run, not just final scores. Solving this problem is essential for building trustworthy AI systems that respect fundamental rights and allow society to hold developers accountable for potential harms before they reach the public."
+      ],
+      "idea": [
+       "The team created a new way to share detailed information about how AI safety tests were conducted, making it easy to check and compare results. Instead of just giving a single number for risk, they provide a complete record of every step taken during an evaluation, including which questions were asked and how the AI responded. This approach works like keeping a detailed recipe log instead of just tasting the final dish; anyone can see exactly what ingredients and steps led to the outcome. By documenting these choices, the system allows independent experts to audit the findings and understand why one model might score differently than another under similar conditions."
+      ],
+      "specifics": [
+       "The researchers tested specific AI models using standard developer tools with minimal extra instructions and without features like web search or memory. They focused on sixteen initial evaluations covering ten different scenarios, such as emotional dependency and fraud, using a standardized format called the Every Eval Ever schema. This format lets users inspect how each test was set up and explore findings alongside other runs to ensure consistency. For example, one benchmark checks if an AI contradicts its own beliefs when pressured; run-level data shows exactly when this happened and whether safety filters blocked certain responses.",
+       "The logs document which specific tasks were selected for each test and why, allowing independent researchers to verify how individual responses contributed to the final score. This transparency helps distinguish between a model's actual behavior and automated safety filters that might hide problematic answers. While the current release covers sixteen benchmarks, the framework supports future tests with open-weight models and more advanced reasoning systems. The main limit is that these results serve as starting points; additional setups are needed for new models, but the standard format ensures everyone compares against the same reference points."
+      ]
+     },
+     "photo": "https://upload.wikimedia.org/wikipedia/commons/8/84/The_Sin_That_Was_His_%281920%29_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+     "id": "0c1af1faf031",
+     "title": "Easing power grid congestion",
+     "source": "Google DeepMind",
+     "date": "2026-12-11",
+     "link": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+     "extract": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Power grids often struggle to move electricity where it is needed most, even when there is enough power available. This happens because transmission lines have physical limits; once overloaded, they can overheat and threaten the safety of the entire network. To fix this, operators usually cut back on generation or adjust plant outputs, actions that cost billions of dollars annually for consumers and waste clean energy. Traditional tools to reroute power are too slow for these urgent fixes because they must calculate complex physics alongside countless possible settings. The authors took on this challenge to create faster alternatives that do not rely on expensive last-minute changes. Solving this problem is vital for keeping electricity affordable, reliable, and clean as demand grows and renewable energy sources expand."
+      ],
+      "idea": [
+       "The researchers built two new smart tools called CANOS-PST and CANOS-Switch that act like instant navigators for the power grid. Imagine a traffic app that instantly finds a detour around a jam; these models do the same for electricity by predicting how to steer current through existing hardware. One tool adjusts settings on special transformers to change how much power flows along specific lines, while the other flips switches to open or close connections within substations. By doing this in milliseconds, they find safe ways to move power around bottlenecks without needing to turn down expensive power plants."
+      ],
+      "specifics": [
+       "To build these tools, the team trained machine learning models that understand the physics of electricity flow. They fed the models snapshots of realistic grid layouts, including where power is generated and demanded. The models then predict exactly how to set hardware like transformers or switches to keep lines from overloading. Testing on synthetic grids modeled after real U.S. networks showed significant success. The transformer tool reduced line overloads by 31%, matching the accuracy of traditional methods but running two to three orders of magnitude faster. The switch tool cut overloads by 21%, performing better than fast approximations and matching slower, accurate ones.",
+       "However, these tools are not yet ready for live use on the actual grid. Moving from research to real-world operations requires testing how they work together with different types of equipment and running rigorous offline safety checks. Until then, they remain powerful research prototypes that demonstrate a new path toward managing congestion quickly."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/North_by_Northwest_stars_pose_at_Rushmore.jpg/960px-North_by_Northwest_stars_pose_at_Rushmore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "434ad0aad180",
+     "title": "Can coding agents accelerate social science?",
+     "source": "Anthropic Research",
+     "date": "2026-12-07",
+     "link": "https://www.anthropic.com/research/social-science-rct",
+     "extract": "We randomly gave 400 social scientists access to Claude Code. After six months, they had started 14% more empirical projects than a control group, but hadn’t submitted or posted more papers.",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Social scientists spend significant time cleaning data and running complex code, tasks that slow down discovery. While chatbots can summarize existing work, new coding agents can actually write and execute analysis code to produce fresh results. Early studies suggested these tools might boost output, but it remained unclear if they truly improve the speed of publishing papers or the quality of scientific findings. Researchers needed to know if simply giving scientists access to these tools would change how science gets done or if deeper workflow changes are required.",
+       "This study addresses that gap by testing real-world impact rather than relying on assumptions. The authors took on this challenge because early optimism might overlook practical barriers like data availability and writing difficulties. Solving this is worth it because understanding the true limits of AI tools helps scientists decide where to invest their time, ensuring that technology genuinely accelerates discovery instead of just automating isolated steps."
+      ],
+      "idea": [
+       "The researchers found that giving social scientists access to coding agents helped them start more research projects but did not lead to more published papers or higher quality work compared to those who did not use the tools. These coding agents are like smart assistants that can write and run code to clean data and check results automatically, freeing up time for other tasks.",
+       "However, the study shows that just having access is not enough. The tools only improved outcomes when researchers used them for a wide range of activities, including organizing text and combining new public data sources. Without integrating these assistants into every part of their workflow, the expected benefits in speed and quality did not fully materialize."
+      ],
+      "specifics": [
+       "To test this, the team recruited quantitative social scientists who had not yet used coding agents. They randomly gave 400 of them free access to a specific coding tool called Claude Code for two months. A separate group of about 250 researchers who had already chosen to use these tools voluntarily served as early adopters for comparison. The study tracked both groups over six months, surveying them regularly and using an automated system to grade the quality of their written work.",
+       "The results showed that while the randomly assigned group started 14 percent more research projects than the control group, they did not submit or post significantly more papers after the free period ended. Their work was graded as equal in quality to the non-users, unlike the early adopters whose work scored higher. The treated researchers mainly used the tool for data cleaning and analysis but rarely for generating new ideas or theories.",
+       "The study concludes that realizing full potential requires substantial changes in scientific workflows rather than just automating individual coding tasks. Key barriers identified were data availability and writing challenges, not the coding itself. Additionally, usage patterns showed disparities where researchers at top universities and those with male names were more likely to adopt these tools, suggesting existing inequalities might persist even with new technology."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/42nd-Street-Merkel-Keeler-Rogers.jpg/960px-42nd-Street-Merkel-Keeler-Rogers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "7ece0903ba46",
+     "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
+     "source": "NVIDIA",
+     "date": "2026-12-10",
+     "link": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
+     "extract": "AI coding agents can quickly refactor your NVIDIA OptiX application or add a new feature. A change to an API call or the contents of a complex structure can...",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "AI coding agents can quickly change complex software, but hidden mistakes often appear only when the program runs on a graphics processor. These errors are hard to find because they happen deep inside specialized hardware that is difficult to control directly. Earlier testing tools could not easily stop these calls from reaching the expensive hardware during a simple check. The authors took on this problem because missing bugs in graphics code wastes time and money for developers everywhere. Solving it allows teams to catch simple mistakes early, saving resources before complex integration tests begin."
+      ],
+      "idea": [
+       "The team created a testing tool called MockOptix that acts like a safe practice ground for graphics code. Instead of sending commands to real hardware, this tool pretends to be the graphics system and records what the program asks it to do. It works by swapping out the real connection with a fake one that follows strict rules. If the program behaves correctly according to those rules, the test passes. This approach lets developers verify their code without ever touching the actual graphics processor."
+      ],
+      "specifics": [
+       "The tool uses a technique called mocking, which means creating a substitute object that looks like the real thing but can be controlled easily. When a developer runs a test, they first create this fake version and tell it what actions are allowed. The program then tries to run normally, but every request gets caught by the fake version instead of going to real hardware. If the program asks for something forbidden or changes its behavior unexpectedly, the test fails immediately.",
+       "The results show that this method catches simple errors in how the main program talks to the graphics system before integration testing starts. It also allows developers to intentionally break the system by making the fake version return errors, helping them see how their code handles failures. However, these unit tests do not replace full integration tests with real hardware; they only check the communication between the main code and the graphics library."
+      ]
+     },
+     "photo": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Jane_Eyre_%281921%29_-_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+     "id": "2264d7d67e3f",
+     "title": "Firmware Vulnerability Research With Codex",
+     "source": "OpenAI",
+     "date": "2026-12-10",
+     "link": "https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
+     "extract": "Learn how security teams use Codex to inspect firmware binaries, trace reachable attack paths, and validate findings on devices they’re authorized to test.",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Security teams often struggle to verify if a suspected flaw in software actually exists inside a physical device when they lack the original source code. This gap makes it hard to confirm real dangers without risking unauthorized access. Earlier methods failed because they could not reliably connect theoretical risks to actual hardware behavior. The authors took on this challenge to create a reliable way for researchers to test safely on their own devices or those with permission. Solving this problem matters because it stops false alarms and ensures that security fixes are based on proven facts rather than guesses."
+      ],
+      "idea": [
+       "The team built a practical guide called Codex that helps experts check software inside devices without needing the original design files. It works by letting users look at the compiled software, map out possible attack routes, and then test those ideas against what the real machine does. Think of it like checking if a lock is broken by trying to pick it on a spare key you own, rather than just looking at pictures of the lock. This method bridges the gap between finding a potential issue and proving it can actually be used to harm a device."
+      ],
+      "specifics": [
+       "To do this, researchers first define the limits of their investigation to stay within legal boundaries. They start by inspecting the binary files, which are the final software packages ready for use, without seeing the original code. Next, they trace paths that an attacker could take to reach sensitive parts of the system. Finally, they run tests on physical hardware they control or have permission to examine to see if the suspected flaw causes real problems.",
+       "The main result is a structured workflow that turns uncertain suspicions into confirmed findings. This process ensures that every reported issue has been checked against actual device behavior. However, this method only works when researchers have access to the specific devices needed for testing. Without these physical units or proper authorization, the final validation step cannot happen. The approach relies entirely on having the right hardware to prove whether a vulnerability is genuine or just a theoretical possibility."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Kim_Novak_is_in_%27Phffft%27%2C_1954.jpg/960px-Kim_Novak_is_in_%27Phffft%27%2C_1954.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "236ef534d857",
+     "title": "Global models, local rivers: our flood forecasting pilot with the WMO",
+     "source": "Google Research",
+     "date": "2026-12-08",
+     "link": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo/",
+     "extract": "Climate & Sustainability",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Floods cause massive damage to homes and economies, yet many countries lack the tools to predict them accurately. Historically, flood forecasting relied on local data because river systems do not cross borders like weather does. This meant that regions without dense sensor networks or long historical records were left unprotected. About thirty percent of nations still miss out on multi-hazard early warning systems needed to meet global safety targets. Researchers recognized this gap and decided to build a solution that could work globally while respecting local conditions. Solving this problem is vital because it offers a practical path to protect billions of people from increasingly frequent extreme weather events caused by climate change."
+      ],
+      "idea": [
+       "The team created a smart computer model that learns how rain turns into river flow across thousands of different watersheds worldwide. It combines global weather information with details about the land and geography of each river basin. This allows the system to make predictions for rivers where no sensors exist, filling in missing data by understanding patterns from connected waterways. Think of it like a student who learns general rules from many classrooms before helping solve specific problems in schools they have never visited. The model works alongside existing local systems to provide better coverage and earlier warnings for communities at risk."
+      ],
+      "specifics": [
+       "The researchers trained a special type of neural network called a Long Short-Term Memory system on public data from thousands of watersheds. They added historical river flow records from partner countries to improve accuracy. Because water flows through connected networks, learning from monitored stations helped predict conditions in unmonitored parts of the same river system. However, local models sometimes performed better at very short timeframes because they knew about specific local actions like planned reservoir releases that global data could not see.",
+       "The project also revealed that standardizing data formats was a major challenge, taking longer than the actual modeling work. Successful long-term use requires training teams in programming skills so they can maintain the tools themselves. The team shared their framework openly so agencies can run it on their own computers. While global models excel in unmonitored areas, the best approach combines worldwide data with local observations and expertise. This hybrid method ensures broader flood warning coverage without relying solely on one type of technology."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Human_Wreckage_%28SAYRE_14034%29.jpg/960px-Human_Wreckage_%28SAYRE_14034%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "0d3e13fd8de3",
+     "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+     "source": "Hugging Face",
+     "date": "2026-12-09",
+     "link": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+     "extract": "",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Companies often need to use powerful artificial intelligence tools without sending their private secrets outside their own networks. This is difficult because standard AI services usually require data to leave the company to be processed. If sensitive information like trade secrets or client contracts leaves the building, it risks being stored by others or used to train public models. Earlier attempts to solve this often relied on simple filters that failed to protect intellectual property or required expensive hardware that most offices do not have. The authors took on this problem because companies still need access to advanced AI capabilities while maintaining strict control over their data. Solving this allows businesses to use the latest technology safely, keeping their competitive edge secure even as they adopt new tools for daily work."
+      ],
+      "idea": [
+       "The team built a smart system that runs entirely on a single desktop computer inside a company. It acts like a gatekeeper that checks every request made to an AI assistant. If a request contains private details that cannot be hidden, the system keeps everything local and never sends it out. For information that can be safely hidden, the system temporarily replaces sensitive parts with blank markers before sending the rest to an external AI. Once the answer returns, the original private details are swapped back in securely. This way, the company gets useful answers without ever exposing its core secrets to outside parties."
+      ],
+      "specifics": [
+       "The team achieved this by using three smaller, specialized programs that work together on one machine. One program reads documents like a scanner, another identifies and labels sensitive data such as names or bank accounts, and a third decides how risky each request is. These small programs can run at the same time as a larger AI model without needing extra computers. The system also learns from its own mistakes overnight. A teacher program reviews past interactions to give feedback, while other programs practice making improvements based on that feedback until they are better than the current version. When a new version proves it is significantly better, it replaces the old one automatically.",
+       "Despite these successes, the system is not perfect yet. The decision-making program sometimes misses subtle details about what information is sensitive, and the data-hiding program struggles with certain types of secrets like passwords. Future improvements will involve training the decision program on more varied real-world examples and refining the hiding tool to reduce the chance of accidental leaks. This approach shows that specialized small programs can handle important security roles while letting companies keep full ownership of their information."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/A_scene_from_%22The_Frisky_Mrs_Johnson%2C%22_with_Billie_Burke_%28SAYRE_14328%29.jpg/960px-A_scene_from_%22The_Frisky_Mrs_Johnson%2C%22_with_Billie_Burke_%28SAYRE_14328%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+     "id": "e66e0a5121b7",
+     "title": "Understanding the acceleration in AI capabilities",
+     "source": "Anthropic Research",
+     "date": "2026-12-10",
+     "link": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+     "extract": "Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does?",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Experts worry that artificial intelligence could soon match or surpass all human thinking skills. This rapid change is driven by a process called recursive self-improvement, where AI systems build better versions of themselves automatically. While adding more researchers or computer power might eventually yield smaller gains, the ability of AI to do research work itself could still speed up progress dramatically. Without careful management, this acceleration could happen within just two years, leading to capabilities far beyond current human experts. Solving how to guide this growth is vital because such powerful tools could help cure diseases and teach students, but they also pose serious risks like creating dangerous weapons or manipulating people if left unchecked."
+      ],
+      "idea": [
+       "The authors built a model to predict when and how fast AI will become smarter than humans. They found that even though finding new ideas gets harder over time and adding more computer power has limits, the fact that AI helps do research work creates a powerful cycle of growth. This cycle could push AI past human ability levels by late 2028. The system works by balancing forces that slow progress against forces that speed it up, showing that automation might win out unless steps are taken to slow things down."
+      ],
+      "specifics": [
+       "The study uses four main factors to understand how AI grows. Research inputs include the people and computer resources used to build AI models. Ideas getting harder to find means that as easy problems are solved, new ones become more difficult. Automation describes how AI takes over tasks previously done by humans, creating a feedback loop where better AI leads to faster development. Weak links refer to specific research areas, like judging which ideas are promising, that remain hard to improve even when other parts advance quickly.",
+       "The results suggest that in most situations, AI capabilities will grow faster in the next two years than they did recently. The authors use an index called the Anthropic Epoch Capabilities Index to measure this progress. However, this index combines different tests and might not perfectly match real-world outcomes like economic growth or health improvements. Real problems like curing cancer still need physical experiments and government approval, which AI alone cannot provide.",
+       "A major limit of this analysis is that it assumes no new rules will be created to slow down AI development. If companies do not delay their training projects, the predicted rapid rise might happen as expected. The authors emphasize that ensuring society benefits from AI while avoiding harms like cyberattacks or bioweapons requires active intervention and careful planning."
+      ]
+     },
+     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Joan_Crawford_in_Humoresque%2C_1946.jpg/960px-Joan_Crawford_in_Humoresque%2C_1946.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     }
    ]
   }
