@@ -258,10 +258,11 @@ function generate() {
     .finally(() => { generating = null; light(false); });
 }
 
-// The first press starts it. While it is green, a press shows the time left.
+// The first press starts it. Every press shows the time left.
 $("generate").addEventListener("click", async () => {
-  if (generating) return $("clock-dialog").showModal();
-  if (await askForKey()) generating || generate();
+  if (!generating && !(await askForKey())) return;
+  if (!generating) generate();
+  $("clock-dialog").showModal();
 });
 
 // The public site's own copies. There is no digest before the first run.

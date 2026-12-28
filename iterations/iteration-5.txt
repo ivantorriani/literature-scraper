@@ -10,7 +10,7 @@ Choosing the length
 The look
 - The "Generate" and "Use the new model" buttons are gone. At the end of the line there is a triangle, as on a play button, then + and -
 - The triangle makes the PDF. It is green while a PDF is being made, the morning's too, and dims a little at random moments. When the PDF is ready, it goes black and a link appears
-- Pressing it while it is green shows the time left
+- Pressing it shows the time left. After closing that, pressing the green triangle shows it again
 - The new model stays on, as it was when its button went. It is "new_model" in site/data/request.json
 - Tried and dropped: a metal slider that clicked, plastic keys and an indicator lamp
 
