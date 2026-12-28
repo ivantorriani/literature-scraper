@@ -28,5 +28,5 @@ What I chose on the website: what to read about, in my own words, the model and 
 _Avoid_: Prompt, search
 
 **Length**:
-How many printed pages each Write-up takes, about, without its photo page. From 0.5 to 3.
+The most pages the whole Digest can have, photo pages included. From 5 to 45. It changes how many articles there are, never how long a Write-up is.
 _Avoid_: Size, word count

@@ -51,38 +51,19 @@ Article:
 """
 
 
-# How long each part of the write-up should be, for each length in pages: at least and at most how many words, and in how
-# many paragraphs. The writer follows this loosely, so these were set by trying them on real articles.
-LENGTHS = {
-    0.5: {"background": (50, 70, "1 short paragraph"), "idea": (50, 70, "1 short paragraph"),
-          "specifics": (70, 100, "1 short paragraph")},
-    1: {"background": (130, 200, "2 short paragraphs"), "idea": (120, 180, "1 or 2 short paragraphs"),
-        "specifics": (180, 280, "2 or 3 short paragraphs")},
-    1.5: {"background": (170, 240, "3 paragraphs"), "idea": (150, 210, "2 paragraphs"),
-          "specifics": (330, 450, "5 paragraphs")},
-    2: {"background": (220, 300, "4 paragraphs"), "idea": (200, 260, "3 paragraphs"),
-        "specifics": (500, 650, "8 paragraphs")},
-    2.5: {"background": (260, 350, "5 paragraphs"), "idea": (240, 310, "4 paragraphs"),
-          "specifics": (620, 780, "11 paragraphs")},
-    3: {"background": (300, 400, "6 paragraphs"), "idea": (280, 360, "5 paragraphs"),
-        "specifics": (720, 900, "15 paragraphs")},
-}
-MORE_WORDS = 4000  # of the article itself, shown to the writer when it needs more to go on than the draft
-MORE_SPECIFICS = """Go through how it was done step by step, what it was compared with, each result that matters and what it means, and what is still unknown. If the article does not hold enough for this many words, write less. Never repeat yourself, and do not end by summing up. Stay as plain as in the first two parts: a name or term a newcomer would not know has to be explained or left out. """
-
 PARTS = {"background": "BACKGROUND", "idea": "MAIN IDEA", "specifics": "SPECIFICS"}
 WRITER_PROMPT = """You explain research to a smart reader who has no background in the subject.
 Below are notes on one article, the article's opening, and extracts from pages it refers to.
 Write three parts. Put each of these headings on a line of its own, exactly as shown:
 
 BACKGROUND
-{background}, at a very high level. Say what the problem is and why it matters to people, what was missing from earlier work, why the authors took it on, and why it is worth solving. Do not describe their solution yet.
+130 to 200 words in 2 short paragraphs, at a very high level. Say what the problem is and why it matters to people, what was missing from earlier work, why the authors took it on, and why it is worth solving. Do not describe their solution yet.
 
 MAIN IDEA
-{idea}. Say what they made or found and how it works, in everyday words. No technical terms, no names of methods and no measurements. You may use one everyday comparison.
+120 to 180 words in 1 or 2 short paragraphs. Say what they made or found and how it works, in everyday words. No technical terms, no names of methods and no measurements. You may use one everyday comparison.
 
 SPECIFICS
-{specifics}. Say how it was done, the results that matter most, and the limits. {more}Explain each technical term in a few plain words the first time. Leave out names and numbers a newcomer would not miss.
+180 to 280 words in 2 or 3 short paragraphs. Say how it was done, the results that matter most, and the limits. Explain each technical term in a few plain words the first time. Leave out names and numbers a newcomer would not miss.
 
 Rules:
 - Use only what is written below. If it does not say something, leave that out. Never guess.
@@ -90,43 +71,24 @@ Rules:
 - Use the extracts only for the background, and never credit the authors with someone else's work.
 - Short, plain sentences. No lists, no bold, no "this article", nothing before or after the three parts.
 """
-def write_up(kind, text, related, summarizer=False, pages=1):
+def write_up(kind, text, related, summarizer=False):
     """The article explained in three parts: {"background": [paragraphs], "idea": [...], "specifics": [...]}.
 
     `related` holds extracts from pages the article refers to, for the background.
     `summarizer` drafts papers with our own model instead of the general paper one. Everything after
     the draft is the same either way, so the digest reads as it always has.
-    `pages` is how long the write-up should be, one of LENGTHS. A short article gets a shorter one.
     """
-    pages = _fitting(pages, text)
     draft, context = _draft(kind, _shorten(text), summarizer)
-    if pages > 1:
-        article = ["THE ARTICLE ITSELF", _shorten(text, MORE_WORDS)]
-    else:
-        article = ["OPENING OF THE ARTICLE", " ".join(text.split()[:500])]
-    notes = "\n\n".join(["NOTES", *draft, *context, *article])
+    notes = "\n\n".join(["NOTES", *draft, *context, "OPENING OF THE ARTICLE", " ".join(text.split()[:500])])
     if related:
         notes += "\n\nEXTRACTS FROM PAGES IT REFERS TO\n\n" + "\n\n".join(related)
-    lengths = {part: f"{least} to {most} words in {shape}" for part, (least, most, shape) in LENGTHS[pages].items()}
-    prompt = WRITER_PROMPT.format(**lengths, more=MORE_SPECIFICS if pages > 1 else "")
     for seed in (1, 2):
-        parts = _parts(_ask("writer", f"{prompt}\n{notes}", think=False, seed=seed))
+        parts = _parts(_ask("writer", f"{WRITER_PROMPT}\n{notes}", think=False, seed=seed))
         parts = {name: _without_new_numbers(paragraphs, notes) for name, paragraphs in parts.items()}
         if all(parts.values()):
             return parts
     print("  the rewrite was incomplete, so the draft is used", flush=True)
     return {"background": context, "idea": [], "specifics": draft}
-
-
-def _fitting(pages, text):
-    """The length to use for this article. Over 1 page, it must be at least half as long again as its write-up.
-
-    Asked for 3 pages about a post of 1,200 words, the writer made up the difference by padding.
-    """
-    def most(length):
-        return sum(words for _, words, _ in LENGTHS[length].values())
-    fits = [length for length in LENGTHS if length <= pages and (length <= 1 or most(length) * 1.5 <= len(text.split()))]
-    return max(fits)
 
 
 def answer(prompt, form):
@@ -191,11 +153,11 @@ def _our_draft(text):
     return summary, _paragraphs(f"{found.get('goal', '')}\n\n{found.get('context', '')}")
 
 
-def _shorten(text, most=MOST_WORDS):
+def _shorten(text):
     words = text.split()
-    if len(words) <= most:
+    if len(words) <= MOST_WORDS:
         return text
-    return " ".join(words[:most - 1000]) + "\n[...]\n" + " ".join(words[-1000:])  # keep the conclusion
+    return " ".join(words[:MOST_WORDS - 1000]) + "\n[...]\n" + " ".join(words[-1000:])  # keep the conclusion
 
 
 @lru_cache
@@ -246,7 +208,7 @@ def _ask(kind, prompt, stop=(), seed=1, **more):
     _download(kind)
     body = {"model": MODELS[kind], "prompt": prompt, "stream": False, **more,
             "keep_alive": "10m" if kind in ("writer", "reader") else 0,  # there is only room in memory for one model
-            "options": {"temperature": 0.2, "seed": seed, "num_ctx": CONTEXT, "num_predict": 4000 if kind == "writer" else 2500, "stop": list(stop)}}
+            "options": {"temperature": 0.2, "seed": seed, "num_ctx": CONTEXT, "num_predict": 2500, "stop": list(stop)}}
     answer = _post("generate", body, timeout=5400)
     seconds = {k: round(answer.get(k, 0) / 1e9) for k in ("load_duration", "prompt_eval_duration", "eval_duration")}
     print(f"  read {answer.get('prompt_eval_count')} tokens, wrote {answer.get('eval_count')}, {seconds}", flush=True)

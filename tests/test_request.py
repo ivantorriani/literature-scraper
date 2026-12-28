@@ -1,11 +1,11 @@
-"""What the website saves: what the reader typed, which model writes up the papers, and how long the write-ups are."""
+"""What the website saves: what the reader typed, which model writes up the papers, and how long the PDF can be."""
 import json
 import re
 from pathlib import Path
 
 import pytest
 
-from scraper import models, request
+from scraper import request
 
 
 @pytest.fixture
@@ -37,19 +37,17 @@ def test_the_reader_can_turn_the_new_model_on_and_off_again(site):
     assert request.uses_new_model(site) is False
 
 
-def test_each_write_up_is_one_page_until_the_reader_slides_the_length(site):
-    assert request.pages(site) == 1                     # nothing saved yet
-    (site / "data" / "request.json").write_text('{"text": "space", "new_model": true}')
-    assert request.pages(site) == 1                     # saved before there was a slider
-    request.save(site, "space", "yes", "3")
-    assert request.pages(site) == 3 and request.uses_new_model(site) is True
-    request.save(site, "space", "yes", "0.5")
-    assert request.pages(site) == 0.5
+def test_the_pdf_has_room_for_everything_until_the_reader_slides_the_length(site):
+    assert request.pages(site) == 45                    # nothing saved yet
+    (site / "data" / "request.json").write_text('{"text": "space", "new_model": true, "pages": "2.5"}')
+    assert request.pages(site) == 45                    # saved when the slider still meant something else
+    request.save(site, "space", "yes", "10")
+    assert request.pages(site) == 10 and request.uses_new_model(site) is True
     request.save(site, "space", "yes", "500")
-    assert request.pages(site) == 1
+    assert request.pages(site) == 45
 
 
-def test_the_website_and_the_models_know_the_same_lengths():
-    page = (Path(__file__).parent.parent / "site" / "app.js").read_text()
-    assert json.loads(re.search(r"const PAGES = (\[.*?\]);", page).group(1)) == request.PAGES
-    assert [float(pages) for pages in request.PAGES] == list(models.LENGTHS)
+def test_the_website_knows_the_same_lengths():
+    page = Path(__file__).parent.parent / "site"
+    assert json.loads(re.search(r"const PAGES = (\[.*?\]);", (page / "app.js").read_text()).group(1)) == request.PAGES
+    assert f'max="{len(request.PAGES) - 1}"' in (page / "index.html").read_text()

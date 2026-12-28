@@ -6,7 +6,7 @@ on:
     inputs:
       text: { description: "What to read about, in your own words. Leave empty for the usual topics", required: false, default: "" }
       new_model: { description: "yes to write up papers with our own model", required: false, default: "no" }
-      pages: { description: "How long each write-up should be, in pages: from 0.5 to 3 in steps of 0.5", required: false, default: "1" }
+      pages: { description: "The most pages the PDF can have: 5 to 45, in steps of 5", required: false, default: "45" }
       tag: { description: "Leave empty", required: false }
 permissions: { contents: read }
 jobs:

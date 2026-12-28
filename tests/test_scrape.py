@@ -50,9 +50,9 @@ def web(pages):
     return fetch
 
 
-def run(root, pages, today=TODAY, topics=TOPICS):
+def run(root, pages, today=TODAY, topics=TOPICS, most=None):
     names = PICKED.get(root, sources.USUAL)
-    scrape(root, web(pages), NOW, today, {name: topics[name] for name in topics if name in names or name == sources.ALWAYS})
+    scrape(root, web(pages), NOW, today, {name: topics[name] for name in topics if name in names or name == sources.ALWAYS}, most)
     return json.loads((root / "data" / "articles.json").read_text())
 
 
@@ -195,6 +195,15 @@ def test_twenty_articles_are_shared_evenly_between_the_topics(tmp_path):
     result = run(tmp_path, {own[name]["url"]: feed(*posts(15, 0, name)) for name in names},
                  topics={name: subject(name, "image", [own[name]]) for name in names})
     assert [len(t["articles"]) for t in result["topics"]] == [7, 7, 6]
+
+
+@pytest.mark.parametrize("most, articles", [(5, 2), (10, 5), (20, 10), (40, 20), (45, 20)])
+def test_only_as_many_articles_are_chosen_as_fit_in_the_pdf(tmp_path, most, articles):
+    pick(tmp_path, "computer-vision", "cooking")
+    result = run(tmp_path, {VISION["url"]: feed(*posts(30, 0)), COMPANY["url"]: feed(*posts(30, 0, "company")), GENERAL["url"]: feed(
+        *[(f"Bread recipe {i}", f"https://general.test/{i}", 0, "baking") for i in range(30)])}, most=most)
+    assert sum(len(t["articles"]) for t in result["topics"]) == articles and result["pages"] == most
+    assert topic(result, "latest-company-research") and topic(result, "computer-vision")
 
 
 def test_places_a_quiet_topic_cannot_fill_go_to_the_others(tmp_path):

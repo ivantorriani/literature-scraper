@@ -16,15 +16,18 @@ import trafilatura
 from .sources import ALWAYS
 from .web import fetch as fetch_from_web
 
-TOTAL = 20  # articles a day, shared between the subjects
-LEAST = 3  # of them are always companies' research, however many subjects there are
+TOTAL = 20  # articles a day at most, shared between the subjects
+LEAST = 3  # of those 20 are always companies' research, however many subjects there are. Of fewer, at least 1
+EACH = 2  # pages in the PDF for most articles: a photo and the write-up. Some take 3
 EXTRACT = 300  # characters of each article's own description that may be saved
 JUDGED = 60  # articles the model reads the headlines of, for each subject the reader typed
 PAGE_ARTICLES = 12  # newest links to open on a site without a feed
 
 
-def scrape(root, fetch, now, today, topics):
-    """Save data/articles.json under root. `today` is the reader's own date, as YYYY-MM-DD. `topics` is {id: topic}."""
+def scrape(root, fetch, now, today, topics, pages=None):
+    """Save data/articles.json under root. `today` is the reader's own date, as YYYY-MM-DD. `topics` is {id: topic}.
+
+    `pages` is the most pages the PDF can have. Only as many articles are chosen as should fit."""
     data = Path(root) / "data"
     shown_file = data / "shown.json"
     shown = json.loads(shown_file.read_text()) if shown_file.exists() else {}
@@ -39,24 +42,26 @@ def scrape(root, fetch, now, today, topics):
     def new(sources):
         return [a for source in sources for a in found[source["url"]] or [] if shown.get(a["id"], today) >= today]
 
+    total = min(TOTAL, pages // EACH) if pages else TOTAL
+    least = max(1, LEAST * total // TOTAL)
     ranked = {}
     for name in topics:
-        topic, words, share = topics[name], topics[name]["words"], TOTAL // len(topics)
+        topic, words, share = topics[name], topics[name]["words"], total // len(topics)
         judge = topic.get("judge")
         articles = new(topic["own"]) + [a for a in new(topic["general"]) if _about(a, words) >= (1 if judge else 2)]
         if judge:  # a subject the reader typed. It can be too narrow to have something every week
             ranked[name] = _choose(_judged(judge, articles, now, words), now, words, share, (1, 7, 30))
         elif name == ALWAYS:
-            ranked[name] = _choose(articles, now, words, max(share, LEAST), (1, 7, 30))
+            ranked[name] = _choose(articles, now, words, max(share, least), (1, 7, 30))
         else:
             ranked[name] = _choose(articles, now, words, share)
-    chosen = _deal(ranked)
+    chosen = _deal(ranked, total, least)
     for articles in chosen.values():
         for article in articles:
             shown.setdefault(article["id"], today)
 
     data.mkdir(parents=True, exist_ok=True)
-    _save(data / "articles.json", {"date": today, "failed_sources": failed, "without_sources": [
+    _save(data / "articles.json", {"date": today, "pages": pages, "failed_sources": failed, "without_sources": [
         topic["title"] for topic in topics.values() if not topic["own"] + topic["general"]], "topics": [
         {"id": name, "title": topics[name]["title"], "articles": [
             {key: a[key] for key in ("id", "title", "source", "date", "link", "extract", "kind")} for a in articles
@@ -68,18 +73,18 @@ def _save(path, value):
     path.write_text(json.dumps(value, indent=1, ensure_ascii=False) + "\n")
 
 
-def _deal(ranked):
+def _deal(ranked, total, least):
     """Give each topic its best article in turn until there are enough, so a quiet topic's places go to the others."""
     chosen, taken, waiting = {name: [] for name in ranked}, set(), {name: iter(a) for name, a in ranked.items()}
-    turns = [ALWAYS] * (LEAST - TOTAL // len(ranked)) if ALWAYS in ranked else []
-    while waiting and len(taken) < TOTAL:
+    turns = [ALWAYS] * (least - total // len(ranked)) if ALWAYS in ranked else []
+    while waiting and len(taken) < total:
         for name in turns + list(waiting):
             if name not in waiting:
                 continue
             article = next((a for a in waiting[name] if a["id"] not in taken), None)
             if article is None:
                 del waiting[name]
-            elif len(taken) < TOTAL:
+            elif len(taken) < total:
                 taken.add(article["id"])
                 chosen[name].append(article)
         turns = []
@@ -222,9 +227,10 @@ def _rank(articles, today, words, most=TOTAL):
 
 
 if __name__ == "__main__":
-    from . import subjects  # here because it uses this file
+    from . import request, subjects  # here because subjects uses this file
     from .models import answer
     site, reader_date = sys.argv[1:3]
     date.fromisoformat(reader_date)
     now = datetime.now(timezone.utc)
-    scrape(site, fetch_from_web, now, reader_date, subjects.topics(site, fetch_from_web, answer, now))
+    scrape(site, fetch_from_web, now, reader_date, subjects.topics(site, fetch_from_web, answer, now),
+           request.pages(site))

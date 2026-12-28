@@ -1,16 +1,13 @@
 Iteration 5 - December 28, 2026
 
 Choosing the length
-- A slider under the line sets how long each write-up is, from half a page to 3 pages per article, in steps of half a page. It stays that way until I change it. 1 page is the usual, and reads as it did before
-- Every article is also listed with a photo page, so 20 articles at 3 pages make a PDF of up to about 80 pages
-- For more than 1 page, the model that writes the final text is also shown up to 4,000 words of the article itself. The short draft alone does not hold enough, and it would repeat itself or make things up
-- The model follows the length loosely. In tests, 3 pages gave 3 to 3 and a quarter
-- A short article gets a shorter write-up than I chose. Asked for 3 pages about a post of 1,200 words, the model padded it until it was longer than the post
+- A slider under the line sets the most pages the whole PDF can have, from 5 to 45 in steps of 5. It stays that way until I change it
+- It changes how many articles there are. Each one still takes a photo page and 1 or 2 pages of text, so 5 pages is 2 articles, 10 is 5, 20 is 10, and 45 has room for all 20
+- The morning run only picks as many articles as should fit. If some write-ups turn out longer, the last ones are left out, so the PDF never goes over
+- Latest company research gets at least 1 place, but if two long write-ups don't fit in 5 pages, the one on my own subject stays
+- At first the slider changed how long each write-up was. That was not what I wanted, so it is gone
 
 The look
-- Generate and "Use the new model" are red and yellow keys in a black panel, like those on an old tape drive. The yellow one stays down and lit while it is on
+- Generate and "Use the new model" are a red and a yellow plastic key, like those on an old tape drive. The yellow one stays down while it is on
 - The slider is a brushed metal knob in a groove. It clicks at every stop. Android phones also buzz. iPhones don't let websites do that
 - The click is made in the browser, so there is no sound file
-
-Still to check
-- The first real run at 3 pages on GitHub's computers, which should take about 10 minutes longer per article

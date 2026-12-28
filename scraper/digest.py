@@ -16,27 +16,26 @@ from fpdf import FPDF
 from pypdf import PdfReader
 
 from . import photos, pictures
-from .models import LENGTHS, write_up
 from .web import fetch as fetch_from_web
 
 FONTS = Path(__file__).parent / "fonts"
 UNREADABLE = "This article could not be read automatically. Use the link above to open it."
-PARTS = [("background", "Background and context"), ("idea", "The main idea"), ("specifics", "The specifics")]
-SPARE = 1.15  # how far a part may run over the length that was asked for before sentences are dropped
+# The parts of a write-up, with the most words each may have. Together they fit on 2 printed pages.
+PARTS = [("background", "Background and context", 230), ("idea", "The main idea", 200),
+         ("specifics", "The specifics", 310)]
 RELATED = 3  # pages to read for the background, and the same number of cited papers
 RELATED_WORDS = 130  # from each
 NOT_ARTICLES = r"(^|\.)(x|twitter|facebook|linkedin|youtube|youtu|instagram|reddit|discord|t|bsky|threads)\.\w+$"
 PHOTO_BOX = 130  # mm
 
 
-def write_up_article(root, fetch, model, article_id, folder, pages=1):
+def write_up_article(root, fetch, model, article_id, folder):
     """Write up one article and save the result, or the fact that it couldn't be read, in `folder`.
 
     A small picture from the article is saved next to it, if it has one.
 
     model(kind, text, related) returns {"background": [paragraphs], "idea": [...], "specifics": [...]}.
     kind is "paper" or "blog". `related` holds extracts from pages the article refers to.
-    `pages` is how long the write-up should be, one of LENGTHS.
     If the model itself fails, this raises, so the job can be tried again.
     """
     article = next(a for a in _articles(_load(Path(root) / "data" / "articles.json")) if a["id"] == article_id)
@@ -52,7 +51,7 @@ def write_up_article(root, fetch, model, article_id, folder, pages=1):
         related = _related(article, page, fetch)
         print(f"  {len(text.split())} words, and {len(related)} related pages", flush=True)
         parts = model(article["kind"], text, related)
-        parts = {name: _limit(parts.get(name) or [], LENGTHS[pages][name][1] * SPARE) for name, _ in PARTS}
+        parts = {name: _limit(parts.get(name) or [], most) for name, _, most in PARTS}
         if not any(parts.values()):
             raise ValueError("the write-up was empty")
         picture = page and pictures.from_article(_web_address(article), page, fetch)
@@ -74,6 +73,9 @@ def build_digest(root, folder, fetch, articles=None):
         article["parts"] = _load(file) if file.exists() else None
     if not any(article["parts"] for article in chosen):
         raise RuntimeError("None of the articles could be written up.")
+    if digest.get("pages"):
+        _keep_within(digest["pages"], digest["topics"])
+        chosen = _articles(digest)
 
     used_file = data / "photos.json"
     used = _load(used_file) if used_file.exists() else []
@@ -95,6 +97,21 @@ def build_digest(root, folder, fetch, articles=None):
     index.sort(key=lambda entry: entry["date"], reverse=True)
     _save(index_file, index)
     _save(data / "digest.json", digest)
+
+
+def _keep_within(most, topics):
+    """Leave out articles until the PDF has at most `most` pages: each time the last of the topic with
+    the most articles. What the reader typed comes first, so when topics are even the later one gives way."""
+    length = {article["id"]: _pages(article) for topic in topics for article in topic["articles"]}
+    while sum(length[article["id"]] for topic in topics for article in topic["articles"]) > most:
+        max(reversed(topics), key=lambda topic: len(topic["articles"]))["articles"].pop()
+
+
+def _pages(article):
+    """How many pages the article takes in the PDF, with its photo page."""
+    file = io.BytesIO()
+    _write_pdf(file, [article], {}, "")
+    return len(PdfReader(file).pages)
 
 
 def _about(parts):
@@ -254,7 +271,7 @@ def _write_pdf(path, articles, pictures, today):
         if not article["parts"]:
             write(UNREADABLE, 10, 5.4)
             continue
-        for name, heading in PARTS:
+        for name, heading, _ in PARTS:
             if article["parts"][name]:
                 write(heading, 11.5, 6.5, "B", 1)
                 for paragraph in article["parts"][name]:
@@ -285,11 +302,11 @@ if __name__ == "__main__":
         articles = _articles(_load(Path(site) / "data" / "articles.json"))
         print(json.dumps([a["id"] for a in sorted(articles, key=lambda a: a["kind"] != "paper")]))
     elif command == "write":
-        from .request import pages, uses_new_model
-        ours, length = uses_new_model(site), pages(site)
-        print(f"Papers are written up by {'our own model' if ours else 'the general paper model'}. "
-              f"Each write-up should be about {length:g} pages.", flush=True)
+        from .models import write_up
+        from .request import uses_new_model
+        ours = uses_new_model(site)
+        print(f"Papers are written up by {'our own model' if ours else 'the general paper model'}.", flush=True)
         write_up_article(site, fetch_from_web,
-                         lambda kind, text, related: write_up(kind, text, related, ours, length), *rest, pages=length)
+                         lambda kind, text, related: write_up(kind, text, related, summarizer=ours), *rest)
     elif command == "build":
         build_digest(site, rest[0], fetch_from_web, rest[1])

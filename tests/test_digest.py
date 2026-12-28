@@ -8,7 +8,7 @@ import pytest
 from PIL import Image
 from pypdf import PdfReader
 
-from scraper import models, photos
+from scraper import photos
 from scraper.digest import build_digest, write_up_article
 
 TODAY = "2026-12-22"
@@ -124,13 +124,20 @@ def test_each_write_up_takes_two_pages_at_most_and_ends_on_a_full_sentence(site,
     assert text(pdf(site)).strip().endswith(".")
 
 
-def test_a_write_up_keeps_to_the_length_that_was_chosen(site, tmp_path):
-    def words(pages):
-        write_up_article(site, fetch, long_model, "id1", tmp_path, pages)
-        parts = json.loads((tmp_path / "id1.json").read_text())
-        return sum(len(paragraph.split()) for paragraphs in parts.values() for paragraph in paragraphs)
-    lengths = [words(pages) for pages in models.LENGTHS]
-    assert lengths == sorted(set(lengths)) and lengths[0] <= 300
+def test_the_whole_pdf_keeps_within_the_chosen_pages(site, tmp_path):
+    def make(most, model):
+        (site / "data" / "articles.json").write_text(json.dumps({"date": TODAY, "pages": most, "topics": [
+            {"id": "a", "title": "A", "articles": [article(n) for n in (1, 2, 3)]},
+            {"id": "b", "title": "B", "articles": [article(n) for n in (4, 5)]}]}))
+        folder = tmp_path / f"write-ups-{most}"
+        for n in range(1, 6):
+            write_up_article(site, fetch, model, f"id{n}", folder)
+        build_digest(site, folder, fetch)
+        [entry] = json.loads((site / "archive" / "index.json").read_text())
+        return len(pdf(site).pages), [a["title"][-1] for a in entry["articles"]]
+    assert make(15, long_model) == (15, ["1", "2", "3", "4", "5"])  # 3 pages each
+    assert make(10, long_model) == (9, ["1", "2", "4"])             # the last of each topic are left out
+    assert make(5, long_model) == (3, ["1"])
 
 
 def test_every_article_has_its_own_photo_page_before_it(site):

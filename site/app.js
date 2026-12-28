@@ -86,11 +86,10 @@ async function jobEnd(job) {
   }
 }
 
-// How long each write-up can be, in pages: the stops of the slider, from left to right. The same as in scraper/request.py.
-const PAGES = ["0.5", "1", "1.5", "2", "2.5", "3"];
+// The most pages the PDF can have: the stops of the slider, from left to right. The same as in scraper/request.py.
+const PAGES = ["5", "10", "15", "20", "25", "30", "35", "40", "45"];
 const showPages = () => {
-  const pages = PAGES[$("pages").value];
-  const words = `${pages > 1 ? "up to " : ""}${pages === "0.5" ? "½" : pages} ${pages > 1 ? "pages" : "page"} per article`;
+  const words = `up to ${PAGES[$("pages").value]} pages`;
   $("pages-words").textContent = words;
   $("pages").setAttribute("aria-valuetext", words);
 };
@@ -104,7 +103,7 @@ function click(at, later) {
   const noise = sound.createBufferSource();
   noise.buffer = sound.createBuffer(1, sound.sampleRate * 0.03, sound.sampleRate);
   noise.buffer.getChannelData(0).forEach((_, i, wave) => { wave[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sound.sampleRate * 0.003)); });
-  const tone = new BiquadFilterNode(sound, { type: "bandpass", frequency: 1600 + 180 * at, Q: 1.2 });
+  const tone = new BiquadFilterNode(sound, { type: "bandpass", frequency: 1600 + 110 * at, Q: 1.2 });
   noise.connect(tone).connect(new GainNode(sound, { gain: 0.9 })).connect(sound.destination);
   noise.start(start);
 }
@@ -121,7 +120,7 @@ function slide() {
   stop = to;
 }
 
-// Everything the reader chose, as one string: what to read about, whether to use the new model, and the length.
+// Everything the reader chose, as one string: what to read about, whether to use the new model, and how long the PDF can be.
 const choice = () => JSON.stringify({
   text: $("subject").value.trim().replace(/\s+/g, " "), model: $("new-model").checked ? "yes" : "no",
   pages: PAGES[$("pages").value],
@@ -130,7 +129,7 @@ const choose = (value) => {
   const { text, model, pages } = JSON.parse(value);
   $("subject").value = text;
   $("new-model").checked = model === "yes";
-  $("pages").value = PAGES.indexOf(PAGES.includes(pages) ? pages : "1");
+  $("pages").value = PAGES.includes(pages) ? PAGES.indexOf(pages) : PAGES.length - 1;
   stop = Number($("pages").value);
   showPages();
 };
