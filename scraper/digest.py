@@ -79,11 +79,14 @@ def build_digest(root, folder, fetch, articles=None):
 
     used_file = data / "photos.json"
     used = _load(used_file) if used_file.exists() else []
-    found = photos.choose(fetch, len(chosen) + 1, used)
-    if found:  # the first is for the website
-        (Path(root) / "photo.jpg").write_bytes(found[0][1])
-        _save(used_file, list(dict.fromkeys(used + [address for address, _ in found])))
-    for article, (address, _) in zip(chosen, found[1:]):
+    front = photos.choose(fetch, 1, used)  # for the website
+    if front:
+        (Path(root) / "photo.jpg").write_bytes(front[0][1])
+    found = photos.famous(fetch, len(chosen), used)  # for the PDF
+    shown = [address for address, _ in front + found]
+    if shown:  # the latest go to the end, so that the oldest come round again first
+        _save(used_file, [address for address in used if address not in shown] + shown)
+    for article, (address, _) in zip(chosen, found):
         article["photo"] = address
     archive = Path(root) / "archive"
     (archive / "pictures").mkdir(parents=True, exist_ok=True)

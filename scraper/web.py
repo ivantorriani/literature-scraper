@@ -8,7 +8,8 @@ from collections import defaultdict
 from urllib.parse import urlsplit
 
 # Seconds to leave between two requests to the same site. arXiv asks for 3, and Phys.org refuses faster readers.
-PAUSE = {"export.arxiv.org": 3, "phys.org": 1, "techxplore.com": 1}
+PAUSE = {"export.arxiv.org": 3, "phys.org": 1, "techxplore.com": 1,
+         "commons.wikimedia.org": 1}
 _turns = defaultdict(lambda: threading.Semaphore(3))
 for _site in PAUSE:
     _turns[_site] = threading.Semaphore(1)

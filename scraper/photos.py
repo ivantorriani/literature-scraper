@@ -1,15 +1,20 @@
-"""Photographs from the golden age of Hollywood, from Wikimedia Commons, all in the public domain or CC0.
+"""Black and white photographs from Wikimedia Commons, all in the public domain or CC0.
 
-They come from its collection of stills from American films, which includes studio portraits and pictures of film sets."""
+The website's photo is from the golden age of Hollywood: Commons' collection of stills from American films, which includes
+studio portraits and pictures of film sets. The photos in the PDF are famous ones, listed by file name in famous.txt."""
 import io
 import json
+import random
 import re
 import sys
-from urllib.parse import urlencode
+from pathlib import Path
+from urllib.parse import quote, urlencode
 
 from PIL import Image
 
 API = "https://commons.wikimedia.org/w/api.php?"
+FILE = "https://commons.wikimedia.org/wiki/Special:FilePath/"
+FAMOUS = Path(__file__).with_name("famous.txt")
 SEARCH = ('deepcat:"Film stills of films of the United States" haslicense:unrestricted filemime:image/jpeg filew:>800 '
           "-trailer -screenshot -poster -documentary -convention -supporters -intro -lobby -Screenland -minstrel -blackface")
 GOLDEN_AGE = range(1920, 1961)
@@ -18,7 +23,7 @@ LONGEST_SIDE = 800  # pixels, about 155 per inch in the PDF
 
 
 def choose(fetch, count, used=()):
-    """Up to `count` different photos as [(address, jpeg)], new ones first. Fewer, or none, if Commons is down."""
+    """Up to `count` different Hollywood photos as [(address, jpeg)], new ones first. Fewer, or none, if Commons is down."""
     found = {}
     for _ in range(3):  # each search returns 50 at random
         try:
@@ -27,8 +32,26 @@ def choose(fetch, count, used=()):
             print(f"Photos: {type(error).__name__}: {error}", file=sys.stderr)
         if len(found.keys() - set(used)) >= count + 5:
             break
+    return _load_first(fetch, sorted(found, key=lambda address: address in used), count)
+
+
+def famous(fetch, count, used=()):
+    """Up to `count` famous photographs as [(address, jpeg)].
+
+    Those never shown come first, in no particular order, and then those shown longest ago. `used` is in the order shown."""
+    addresses = [f"{FILE}{quote(name)}?width={WIDTH}" for name in names()]
+    random.shuffle(addresses)
+    shown = {address: place for place, address in enumerate(used)}
+    return _load_first(fetch, sorted(addresses, key=lambda address: shown.get(address, -1)), count)
+
+
+def names():
+    return [line for line in FAMOUS.read_text().splitlines() if line and not line.startswith("#")]
+
+
+def _load_first(fetch, addresses, count):
     chosen = []
-    for address in sorted(found, key=lambda address: address in used):
+    for address in addresses:
         if len(chosen) == count:
             break
         photo = load(fetch, address)

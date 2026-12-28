@@ -13,3 +13,9 @@ The look
 - Pressing it while it is green shows the time left
 - The new model stays on, as it was when its button went. It is "new_model" in site/data/request.json
 - Tried and dropped: a metal slider that clicked, plastic keys and an indicator lamp
+
+The photos in the PDF
+- They are now very famous black and white photographs, such as Migrant Mother and Lunch atop a Skyscraper, instead of Hollywood ones. The website's photo is still Hollywood
+- There are 56, listed in scraper/famous.txt. To add one, add its Wikimedia Commons file name on a new line
+- A photo only comes back once all the others have been shown
+- They must be in the public domain or CC0, so famous ones still under copyright are left out

@@ -3,6 +3,7 @@ import io
 import json
 import tempfile
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
 from PIL import Image
@@ -68,8 +69,13 @@ def commons(url, pool=60):
             {"title": f"File:Star number {n} in 1941.jpg", "imageinfo": [
                 {"thumburl": f"https://upload.wikimedia.org/{n}.jpg", "width": 1500, "height": 1000, "extmetadata": []}]}
             for n in range(pool)]}}).encode()
+    if "Special:FilePath" in url:  # a famous photo: a little taller, so it is never the size of a Hollywood one
+        name = unquote(url.split("Special:FilePath/")[1].split("?")[0])
+        width, height = 400 + photos.names().index(name), 301
+    else:
+        width, height = 400 + int(url.split("/")[-1][:-4]), 300
     file = io.BytesIO()
-    Image.new("RGB", (400 + int(url.split("/")[-1][:-4]), 300), "red").save(file, "JPEG")
+    Image.new("RGB", (width, height), "red").save(file, "JPEG")
     return file.getvalue()
 
 
@@ -152,7 +158,7 @@ def test_every_article_has_its_own_photo_page_before_it(site):
 def test_photos_are_black_and_white_and_not_cropped(site):
     make_digest(site, fetch, fake_model)
     [first, *_] = [image.image for p in pdf(site).pages for image in p.images]
-    assert first.mode == "L" and first.size[1] == 300 and first.size[0] >= 400
+    assert first.mode == "L" and first.size[1] == 301 and first.size[0] >= 400
 
 
 def test_photos_are_new_every_day_on_the_website_too(site):
@@ -162,6 +168,25 @@ def test_photos_are_new_every_day_on_the_website_too(site):
     make_digest(site, fetch, fake_model)
     tuesday = set(photo_sizes(pdf(site, "2026-12-23")))
     assert not monday & tuesday and front not in monday and Image.open(site / "photo.jpg").size not in {front} | tuesday
+
+
+def test_famous_photos_not_yet_shown_come_first_then_those_shown_longest_ago(monkeypatch, tmp_path):
+    (tmp_path / "famous.txt").write_text("# a note\nOne.jpg\nTwo two.jpg\nThree.jpg\n")
+    monkeypatch.setattr(photos, "FAMOUS", tmp_path / "famous.txt")
+
+    def picked(count, used):
+        return [unquote(address.split("FilePath/")[1].split("?")[0]) for address, _ in photos.famous(commons, count, used)]
+    every = [address for address, _ in photos.famous(commons, 3)]
+    two = next(address for address in every if "Two" in address)
+    assert sorted(picked(3, [])) == ["One.jpg", "Three.jpg", "Two two.jpg"]
+    assert picked(3, [two])[-1] == "Two two.jpg"
+    assert picked(1, [every[0], every[1], every[2]]) == picked(3, every)[:1]
+    assert picked(3, every) == [unquote(a.split("FilePath/")[1].split("?")[0]) for a in every]
+
+
+def test_every_famous_photo_is_listed_once():
+    assert len(photos.names()) == len(set(photos.names())) >= 50
+    assert all(name.lower().endswith((".jpg", ".jpeg", ".png", ".tif", ".tiff")) for name in photos.names())
 
 
 def test_photos_are_only_from_the_golden_age_of_hollywood():
