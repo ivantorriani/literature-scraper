@@ -86,6 +86,27 @@ def test_our_model_is_used_for_papers_when_it_is_asked_for_and_its_labels_are_dr
     assert "Write only the summary" in prompts[0]            # it was given the instructions it was trained with
 
 
+def test_a_longer_write_up_is_asked_for_and_given_more_of_the_article(ollama):
+    text = " ".join(f"word{n}" for n in range(3000))
+    asked = {}
+    for pages in models.LENGTHS:
+        prompts = ollama(GOOD)
+        models.write_up("paper", text, [], pages=pages)
+        asked[pages] = prompts[-1]
+        assert "{} to {} words in {}. Say how".format(*models.LENGTHS[pages]["specifics"]) in asked[pages]
+    assert "word499" in asked[1] and "word500" not in asked[1]
+    assert "word2999" in asked[2] and "word2999" in asked[3]
+
+
+def test_a_short_article_gets_a_shorter_write_up_than_was_chosen(ollama):
+    def asked(words, pages):
+        prompts = ollama(GOOD)
+        models.write_up("blog", "word " * words, [], pages=pages)
+        return next(p for p, parts in models.LENGTHS.items() if "{} to {} words in {}. Say how".format(*parts["specifics"]) in prompts[-1])
+    assert [asked(words, 3) for words in (100, 1200, 1500, 2000, 5000)] == [1, 1, 1.5, 2, 3]
+    assert asked(100, 0.5) == 0.5 and asked(5000, 1) == 1
+
+
 def test_our_model_is_left_alone_unless_it_is_asked_for(ollama):
     prompts = ollama(GOOD)
     models.write_up("paper", "The opening words.", [])

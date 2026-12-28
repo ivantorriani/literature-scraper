@@ -6,6 +6,7 @@ on:
     inputs:
       text: { description: "What to read about, in your own words. Leave empty for the usual topics", required: false, default: "" }
       new_model: { description: "yes to write up papers with our own model", required: false, default: "no" }
+      pages: { description: "How long each write-up should be, in pages: from 0.5 to 3 in steps of 0.5", required: false, default: "1" }
       tag: { description: "Leave empty", required: false }
 permissions: { contents: read }
 jobs:
@@ -16,8 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
-      - run: python3 -m scraper.request site "$TEXT" "$NEW_MODEL"
-        env: { TEXT: "${{ inputs.text }}", NEW_MODEL: "${{ inputs.new_model }}" }
+      - run: python3 -m scraper.request site "$TEXT" "$NEW_MODEL" "$PAGES"
+        env: { TEXT: "${{ inputs.text }}", NEW_MODEL: "${{ inputs.new_model }}", PAGES: "${{ inputs.pages }}" }
       - run: ./.github/save.sh "Request"
   publish:
     needs: save

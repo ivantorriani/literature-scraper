@@ -1,7 +1,11 @@
-"""What the website saves: what the reader typed, and which model writes up the papers."""
+"""What the website saves: what the reader typed, which model writes up the papers, and how long the write-ups are."""
+import json
+import re
+from pathlib import Path
+
 import pytest
 
-from scraper import request
+from scraper import models, request
 
 
 @pytest.fixture
@@ -31,3 +35,21 @@ def test_the_reader_can_turn_the_new_model_on_and_off_again(site):
     assert request.uses_new_model(site) is True and request.read(site) == "space"
     request.save(site, "space", "no")
     assert request.uses_new_model(site) is False
+
+
+def test_each_write_up_is_one_page_until_the_reader_slides_the_length(site):
+    assert request.pages(site) == 1                     # nothing saved yet
+    (site / "data" / "request.json").write_text('{"text": "space", "new_model": true}')
+    assert request.pages(site) == 1                     # saved before there was a slider
+    request.save(site, "space", "yes", "3")
+    assert request.pages(site) == 3 and request.uses_new_model(site) is True
+    request.save(site, "space", "yes", "0.5")
+    assert request.pages(site) == 0.5
+    request.save(site, "space", "yes", "500")
+    assert request.pages(site) == 1
+
+
+def test_the_website_and_the_models_know_the_same_lengths():
+    page = (Path(__file__).parent.parent / "site" / "app.js").read_text()
+    assert json.loads(re.search(r"const PAGES = (\[.*?\]);", page).group(1)) == request.PAGES
+    assert [float(pages) for pages in request.PAGES] == list(models.LENGTHS)

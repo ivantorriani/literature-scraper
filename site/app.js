@@ -50,11 +50,11 @@ function askForKey() {
 // The job is remembered in this browser, so a reloaded or reopened page can pick it up again.
 async function runJob(chosen) {
   const job = { chosen, tag: crypto.randomUUID(), started: Date.now() };
-  const { text, model } = JSON.parse(chosen);
+  const { text, model, pages } = JSON.parse(chosen);
   await github("/actions/workflows/request.yml/dispatches", {
     method: "POST",
     keepalive: true, // finishes even if the page is being closed
-    body: JSON.stringify({ ref: "main", inputs: { text, new_model: model, tag: job.tag } }),
+    body: JSON.stringify({ ref: "main", inputs: { text, new_model: model, pages, tag: job.tag } }),
   });
   localStorage.setItem(JOB, JSON.stringify(job));
   return followJob(job);
@@ -86,11 +86,54 @@ async function jobEnd(job) {
   }
 }
 
-// Everything the reader chose, as one string: what to read about, then whether to use the new model.
+// How long each write-up can be, in pages: the stops of the slider, from left to right. The same as in scraper/request.py.
+const PAGES = ["0.5", "1", "1.5", "2", "2.5", "3"];
+const showPages = () => {
+  const pages = PAGES[$("pages").value];
+  const words = `${pages > 1 ? "up to " : ""}${pages === "0.5" ? "½" : pages} ${pages > 1 ? "pages" : "page"} per article`;
+  $("pages-words").textContent = words;
+  $("pages").setAttribute("aria-valuetext", words);
+};
+
+// The knob clicks at every stop it passes, and phones that can also give a small buzz. The sound is made here:
+// a very short burst of noise, a little higher towards the long end.
+let sound;
+let stop = 0;
+function click(at, later) {
+  const start = sound.currentTime + later;
+  const noise = sound.createBufferSource();
+  noise.buffer = sound.createBuffer(1, sound.sampleRate * 0.03, sound.sampleRate);
+  noise.buffer.getChannelData(0).forEach((_, i, wave) => { wave[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sound.sampleRate * 0.003)); });
+  const tone = new BiquadFilterNode(sound, { type: "bandpass", frequency: 1600 + 180 * at, Q: 1.2 });
+  noise.connect(tone).connect(new GainNode(sound, { gain: 0.9 })).connect(sound.destination);
+  noise.start(start);
+}
+function slide() {
+  showPages();
+  const to = Number($("pages").value);
+  const way = Math.sign(to - stop);
+  try {
+    sound ??= new AudioContext();
+    sound.resume();
+    for (let at = stop + way, n = 0; way && n < Math.abs(to - stop); at += way, n++) click(at, n * 0.035);
+  } catch {} // the slider works without sound
+  if (way) navigator.vibrate?.(Array(Math.abs(to - stop) * 2 - 1).fill(12));
+  stop = to;
+}
+
+// Everything the reader chose, as one string: what to read about, whether to use the new model, and the length.
 const choice = () => JSON.stringify({
   text: $("subject").value.trim().replace(/\s+/g, " "), model: $("new-model").checked ? "yes" : "no",
+  pages: PAGES[$("pages").value],
 });
-const choose = (value) => { const { text, model } = JSON.parse(value); $("subject").value = text; $("new-model").checked = model === "yes"; };
+const choose = (value) => {
+  const { text, model, pages } = JSON.parse(value);
+  $("subject").value = text;
+  $("new-model").checked = model === "yes";
+  $("pages").value = PAGES.indexOf(PAGES.includes(pages) ? pages : "1");
+  stop = Number($("pages").value);
+  showPages();
+};
 let saved = "";
 let saving = null;
 
@@ -103,6 +146,8 @@ async function changed() {
 
 $("subject").addEventListener("change", changed);
 $("new-model").addEventListener("change", changed);
+$("pages").addEventListener("input", slide);
+$("pages").addEventListener("change", changed); // when it is let go
 
 // Closing the page saves what is still being typed.
 addEventListener("pagehide", () => {
@@ -217,7 +262,7 @@ $("photo").addEventListener("error", () => { $("photo").style.visibility = "hidd
 
 try {
   const [request, digest] = await Promise.all(["request", "digest"].map((name) => publicFile(`data/${name}.json`)));
-  choose(JSON.stringify({ text: request?.text ?? "", model: request?.new_model ? "yes" : "no" }));
+  choose(JSON.stringify({ text: request?.text ?? "", model: request?.new_model ? "yes" : "no", pages: request?.pages }));
   $("request").hidden = false;
   saved = choice();
   $("note").textContent = [

@@ -24,5 +24,9 @@ One article explained for a reader with no background in the subject, in three p
 _Avoid_: Summary, except for the technical draft it is made from
 
 **Request**:
-What I typed on the website, in my own words. It is used every morning until I change it.
+What I chose on the website: what to read about, in my own words, the model and the Length. It is used every morning until I change it.
 _Avoid_: Prompt, search
+
+**Length**:
+How many printed pages each Write-up takes, about, without its photo page. From 0.5 to 3.
+_Avoid_: Size, word count

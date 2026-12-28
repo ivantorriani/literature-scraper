@@ -8,7 +8,7 @@ import pytest
 from PIL import Image
 from pypdf import PdfReader
 
-from scraper import photos
+from scraper import models, photos
 from scraper.digest import build_digest, write_up_article
 
 TODAY = "2026-12-22"
@@ -122,6 +122,15 @@ def test_each_write_up_takes_two_pages_at_most_and_ends_on_a_full_sentence(site,
     make_digest(site, fetch, model)
     assert 2 <= len(pdf(site).pages) <= 3  # the first is the photo page
     assert text(pdf(site)).strip().endswith(".")
+
+
+def test_a_write_up_keeps_to_the_length_that_was_chosen(site, tmp_path):
+    def words(pages):
+        write_up_article(site, fetch, long_model, "id1", tmp_path, pages)
+        parts = json.loads((tmp_path / "id1.json").read_text())
+        return sum(len(paragraph.split()) for paragraphs in parts.values() for paragraph in paragraphs)
+    lengths = [words(pages) for pages in models.LENGTHS]
+    assert lengths == sorted(set(lengths)) and lengths[0] <= 300
 
 
 def test_every_article_has_its_own_photo_page_before_it(site):
