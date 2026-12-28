@@ -1,4 +1,5 @@
 """Checks what is kept of the models' answers, with Ollama replaced."""
+import io
 import json
 
 import pytest
@@ -18,17 +19,21 @@ OURS = """# Goal
 People wait too long for a door.
 
 # Context
-- Waiting was slow and nobody had fixed it. [stated: "queues were slow"]
-- Earlier work only measured one door. [inferred]
+Waiting was slow and nobody had fixed it. [stated: "queues were slow"]
+
+Earlier work only measured one door. [inferred]
 
 # Summary
 They built a queue with two doors.
 
 It ran 2.5 times faster on 1,000 tests.
 
+A shop could copy the two doors. [inferred]
+
 # Conclusion
-- Two doors beat one. [stated: "two doors were faster"]
-- It has only been tried indoors. [not stated]"""
+Two doors beat one. [stated: “two doors were faster”]
+
+It has only been tried indoors. [not stated]"""
 
 
 @pytest.fixture
@@ -91,3 +96,22 @@ def test_a_blog_post_never_goes_to_our_model(ollama):
     prompts = ollama(GOOD)
     models.write_up("blog", "The opening words.", [], summarizer=True)
     assert "queue with two doors" not in prompts[-1]
+
+
+def test_the_usual_model_is_used_when_ours_fails(ollama, monkeypatch):
+    prompts = ollama(GOOD)
+    def broken(text):
+        raise OSError("the download failed")
+    monkeypatch.setattr(models, "_our_draft", broken)
+    models.write_up("paper", "The opening words.", [], summarizer=True)
+    assert "It ran 2.5 times faster on 1000 tests." in prompts[-1]
+
+
+def test_our_model_is_not_installed_from_a_damaged_download(monkeypatch):
+    class Answer(io.BytesIO):
+        pass
+    monkeypatch.setattr(models.urllib.request, "urlopen", lambda url, timeout: Answer(
+        b'{"models": [{"name": "qwen3.5:4b"}]}' if url.endswith("/tags") else b"half of it"))
+    monkeypatch.setattr(models.subprocess, "run", lambda *a, **k: pytest.fail("a damaged model was installed"))
+    with pytest.raises(RuntimeError, match="did not download correctly"):
+        models._install_ours()

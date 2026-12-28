@@ -4,9 +4,11 @@ A specialist model drafts an accurate summary, one for papers and one for blog p
 rewrites the draft for someone who is new to the subject.
 Ollama must be installed. Most models are 7 to 9 GB, and each is downloaded the first time it is used.
 """
+import hashlib
 import json
 import re
 import subprocess
+import tempfile
 import time
 import urllib.request
 from functools import lru_cache
@@ -20,12 +22,17 @@ MODELS = {
     "blog": "hf.co/mradermacher/gemma-4-12B-it-faithful-i1-GGUF:i1-Q4_K_M",
     # Alibaba's Qwen3.5 9B (Apache 2.0).
     "writer": "qwen3.5:9b",
-    # Our own: Qwen3-4B tuned on eLife papers to summarize them plainly and label every claim.
-    # Used for papers instead of "paper" when the reader asks for it on the site.
-    "summarizer": "hf.co/1torriani/paper-summarizer-qwen3-4b-GGUF:Q4_K_M",
+    # Our own, version 2: Qwen3-4B tuned on 515 papers from 39 subjects to summarize them plainly and label every claim.
+    # Used for papers instead of "paper" when the reader asks for it on the site. See OURS.
+    "summarizer": "paper-summarizer-v2",
     # Reads what the reader typed. Alibaba's Qwen3.5 4B (Apache 2.0), a 3.4 GB download.
     "reader": "qwen3.5:4b",
 }
+# Our own model is not in Ollama's library, so it is attached to a release on GitHub. A release only takes files
+# up to 2 GB, so it is in two halves.
+OURS = "https://github.com/ivantorriani/literature-scraper/releases/download/paper-summarizer-v2/"
+OURS_FILES = ["paper-summarizer-v2.gguf.1", "paper-summarizer-v2.gguf.2"]
+OURS_SHA256 = "4e0dc53622d245d5cd0ba0e6cfbefefc885d2fa5697d1ff01343918c90924894"
 CONTEXT = 16384  # tokens the model can hold, including its answer
 MOST_WORDS = 8000  # longer articles are shortened to fit
 
@@ -33,9 +40,9 @@ MOST_WORDS = 8000  # longer articles are shortened to fit
 PAPER_PROMPT = Path(__file__).with_name("paper_prompt.txt")
 
 # Our own model's instructions, the ones it was trained with. It answers under four headings and
-# ends each Context and Conclusion bullet with [stated: "..."], [inferred] or [not stated].
+# ends most paragraphs with [stated: "..."], [inferred] or [not stated].
 SUMMARIZER_PROMPT = Path(__file__).with_name("summarizer_prompt.txt")
-LABEL = re.compile(r'\s*\[(?:stated:\s*"[^"]*"|inferred|not stated)\]')
+LABEL = re.compile(r"""\s*\[(?:stated:\s*["“].*?["”]|inferred|not stated)\]""", re.I | re.S)
 BLOG_PROMPT = """Summarize the article below in 400 to 600 words, using only what the article says.
 Write in your own words, as plain connected paragraphs, for someone who has not read it.
 Start with the main point. Do not use headings, lists or quotes, and do not mention "the article".
@@ -110,7 +117,10 @@ def _draft(kind, text, summarizer=False):
     if kind == "blog":
         return _paragraphs(_ask("blog", BLOG_PROMPT + text, think=False)), []
     if summarizer:
-        return _our_draft(text)
+        try:
+            return _our_draft(text)
+        except Exception as error:  # better the usual model than no article
+            print(f"  our own model failed, so the usual one is used: {type(error).__name__}: {error}", flush=True)
     # The model fills in a long form. Its summary and the background come near the start, so stop it soon after.
     # Starting the form for it, after an empty <think> block, keeps it from spending time thinking out loud.
     start = '{"article_classification": "SCIENTIFIC_TEXT", "reason": null, "summary": {"title": "'
@@ -131,7 +141,8 @@ def _our_draft(text):
     Summary and Conclusion are the work itself. The claim labels are dropped: the writer that comes next
     puts everything in its own words, so a label on a sentence it rewrites would no longer be true.
     """
-    answer = _ask("summarizer", SUMMARIZER_PROMPT.read_text().replace("{paper}", text), think=False)
+    prompt = SUMMARIZER_PROMPT.read_text().replace("{paper}", text)
+    answer = _ask("summarizer", f"<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n", raw=True)
     found = {}
     for piece in re.split(r"^#+\s*", answer, flags=re.M)[1:]:
         heading, _, body = piece.partition("\n")
@@ -160,9 +171,31 @@ def _download(kind):
                 subprocess.Popen(["ollama", "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             time.sleep(1)
     print(f"  getting {MODELS[kind]}", flush=True)
+    if kind == "summarizer":
+        return _install_ours()
     answer = _post("pull", {"model": MODELS[kind], "stream": False}, timeout=1800)
     if answer.get("status") != "success":
         raise RuntimeError(f"the model could not be downloaded: {answer}")
+
+
+def _install_ours():
+    """Put the halves of our own model together and add it to Ollama, unless it is already there."""
+    with urllib.request.urlopen(f"{OLLAMA}/tags", timeout=30) as response:
+        if any(model["name"].split(":")[0] == MODELS["summarizer"] for model in json.load(response)["models"]):
+            return
+    with tempfile.TemporaryDirectory() as folder:
+        file, digest = Path(folder) / "model.gguf", hashlib.sha256()
+        with file.open("wb") as whole:
+            for name in OURS_FILES:
+                with urllib.request.urlopen(OURS + name, timeout=120) as half:
+                    while piece := half.read(1 << 20):
+                        whole.write(piece)
+                        digest.update(piece)
+        if digest.hexdigest() != OURS_SHA256:
+            raise RuntimeError("our own model did not download correctly")
+        (Path(folder) / "Modelfile").write_text(f"FROM {file}\n")
+        subprocess.run(["ollama", "create", MODELS["summarizer"], "-f", f"{folder}/Modelfile"], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def _post(path, body, timeout):

@@ -18,6 +18,12 @@ Finding sources at night
 Photos
 - Now from the golden age of Hollywood, 1920 to 1960: film stills and studio portraits from Wikimedia Commons, all public domain or CC0
 
+The new model
+- A small button by Generate, "Use the new model", turns our own model on or off. It stays that way until I change it
+- It is version 2 of the paper summarizer: Qwen3-4B trained on 515 papers from 39 subjects. It drafts the research papers. Blog posts and the final rewrite use the same models as before
+- Ollama no longer takes a trained part on its own, so it was merged with Qwen3-4B into one 2.5 GB file. That is attached to a GitHub release, in two halves because of the size limit
+- If it fails on an article, the usual model writes that one
+
 Still to check
 - The first real morning run with a typed subject
 - Narrow subjects can have only a few articles, and some that are only loosely related still get in

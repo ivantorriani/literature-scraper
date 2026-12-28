@@ -25,11 +25,12 @@
   <section id="request" hidden>
     <h1 id="question">What do you want to read about?</h1>
     <input id="subject" type="text" maxlength="300" autocomplete="off" enterkeyhint="done" aria-labelledby="question">
-    <label id="model-choice" hidden>
-      <input id="new-model" type="checkbox">
-      Write up papers with the new model
-    </label>
-    <div class="buttons"><button id="generate" type="button">Generate</button></div>
+    <div class="buttons">
+      <button id="generate" type="button">Generate</button>
+      <label id="model-choice" title="Research papers are summarized by our own model, version 2, instead of the usual one">
+        <input id="new-model" type="checkbox"> Use the new model
+      </label>
+    </div>
   </section>
 </main>
 <dialog id="key-dialog">

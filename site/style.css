@@ -19,11 +19,15 @@ figcaption { position: absolute; top: 100%; left: 0; margin-top: .35rem; font: 1
   border-radius: 0; background: none; color: #000; font: inherit; font-size: 1.25rem; text-align: center;
 }
 #subject:focus { outline: none; border-bottom-color: #06f; }
+/* A small button that stays black, with a check mark, while it is on. The checkbox inside it is only for the keyboard and screen readers. */
 #model-choice {
-  display: flex; align-items: center; justify-content: center; gap: .55rem;
-  margin-top: 1.5rem; cursor: pointer;
+  position: relative; align-self: center; margin-top: 1.5rem; padding: .4rem .8rem; border: 2px solid #000;
+  background: #fff; color: #000; font-size: .9rem; cursor: pointer;
 }
-#model-choice input { width: 1.1rem; height: 1.1rem; accent-color: #000; cursor: pointer; }
+#model-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#model-choice:has(:checked) { background: #000; color: #fff; }
+#model-choice:has(:checked)::before { content: "✓ "; }
+#model-choice:has(:focus-visible) { outline: 2px solid #06f; outline-offset: 2px; }
 #generate { margin-top: 1.5rem; }
 #clock-dialog { min-width: 16rem; padding: .5rem; text-align: center; }
 #clock-dialog form { text-align: right; }
