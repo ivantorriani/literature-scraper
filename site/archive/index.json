@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-29",
+  "file": "2026-12-29.pdf",
+  "articles": [
+   {
+    "title": "Build a Core ML Object Detection App for macOS with RF-DETR",
+    "about": "The team created a simple app called PCB Inspector that runs directly on a standard Mac computer.",
+    "picture": "pictures/e69d04b12e6b.jpg",
+    "start": 1
+   },
+   {
+    "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
+    "about": "The team built a system that writes a simple code program to draw an image, then makes a small, planned change to the code to create a second version with a specific flaw.",
+    "picture": "pictures/0b6fef543d46.jpg",
+    "start": 3
+   },
+   {
+    "title": "AI-Personalized Yoga: Health Tech's Next Frontier",
+    "about": "The authors found that existing AI tools cannot yet handle the complex nature of yoga practice.",
+    "picture": null,
+    "start": 5
+   },
+   {
+    "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+    "about": "The team used artificial intelligence to redesign two key car parts: a crash can that crumples during accidents and a front panel that guides air over the vehicle.",
+    "picture": "pictures/b0c1dfa64310.jpg",
+    "start": 7
+   },
+   {
+    "title": "How much water and electricity does AI use?",
+    "about": "The amount of water and power needed to answer an AI question depends heavily on the type of question asked.",
+    "picture": null,
+    "start": 9
+   }
+  ]
+ },
+ {
   "date": "2026-12-28",
   "file": "2026-12-28.pdf",
   "articles": [

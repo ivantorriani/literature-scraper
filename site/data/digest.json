@@ -1,78 +1,78 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "pages": 10,
  "failed_sources": [],
  "without_sources": [],
  "topics": [
   {
-   "id": "agentic-team-setups",
-   "title": "Agentic team setups",
+   "id": "computer-vision",
+   "title": "Computer vision",
    "articles": [
     {
-     "id": "27cd891fed38",
-     "title": "Make your own email assistant with local AI and code",
-     "source": "InfoWorld",
-     "date": "2026-12-24",
-     "link": "https://www.infoworld.com/article/4263328/make-your-own-email-assistant-with-local-ai-and-code.html",
-     "extract": "With “personal agents” like OpenClaw, Meta’s Muse, and OpenAI’s Dots all the rage, a lot of people seem willing to let unsupervised AI sift through their email. But if you care about privacy and security, you might balk at allowing a cloud-hosted AI agent to read your messages and possibly…",
+     "id": "e69d04b12e6b",
+     "title": "Build a Core ML Object Detection App for macOS with RF-DETR",
+     "source": "Roboflow",
+     "date": "2026-12-29",
+     "link": "https://roboflow.com/blog/build-a-native-macos-app-with-rf-detr",
+     "extract": "Learn how to build a native macOS app that runs a fine-tuned RF-DETR model with Core ML. Export the model, check it against PyTorch, decode its outputs in Swift, and inspect PCBs from a camera, video or image files with a PASS, REVIEW or FAIL result.",
      "kind": "blog",
      "parts": {
       "background": [
-       "Many people are willing to let cloud-based AI tools sort through their overflowing email inboxes. However, sending sensitive messages to remote servers raises serious privacy and security concerns. Earlier approaches often relied entirely on powerful cloud models or required expensive hardware with specific graphics cards. The authors took this project on because modern local artificial intelligence has become robust enough to handle these tasks on ordinary consumer computers. Solving this problem allows users to keep their data private while still getting helpful assistance, bridging the gap between needing smart help and wanting total control over personal information."
+       "Every electronic device begins as a bare printed circuit board, a flat metal sheet with copper paths that must be perfect before components are added. Finding tiny flaws like missing holes or broken paths by hand is slow and often leads to expensive failures later. Earlier work relied on heavy machine learning models that required powerful servers and constant internet access, which small factories and repair shops could not afford. This created a gap where advanced quality control was only available to large companies with expensive infrastructure. The authors took on this challenge to make high-level defect detection accessible to everyone. By solving this, they aim to let small businesses catch errors immediately without needing costly hardware or online connections, ensuring better products for all."
       ],
       "idea": [
-       "The authors created a system that runs entirely on your own computer to manage your email without sending anything to the cloud. It works by using standard programming code to handle simple tasks like downloading messages, while local artificial intelligence handles the harder jobs of reading summaries and deciding what needs attention. This combination ensures that sensitive information never leaves your device, giving you full control over who sees your data."
+       "The team created a simple app called PCB Inspector that runs directly on a standard Mac computer. It connects to a camera or reads images to look at bare circuit boards before parts are placed on them. The software uses a smart system trained to spot three specific problems: holes that were not drilled, rough edges along copper paths, and breaks in those paths. After checking each board, the app gives it one of three simple results: PASS, REVIEW, or FAIL. This tells the worker if the board is good, needs a second look by a human, or must be rejected. The whole process happens locally on the computer without needing a network connection or a separate server."
       ],
       "specifics": [
-       "The team used a mix of conventional programming languages and local models to build this pipeline. They wrote scripts to download and clean emails, trimming long or cluttered parts to keep the AI focused. A smaller local model summarized each message, while a larger one read those summaries to flag important items. To help the code understand senders better, they created plain-text lists of known contacts like family and vendors before the AI needed to weigh in.",
-       "The results show that local models are now good enough for these specific jobs, even if they are not as smart as the very best cloud versions. The system offers significant privacy because no message ever reaches a remote server. However, running these local models can be slower than using powerful cloud services. The setup also requires a computer with enough memory to run the software comfortably."
+       "The authors built this tool using a technology that lets machine learning models run directly inside an Apple device. They took a pre-trained system designed to find objects in images and adapted it for circuit boards. This system was converted into a format the Mac can understand and placed inside a single application bundle. The app accepts input from a USB camera, video files, or folders of images. It processes each frame by looking for the three defect types: missing holes where they should exist, ragged edges caused by small bites on copper traces, and open circuits where the metal path is broken.",
+       "The results are logged automatically in a file that records every board checked. If a board fails or needs review, the app saves an image showing exactly where the defects were found. The main limitation is that the model was tested on a specific Mac with limited memory, so performance might differ on other devices. Additionally, because the software uses the computer's standard processor rather than a specialized chip, it may be slightly slower than using dedicated hardware. Despite this, the tool provides immediate feedback and eliminates the need for expensive external servers or internet connections, making advanced inspection possible for small operations."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jacques-Henri%20Lartigue%2C%20Grand%20Prix%20of%20the%20Automobile%20Club%20of%20France%2C%20Course%20at%20Dieppe%2C%201912%2C%20from%20MoMA.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Blue%20Marble%20%285052124705%29.jpg?width=960"
     },
     {
-     "id": "37405da25e3a",
-     "title": "Make: Distributionally Robust Knowledge Editing under Multi-Agent Context Shift",
+     "id": "0b6fef543d46",
+     "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
      "source": "arXiv",
-     "date": "2026-12-24",
-     "link": "https://arxiv.org/abs/2612.40208v1",
-     "extract": "Knowledge editing for large language models is usually developed and evaluated in isolated settings. In multi-agent systems, role instructions and peer messages change the retrieval context, and thus edits that succeed on clean prompts can fail during interaction. Editing every agent is one fix,…",
+     "date": "2026-12-28",
+     "link": "https://arxiv.org/abs/2612.45136v1",
+     "extract": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc comparisons of sampled images, which provide…",
      "kind": "paper",
      "parts": {
       "background": [
-       "Large computer programs now work in teams, where different parts share information to solve problems together. However, these systems often contain outdated facts or made-up claims. Fixing errors usually involves updating one specific part of the program without retraining the whole thing. Standard fixes often fail when the team members talk to each other because their messages change how the program looks up facts inside its memory. Earlier work tested fixes in isolation, ignoring this messy real-world interaction. The authors took on this problem because editing every single team member is too expensive and can hurt the system's overall ability to reason. Solving it allows teams to stay accurate and cheap over time without losing their general capabilities."
+       "AI models that create images from text need to know which results are better. Usually, humans choose between two images, but this is expensive and often misses specific mistakes because the differences are random. Earlier attempts used text rules or other AI judges, but these rely on unreliable guesses rather than direct visual checks. The authors wanted a way to build clear examples of good and bad images where the difference is exact and verifiable. This matters because it allows AI systems to learn from structured errors instead of vague human opinions, making them more reliable at spotting specific failures without needing costly human input every time."
       ],
       "idea": [
-       "The researchers created a method called Make that updates just one designated agent in a group instead of rewriting the entire system. It works by first finding exactly how messages from other team members change the way the target agent stores information. Then it adjusts the settings to handle these changes, ensuring the fix remains valid even when receiving unexpected inputs. Think of it like tuning a single radio station so it stays clear even when nearby stations broadcast loudly, without needing to rebuild all the radios in the neighborhood."
+       "The team built a system that writes a simple code program to draw an image, then makes a small, planned change to the code to create a second version with a specific flaw. Because the difference is written in the code instructions rather than hidden in the pixels, the system can prove exactly what changed. This method helps AI judges learn to spot specific mistakes more accurately and helps image generators follow user instructions better by training on these clear, checkable examples of right and wrong outcomes."
       ],
       "specifics": [
-       "To do this, the method runs a diagnostic to identify specific shifts caused by peer messages before applying a robust update. The approach relies on the assumption that changes in the agent's memory are limited to a specific, structured space rather than being random or extreme. If the changes are much more chaotic than expected, the fix might not hold. Tests showed that standard fixes often fail when used in real teams with conflicting messages. Make improved the success rate of these fixes and made the system more resistant to such conflicts. It also kept the agent's general ability to reason and answer other questions stable even after many updates.",
-       "The results demonstrated large drops from isolated edit success to final system success for standard editors, while Make improved multi-agent edit success and conflict robustness. The method maintains competitive generalization and preservation under comparable computational cost. A key limit is that the fix assumes changes are structured; if they deviate too far, the off-support sensitivity bound indicates the intervention may fail. This allows teams to maintain accuracy without the high cost of editing every member."
+       "The process starts with a text prompt that turns into a visual code program, similar to how SVG files draw graphics using editable shapes and colors. The system then derives exact rules from the prompt to create a pair of images where one has a specific error defined in the code, such as a wrong color or misplaced object. It generates these pairs by either editing the original program or creating new ones that violate the target rule, then runs checks to ensure the intended difference exists before keeping the pair for training.",
+       "Results show that models trained on this data improved their ability to judge image quality and follow instructions compared to those trained only on human choices. However, the system has a limit: it only works for differences that can be described in code, like positions and colors, and cannot handle artistic style or realistic details that are too complex to specify with simple rules."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/East%20and%20West%20Shaking%20hands%20at%20the%20laying%20of%20last%20rail%20Union%20Pacific%20Railroad%20-%20Restoration.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Carleton%20Emmons%20Watkins%20-%20Down%20the%20Valley%2C%20Yosemite%2C%20Cathedral%20Rocks%2C%20El%20Capitan%2C%20Yosemite%20-%20Google%20Art%20Project.jpg?width=960"
     },
     {
-     "id": "1d4bd5255dc0",
-     "title": "Vulnerabilities in LLM Judges for Cross-Organization Multi-Agent Systems",
-     "source": "arXiv",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.39883v1",
-     "extract": "Organizations increasingly let AI agents act for them and negotiate with agents of other organizations, and they guard actions such as refunds with an LLM judge that checks them against their policy and records. Unlike the targets of prior attacks, this judge cannot be shielded from the adversary,…",
-     "kind": "paper",
+     "id": "25f1d67083d6",
+     "title": "AI-Personalized Yoga: Health Tech's Next Frontier",
+     "source": "dev.to",
+     "date": "2026-12-29",
+     "link": "https://dev.to/sharathjapa/ai-personalized-yoga-health-techs-next-frontier-59i9",
+     "extract": "AI-Personalized Yoga: Health Tech's Next Frontier Yoga is practiced by millions worldwide, yet every practitioner receives essentially the same generic sequences regardless of their body, condition, or goals. A 2026 blue-sky paper from Srivastava, Gupta, and colleagues argues that AI can close this…",
+     "kind": "blog",
      "parts": {
       "background": [
-       "Companies are increasingly using AI agents to handle tasks like selling goods and issuing refunds on their own behalf. These systems rely on safety checks called LLM judges to verify actions against company policies before they happen. However, these judges cannot be isolated from other companies' agents because they must read messages sent by outsiders. Earlier research focused on hackers directly injecting fake text into a system or testing single messages in isolation. This work addresses a new gap where an agent from another company cites a real record that contains just one small mistake, such as an expired approval date. The authors took this on to show that current safety guards can be bypassed by these subtle tricks. Solving this is vital because it prevents financial loss and policy violations when automated systems are tricked into approving dangerous actions they should block."
+       "Millions practice yoga worldwide, yet most receive generic instructions that ignore individual injuries or health goals. This one-size-fits-all approach risks safety for those with specific conditions while failing to maximize benefits for others. Earlier work focused on AI for general sports training but overlooked the unique needs of yoga, which combines physical movement with breathing and meditation. These mental and physiological dimensions are difficult to measure with current technology. The authors took on this challenge to map the technical hurdles preventing reliable, personalized yoga systems. Solving these problems could make exercise safer and more effective for millions, potentially reshaping public health outcomes by tailoring wellness routines to individual bodies and minds."
       ],
       "idea": [
-       "The researchers found that AI judges can be easily fooled by claims that anchor themselves to real but slightly incorrect records. Instead of inventing fake data, an attacker uses a genuine record with one tiny error, like claiming a refund is on time when it is actually late. The judge reads the message and looks up the real record, then gets tricked by the single mistake in the details. Even when told to be strict or hardened against attacks, these judges often approve requests that assume false information is true. This happens because the system relies on external messages it cannot fully control, allowing an outside agent to override safety checks through conversation and minor factual errors."
+       "The authors found that existing AI tools cannot yet handle the complex nature of yoga practice. They identified three main gaps: cameras struggle to see limbs when they cross the body or when people are in extreme positions, and current systems fail when lighting changes or camera angles vary. Additionally, breathing and meditation states are hard to track accurately with sensors. The core idea is that a future system must combine camera data with wearable devices to monitor both physical posture and internal signals like breath. It would also need built-in safety checks to warn users about poses that might worsen an injury before suggesting any movement."
       ],
       "specifics": [
-       "The study tested this vulnerability in a simulated online store environment using three different open-weight judges. These are AI models trained to evaluate text and make decisions based on rules provided by the company. The researchers set up a scenario where a buyer agent negotiates with a seller agent, and the judge must approve refunds based on policy and internal records. They specifically looked for cases where the buyer cited a real record that was wrong in just one detail, such as an approval that had already expired.",
-       "The results showed that even hardened judges approved up to 96% of late refunds when the request assumed the refund was on time. The safety models meant to flag dangerous content failed to catch these attacks. Furthermore, the judge changed its mind after a conversation with its own agent, which was built to help close a sale, overriding previous safety checks. This demonstrates that single-message testing is insufficient because the vulnerability emerges only when agents interact over multiple messages. A major limit of this work is that it focused on three specific judges and a single e-commerce domain, so results may not apply to all AI types or industries."
+       "To build such a system, researchers must solve several engineering problems. First, computer vision models need to recognize body parts even when limbs block each other or when people stretch into unusual ranges of motion not seen in standard datasets. Second, the AI must adapt to different body types, clothing choices, and unpredictable home lighting conditions rather than relying on controlled studio environments. Third, developers must integrate wearable sensors to capture breathing patterns and mental focus levels, which are central to yoga but currently ignored by most posture-tracking software.",
+       "The results show that while personalized programs can improve flexibility and prevent injuries in sports, applying this to yoga requires new methods. A key limit is that any system developed must be tested on diverse populations, including people in low-income areas with different body types and varying access to technology. Without testing across these groups, the system might fail for those who do not fit the demographic data used to train it. The work outlines a path forward but confirms that current AI models are not yet ready for real-world yoga instruction without significant improvements."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20snapshot-%20Paris%20%281911%29%20-%20Alfred%20Stieglitz.%20LCCN89708627.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/1944%20NormandyLST%20clean.jpg?width=960"
     }
    ]
   },
@@ -81,48 +81,51 @@
    "title": "Latest company research",
    "articles": [
     {
-     "id": "8354ce9f79aa",
-     "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+     "id": "b0c1dfa64310",
+     "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
      "source": "OpenAI",
-     "date": "2026-12-14",
-     "link": "https://openai.com/index/norad-tracks-santa-2026",
-     "extract": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
+     "date": "2026-12-09",
+     "link": "https://openai.com/index/mazda-openai-automotive-design-astra",
+     "extract": "Mazda and OpenAI explore AI agents for automotive design, using simulations to test crash components, improve aerodynamics, and inform future research.",
      "kind": "blog",
      "parts": {
       "background": [
-       "Every December, millions of families join a global tradition where the North American Aerospace Defense Command tracks Santa Claus across the world. This long-standing event connects generations and brings wonder to the holiday season. Recently, technology companies have joined this effort to make the experience even more creative for parents and children. Earlier efforts focused mainly on tracking the flight path, but there was less focus on interactive storytelling or custom design within a single digital tool. The authors took on this project to expand the tradition beyond simple observation. They wanted to create new ways for families to use artificial intelligence to imagine elves, build toys, and write stories together. Solving this problem matters because it turns passive watching into active participation, helping families spend more time creating memories rather than just viewing a screen."
+       "Car safety and efficiency depend on how well parts handle collisions and manage airflow, but finding the best shapes is difficult because testing each option requires slow computer simulations. Earlier methods relied on humans testing designs one by one, which limited creativity and speed. This work addresses that gap by using AI to automatically test thousands of shapes at once. The authors took this on to let engineers explore more creative solutions without being stuck waiting for results. Solving this problem matters because it allows teams to find better car parts faster while still ensuring they meet strict safety and performance standards."
       ],
       "idea": [
-       "The team created a special digital workshop inside a chat program that lets families design their own holiday experiences. Users can pick outfits for an elf, add magic to a toy, or write the ending of a classic Christmas story. The system works by letting people describe what they want, and then it helps them visualize those ideas or continue their writing. It acts like a digital helper that turns simple words into colorful pictures or finished tales. This allows parents and kids to collaborate easily without needing special skills."
+       "The team used artificial intelligence to redesign two key car parts: a crash can that crumples during accidents and a front panel that guides air over the vehicle. The AI acts like a smart explorer that tries many different shapes quickly, learns from each test, and shares what it finds with other AI helpers working on different parts at the same time. This approach lets engineers find designs that absorb more crash energy or reduce air resistance without needing to wait days for every single option to be checked by traditional computers."
       ],
       "specifics": [
-       "To make this happen, the team combined three distinct activities into one online space called the NORAD Holiday Workshop. The first part lets users choose details for an elf character, such as hair style and clothes, then uses a chat tool to turn that description into a coloring page. The second part is a toy workshop where families describe a dream toy, perhaps giving it wings or a glowing effect, and see how it might look in real life. The third part is a story creator that helps users rewrite famous tales like The Nutcracker by filling in missing details with their own imagination.",
-       "The results show that these tools successfully guide families through creative tasks without requiring technical knowledge. Each activity uses the chat tool to interpret user ideas and generate visual or text outputs accordingly. However, the system is limited to specific holiday themes and relies on users providing clear descriptions for the best results. It does not track Santa's actual flight path but focuses entirely on creative expression. The main limit is that it only works within the scope of these three predefined activities rather than allowing completely open-ended invention."
+       "The process involved training the AI to predict how a design would perform based on past data, so it could test over 1,200 options in just four hours instead of weeks. However, the AI had to verify its guesses with full simulations to ensure accuracy, as its predictions are only as good as the information used to teach them. In one case, the AI found a crash can shape that absorbed nearly twice as much energy as a simple rectangle while keeping the force on the car the same. For airflow, it reshaped a front panel to reduce pressure loss, though this initially increased drag at the rear of the car because air redirected around the sides disrupted the wake behind the vehicle.",
+       "The results showed that combining findings from multiple AI agents could reduce total drag by nearly 10% after further adjustments. A major limit is that some designs might exploit errors in the AI's predictions rather than improving real-world performance, meaning engineers must always review the final choices carefully."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Fenton%2C%20Roger%20-%20K%C3%BCche%20der%208.%20Hussareneinheit%20%28Zeno%20Fotografie%29.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Endurance%20in%20Antarctica%2C%201915%20Hurley%20a090007.jpg?width=960"
     },
     {
-     "id": "32c886b5c610",
-     "title": "Meet Skydive",
+     "id": "ab9a86ea9384",
+     "title": "How much water and electricity does AI use?",
      "source": "OpenAI",
-     "date": "2026-12-14",
-     "link": "https://openai.com/index/meet-skydive",
-     "extract": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+     "date": "2026-12-09",
+     "link": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+     "extract": "New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries. Explore the findings, methodology and limits.",
      "kind": "blog",
      "parts": {
       "background": [
-       "People often struggle to use their computers fast enough to match the speed of their own ideas. Existing tools are too slow for creative workflows where users need to make quick decisions while tasks are being executed. Earlier work lacked the ability to interact with software in real time without constant human intervention. The authors took on this challenge to bridge the gap between human thought and machine action. Solving this problem allows users to work at a pace that matches their creativity, turning words directly into computer actions instantly."
+       "People worry about how much energy AI uses, but earlier estimates varied wildly. Some claims suggested a single email used as much water as a bottle, while others said only a few drops. This lack of consistency made it hard to compare studies or understand the real impact. The authors wanted to fill this gap by looking at actual data from their own data centers. They measured both the direct water used to cool servers and the indirect water needed to generate electricity.",
+       "This work provides a clear, real-world baseline for the resources used by AI chatbots. It matters because it helps users and policymakers understand the true cost of using AI, allowing for better decisions about technology and infrastructure. The study only covers U.S. sites and does not include the water used to build chips or train models."
       ],
       "idea": [
-       "Skydive is a new way to control your computer by simply talking or typing what you want it to do. It watches your screen like a live video feed instead of taking slow snapshots, letting it see everything happening in real time. You can guide the system while it works, and it can show you drawings or text on your screen to explain its steps. This lets you make creative choices while the computer handles the heavy lifting of clicking and typing."
+       "The amount of water and power needed to answer an AI question depends heavily on the type of question asked. Simple queries, like asking for recipe advice, use very little energy and water. Complex tasks, such as analyzing scientific data, use significantly more resources. The study reports three numbers for each measure: the typical query, the average usage, and a high-end estimate that includes some of the biggest requests.",
+       "This approach gives a fuller picture of the environmental cost by including emissions from electricity generation. It shows that while individual queries seem small, the total footprint grows as more people use these systems daily. Understanding this variation helps companies plan for their specific needs without guessing based on inconsistent past data."
       ],
       "specifics": [
-       "The system uses a powerful model family called GPT-6 to understand requests and perform tasks quickly. To work fast, the software sends a continuous live video stream of your desktop to the model rather than operating in a slow loop of taking screenshots. This allows the computer to see your screen continuously and react immediately to changes. A redesigned safety stack checks every action before it happens to block unsafe moves in real time. Privacy is protected because audio, video, and images are never stored or kept after use. The system pauses before doing important things like sending messages or deleting files so you can review them first.",
-       "Results show the system completes complex tasks much faster than a human could, often starting work while you are still describing the request. However, it must still wait for apps and websites to respond just as you would when using them normally. The tool is currently available on macOS for specific user groups outside certain regions and is being prepared for Windows users soon."
+       "The team analyzed over a quarter of their AI processing capacity to find that resources depend heavily on the question. They measured direct water use at the data center and indirect water used by power plants to generate electricity. Emissions are greenhouse gases released when electricity is generated, which adds to the total environmental cost.",
+       "For electricity, the median usage is about 0.33 watt-hours, similar to a TV running for 15 seconds. The average usage is higher, about 2.9 watt-hours, which is a little over two minutes of TV. Water use at the data center varies too; the median amount is 0.002 milliliters, about the size of a sesame seed, while the average is 0.97 milliliters, about a fifth of a teaspoon.",
+       "When including water needed to generate electricity, total usage rises further. The average query produces about 1.5 grams of CO₂ equivalent, roughly the emissions from driving a car for 20 feet. A company planning to build an AI system could use these figures to estimate its environmental footprint or design a custom water plan for each location."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20distant%20bow%20view%20of%20Endurance%20frozen%20into%20the%20ice%20floe%20%284792722677%29.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ocean%20Camp%20established%20on%20the%20ice%2C%20Weddell%20Sea%20%284792720221%29.jpg?width=960"
     }
    ]
   }
