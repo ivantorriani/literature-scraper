@@ -1,39 +1,39 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "pages": 10,
  "failed_sources": [],
  "without_sources": [],
  "topics": [
   {
-   "id": "agentic-team-setups",
-   "title": "Agentic team setups",
+   "id": "computer-vision",
+   "title": "Computer vision",
    "articles": [
     {
-     "id": "27cd891fed38",
-     "title": "Make your own email assistant with local AI and code",
-     "source": "InfoWorld",
-     "date": "2026-12-24",
-     "link": "https://www.infoworld.com/article/4263328/make-your-own-email-assistant-with-local-ai-and-code.html",
-     "extract": "With “personal agents” like OpenClaw, Meta’s Muse, and OpenAI’s Dots all the rage, a lot of people seem willing to let unsupervised AI sift through their email. But if you care about privacy and security, you might balk at allowing a cloud-hosted AI agent to read your messages and possibly…",
+     "id": "e69d04b12e6b",
+     "title": "Build a Core ML Object Detection App for macOS with RF-DETR",
+     "source": "Roboflow",
+     "date": "2026-12-29",
+     "link": "https://roboflow.com/blog/build-a-native-macos-app-with-rf-detr",
+     "extract": "Learn how to build a native macOS app that runs a fine-tuned RF-DETR model with Core ML. Export the model, check it against PyTorch, decode its outputs in Swift, and inspect PCBs from a camera, video or image files with a PASS, REVIEW or FAIL result.",
      "kind": "blog"
     },
     {
-     "id": "37405da25e3a",
-     "title": "Make: Distributionally Robust Knowledge Editing under Multi-Agent Context Shift",
+     "id": "0b6fef543d46",
+     "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
      "source": "arXiv",
-     "date": "2026-12-24",
-     "link": "https://arxiv.org/abs/2612.40208v1",
-     "extract": "Knowledge editing for large language models is usually developed and evaluated in isolated settings. In multi-agent systems, role instructions and peer messages change the retrieval context, and thus edits that succeed on clean prompts can fail during interaction. Editing every agent is one fix,…",
+     "date": "2026-12-28",
+     "link": "https://arxiv.org/abs/2612.45136v1",
+     "extract": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc comparisons of sampled images, which provide…",
      "kind": "paper"
     },
     {
-     "id": "1d4bd5255dc0",
-     "title": "Vulnerabilities in LLM Judges for Cross-Organization Multi-Agent Systems",
-     "source": "arXiv",
-     "date": "2026-12-23",
-     "link": "https://arxiv.org/abs/2612.39883v1",
-     "extract": "Organizations increasingly let AI agents act for them and negotiate with agents of other organizations, and they guard actions such as refunds with an LLM judge that checks them against their policy and records. Unlike the targets of prior attacks, this judge cannot be shielded from the adversary,…",
-     "kind": "paper"
+     "id": "25f1d67083d6",
+     "title": "AI-Personalized Yoga: Health Tech's Next Frontier",
+     "source": "dev.to",
+     "date": "2026-12-29",
+     "link": "https://dev.to/sharathjapa/ai-personalized-yoga-health-techs-next-frontier-59i9",
+     "extract": "AI-Personalized Yoga: Health Tech's Next Frontier Yoga is practiced by millions worldwide, yet every practitioner receives essentially the same generic sequences regardless of their body, condition, or goals. A 2026 blue-sky paper from Srivastava, Gupta, and colleagues argues that AI can close this…",
+     "kind": "blog"
     }
    ]
   },
@@ -42,21 +42,21 @@
    "title": "Latest company research",
    "articles": [
     {
-     "id": "8354ce9f79aa",
-     "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+     "id": "b0c1dfa64310",
+     "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
      "source": "OpenAI",
-     "date": "2026-12-14",
-     "link": "https://openai.com/index/norad-tracks-santa-2026",
-     "extract": "Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.",
+     "date": "2026-12-09",
+     "link": "https://openai.com/index/mazda-openai-automotive-design-astra",
+     "extract": "Mazda and OpenAI explore AI agents for automotive design, using simulations to test crash components, improve aerodynamics, and inform future research.",
      "kind": "blog"
     },
     {
-     "id": "32c886b5c610",
-     "title": "Meet Skydive",
+     "id": "ab9a86ea9384",
+     "title": "How much water and electricity does AI use?",
      "source": "OpenAI",
-     "date": "2026-12-14",
-     "link": "https://openai.com/index/meet-skydive",
-     "extract": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+     "date": "2026-12-09",
+     "link": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+     "extract": "New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries. Explore the findings, methodology and limits.",
      "kind": "blog"
     }
    ]
