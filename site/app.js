@@ -98,7 +98,7 @@ function setLength(place) {
 
 // Everything the reader chose, as one string: what to read about, whether to use the new model, and how long the PDF can be.
 // The page has no button for the model any more. It keeps what was last saved.
-let model = "no";
+let model = "yes";
 const choice = () => JSON.stringify({
   text: $("subject").value.trim().replace(/\s+/g, " "), model,
   pages: PAGES[length],
@@ -315,7 +315,7 @@ $("photo").addEventListener("error", () => { $("photo").style.visibility = "hidd
 try {
   const [request, digest] = await Promise.all(["request", "digest"].map((name) => publicFile(`data/${name}.json`)));
   $("request").hidden = false;
-  choose(JSON.stringify({ text: request?.text ?? "", model: request?.new_model ? "yes" : "no", pages: request?.pages }));
+  choose(JSON.stringify({ text: request?.text ?? "", model: request?.new_model === false ? "no" : "yes", pages: request?.pages }));
   saved = choice();
   $("note").textContent = [
     digest?.without_sources?.length && `Found no sources for: ${digest.without_sources.join(", ")}.`,

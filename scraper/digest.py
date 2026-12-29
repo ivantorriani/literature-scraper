@@ -306,7 +306,7 @@ if __name__ == "__main__":
         from .models import write_up
         from .request import uses_new_model
         ours = uses_new_model(site)
-        print(f"Papers are written up by {'our own model' if ours else 'the general paper model'}.", flush=True)
+        print(f"Drafts come from {'our own model' if ours else 'the general models'}.", flush=True)
         write_up_article(site, fetch_from_web,
                          lambda kind, text, related: write_up(kind, text, related, summarizer=ours), *rest)
     elif command == "build":

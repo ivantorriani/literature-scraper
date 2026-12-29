@@ -24,10 +24,10 @@ def test_what_was_typed_is_kept_until_it_changes(site):
     assert request.read(site) == ""
 
 
-def test_the_new_model_is_off_unless_the_reader_turns_it_on(site):
-    assert request.uses_new_model(site) is False        # nothing saved yet
+def test_the_new_model_is_on_unless_it_is_turned_off(site):
+    assert request.uses_new_model(site) is True         # nothing saved yet
     request.save(site, "space")
-    assert request.uses_new_model(site) is False
+    assert request.uses_new_model(site) is True
 
 
 def test_the_reader_can_turn_the_new_model_on_and_off_again(site):

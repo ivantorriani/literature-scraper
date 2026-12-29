@@ -76,9 +76,10 @@ def test_the_accurate_draft_is_kept_when_the_rewrite_keeps_failing(ollama):
     assert parts == {"background": ["Waiting was slow."], "idea": [], "specifics": ["It ran 2.5 times faster on 1000 tests."]}
 
 
-def test_our_model_is_used_for_papers_when_it_is_asked_for_and_its_labels_are_dropped(ollama):
+@pytest.mark.parametrize("kind", ["paper", "blog"])
+def test_our_model_drafts_papers_and_posts_and_its_labels_are_dropped(ollama, kind):
     prompts = ollama(GOOD)
-    models.write_up("paper", "The opening words.", [], summarizer=True)
+    models.write_up(kind, "The opening words.", [], summarizer=True)
     notes = prompts[-1]
     assert "They built a queue with two doors." in notes     # the Summary and Conclusion are the work
     assert "People wait too long for a door." in notes       # the Goal and Context are the background
@@ -92,12 +93,6 @@ def test_our_model_is_left_alone_unless_it_is_asked_for(ollama):
     assert "queue with two doors" not in prompts[-1]
 
 
-def test_a_blog_post_never_goes_to_our_model(ollama):
-    prompts = ollama(GOOD)
-    models.write_up("blog", "The opening words.", [], summarizer=True)
-    assert "queue with two doors" not in prompts[-1]
-
-
 def test_the_usual_model_is_used_when_ours_fails(ollama, monkeypatch):
     prompts = ollama(GOOD)
     def broken(text):
@@ -105,6 +100,9 @@ def test_the_usual_model_is_used_when_ours_fails(ollama, monkeypatch):
     monkeypatch.setattr(models, "_our_draft", broken)
     models.write_up("paper", "The opening words.", [], summarizer=True)
     assert "It ran 2.5 times faster on 1000 tests." in prompts[-1]
+    prompts = ollama(GOOD)
+    models.write_up("blog", "The opening words.", [], summarizer=True)
+    assert "A plain draft" in prompts[-1]
 
 
 def test_our_model_is_not_installed_from_a_damaged_download(monkeypatch):
@@ -115,3 +113,17 @@ def test_our_model_is_not_installed_from_a_damaged_download(monkeypatch):
     monkeypatch.setattr(models.subprocess, "run", lambda *a, **k: pytest.fail("a damaged model was installed"))
     with pytest.raises(RuntimeError, match="did not download correctly"):
         models._install_ours()
+
+
+def test_a_dropped_download_of_our_model_is_tried_again(monkeypatch):
+    tries = []
+
+    def install():
+        tries.append(1)
+        if len(tries) < 3:
+            raise ConnectionResetError("dropped")
+    monkeypatch.setattr(models, "_install_ours", install)
+    monkeypatch.setattr(models.urllib.request, "urlopen", lambda url, timeout: io.BytesIO())
+    monkeypatch.setattr(models.time, "sleep", lambda seconds: None)
+    models._download.__wrapped__("summarizer")
+    assert len(tries) == 3

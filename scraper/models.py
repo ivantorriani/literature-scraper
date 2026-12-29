@@ -1,7 +1,7 @@
 """Runs the models through Ollama, on this machine: nothing is sent to an AI service.
 
-A specialist model drafts an accurate summary, one for papers and one for blog posts. Then a general model
-rewrites the draft for someone who is new to the subject.
+Our own model drafts an accurate summary. Then a general model rewrites the draft for someone who is new to the subject.
+If ours fails or is turned off, two others draft instead: one for papers and one for blog posts.
 Ollama must be installed. Most models are 7 to 9 GB, and each is downloaded the first time it is used.
 """
 import hashlib
@@ -23,7 +23,7 @@ MODELS = {
     # Alibaba's Qwen3.5 9B (Apache 2.0).
     "writer": "qwen3.5:9b",
     # Our own, version 2: Qwen3-4B tuned on 515 papers from 39 subjects to summarize them plainly and label every claim.
-    # Used for papers instead of "paper" when the reader asks for it on the site. See OURS.
+    # It drafts papers and blog posts, instead of "paper" and "blog". See OURS.
     "summarizer": "paper-summarizer-v2",
     # Reads what the reader typed. Alibaba's Qwen3.5 4B (Apache 2.0), a 3.4 GB download.
     "reader": "qwen3.5:4b",
@@ -75,7 +75,7 @@ def write_up(kind, text, related, summarizer=False):
     """The article explained in three parts: {"background": [paragraphs], "idea": [...], "specifics": [...]}.
 
     `related` holds extracts from pages the article refers to, for the background.
-    `summarizer` drafts papers with our own model instead of the general paper one. Everything after
+    `summarizer` drafts it with our own model instead of the general ones. Everything after
     the draft is the same either way, so the digest reads as it always has.
     """
     draft, context = _draft(kind, _shorten(text), summarizer)
@@ -113,14 +113,14 @@ def _without_new_numbers(paragraphs, notes):
 
 
 def _draft(kind, text, summarizer=False):
-    """An accurate, technical summary and, for papers, what the model says led up to the work. Both are paragraphs."""
-    if kind == "blog":
-        return _paragraphs(_ask("blog", BLOG_PROMPT + text, think=False)), []
+    """An accurate summary and, where the model gives it, what led up to the work. Both are paragraphs."""
     if summarizer:
         try:
             return _our_draft(text)
         except Exception as error:  # better the usual model than no article
             print(f"  our own model failed, so the usual one is used: {type(error).__name__}: {error}", flush=True)
+    if kind == "blog":
+        return _paragraphs(_ask("blog", BLOG_PROMPT + text, think=False)), []
     # The model fills in a long form. Its summary and the background come near the start, so stop it soon after.
     # Starting the form for it, after an empty <think> block, keeps it from spending time thinking out loud.
     start = '{"article_classification": "SCIENTIFIC_TEXT", "reason": null, "summary": {"title": "'
@@ -172,7 +172,14 @@ def _download(kind):
             time.sleep(1)
     print(f"  getting {MODELS[kind]}", flush=True)
     if kind == "summarizer":
-        return _install_ours()
+        for tries_left in (2, 1, 0):  # the download is 2.5 GB and sometimes drops
+            try:
+                return _install_ours()
+            except (OSError, RuntimeError) as error:
+                if not tries_left:
+                    raise
+                print(f"  trying again: {type(error).__name__}: {error}", flush=True)
+                time.sleep(5)
     answer = _post("pull", {"model": MODELS[kind], "stream": False}, timeout=1800)
     if answer.get("status") != "success":
         raise RuntimeError(f"the model could not be downloaded: {answer}")
