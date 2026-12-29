@@ -62,20 +62,11 @@ def save(root, articles, day=TODAY):
         {"id": "computer-vision", "title": "Computer vision", "articles": articles}]}))
 
 
-def commons(url, pool=60):
-    """Wikimedia Commons: a search that finds `pool` photos, each a different size so they can be told apart."""
-    if "api.php" in url:
-        return json.dumps({"query": {"pages": [
-            {"title": f"File:Star number {n} in 1941.jpg", "imageinfo": [
-                {"thumburl": f"https://upload.wikimedia.org/{n}.jpg", "width": 1500, "height": 1000, "extmetadata": []}]}
-            for n in range(pool)]}}).encode()
-    if "Special:FilePath" in url:  # a famous photo: a little taller, so it is never the size of a Hollywood one
-        name = unquote(url.split("Special:FilePath/")[1].split("?")[0])
-        width, height = 400 + photos.names().index(name), 301
-    else:
-        width, height = 400 + int(url.split("/")[-1][:-4]), 300
+def commons(url):
+    """Wikimedia Commons: each photo is 4:3 and a different size, so they can be told apart."""
+    place = photos.names().index(unquote(url.split("Special:FilePath/")[1].split("?")[0]))
     file = io.BytesIO()
-    Image.new("RGB", (width, height), "red").save(file, "JPEG")
+    Image.new("RGB", (400 + 4 * place, 300 + 3 * place), "red").save(file, "JPEG")
     return file.getvalue()
 
 
@@ -155,10 +146,21 @@ def test_every_article_has_its_own_photo_page_before_it(site):
     assert len(set(photo_sizes(pdf(site)))) == 3
 
 
-def test_photos_are_black_and_white_and_not_cropped(site):
+def test_photos_keep_their_color_and_are_not_cropped(site):
     make_digest(site, fetch, fake_model)
     [first, *_] = [image.image for p in pdf(site).pages for image in p.images]
-    assert first.mode == "L" and first.size[1] == 301 and first.size[0] >= 400
+    red, green, blue = first.convert("RGB").getpixel((5, 5))
+    assert red > 200 and green < 50 and blue < 50
+    assert first.size[0] / first.size[1] == 4 / 3 and first.size[0] >= 400
+
+
+def test_only_photos_that_are_4_by_3_are_used():
+    def photo(width, height):
+        file = io.BytesIO()
+        Image.new("L", (width, height)).save(file, "JPEG")
+        return photos.load(lambda url: file.getvalue(), "")
+    assert photos.size(photo(960, 720)) == (800, 600) and photo(960, 725)
+    assert not photo(720, 960) and not photo(960, 640) and not photo(960, 960) and not photo(960, 768)
 
 
 def test_photos_are_new_every_day_on_the_website_too(site):
@@ -175,8 +177,8 @@ def test_famous_photos_not_yet_shown_come_first_then_those_shown_longest_ago(mon
     monkeypatch.setattr(photos, "FAMOUS", tmp_path / "famous.txt")
 
     def picked(count, used):
-        return [unquote(address.split("FilePath/")[1].split("?")[0]) for address, _ in photos.famous(commons, count, used)]
-    every = [address for address, _ in photos.famous(commons, 3)]
+        return [unquote(address.split("FilePath/")[1].split("?")[0]) for address, _ in photos.choose(commons, count, used)]
+    every = [address for address, _ in photos.choose(commons, 3)]
     two = next(address for address in every if "Two" in address)
     assert sorted(picked(3, [])) == ["One.jpg", "Three.jpg", "Two two.jpg"]
     assert picked(3, [two])[-1] == "Two two.jpg"
@@ -185,17 +187,8 @@ def test_famous_photos_not_yet_shown_come_first_then_those_shown_longest_ago(mon
 
 
 def test_every_famous_photo_is_listed_once():
-    assert len(photos.names()) == len(set(photos.names())) >= 50
+    assert len(photos.names()) == len(set(photos.names())) >= 40
     assert all(name.lower().endswith((".jpg", ".jpeg", ".png", ".tif", ".tiff")) for name in photos.names())
-
-
-def test_photos_are_only_from_the_golden_age_of_hollywood():
-    def found(title, dated=""):
-        page = {"title": title, "imageinfo": [{"thumburl": title, "width": 1500, "height": 1000,
-                                               "extmetadata": {"DateTimeOriginal": {"value": dated}}}]}
-        return list(photos._search(lambda url: json.dumps({"query": {"pages": [page]}}).encode()))
-    assert found("Gene Tierney.jpg", "<time>22 November 1944</time>") and found("Citizen Kane (1941).jpg", "2012-05-01")
-    assert not found("Doc Savage 1975.jpg") and not found("The Bank 1915.jpg") and not found("Unknown actress.jpg")
 
 
 def test_the_digest_is_still_made_when_the_photos_cannot_be_reached(site):

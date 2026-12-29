@@ -1,58 +1,47 @@
-# Famous photographs for the PDFs, one Wikimedia Commons file name per line.
-# Public domain or CC0 only.
-View from the Window at Le Gras, Joseph Nicéphore Niépce.jpg
-Boulevard du Temple by Daguerre.jpg
-1839 Self-portrait by Robert Cornelius.jpg
-The Horse in Motion high res.jpg
-Valley of the shadow of death.jpg
-Mrs. Herbert Duckworth MET DP206677.jpg
-Abraham Lincoln November 1863.jpg
-Timothy O'Sullivan, Anasazi ruins (the "White House"), Canyon de Chelly, Arizona, 1873.jpg
-Louis-Emile Durandelle, The Eiffel Tower - State of the Construction, 1888.jpg
-Bandits Roost, 59 and a half Mulberry Street.jpg
-First flight3.jpg
-Lunch atop a Skyscraper - Charles Clyde Ebbets.jpg
-Allie Mae Burroughs print.jpg
-White Angel Breadline, San Francisco, 1932, by Dorothea Lange, 4.jpg
-Kissing the War Goodbye.jpg
-Into the Jaws of Death 23-0455M edit.jpg
-Sir Winston Churchill - 19086236948.jpg
-Mark Twain by AF Bradley.jpg
-Geronimo by Edward Curtis, 1905.jpg
-Sitting Bull, half-length portrait, seated, facing front, holding calumet LCCN99402403.jpg
-Harriet Tubman (circa 1885).jpg
-Walt Whitman - George Collins Cox.jpg
-Billy the Kid tintype, Fort Sumner, 1879-80.jpg
-Babe Ruth by Paul Thompson, 1920.jpg
-Jesse Owens Salute.jpg
+# Famous photographs, one Wikimedia Commons file name per line.
+# Only 4:3 ones, wider than tall, in the public domain or CC0.
+Niépce, Joseph Nicéphore - Blick in den Hof seines Landhauses (Zeno Fotografie).jpg
+RogerFentonvalley1.jpg
+Fenton, Roger - Küche der 8. Hussareneinheit (Zeno Fotografie).jpg
+East and West Shaking hands at the laying of last rail Union Pacific Railroad - Restoration.jpg
+Child laborer.jpg
+Jacques-Henri Lartigue, Grand Prix of the Automobile Club of France, Course at Dieppe, 1912, from MoMA.jpg
+May Ray Kiki with African mask.jpg
+Douglas MacArthur lands Leyte1.jpg
+Raising the Flag on Iwo Jima, larger - edit1.jpg
+Rolling Stones at Altamont 1969.jpg
+Hindenburg burning, 1937.jpg
+The Hand of Man MET DP144537.jpg
+A snapshot- Paris (1911) - Alfred Stieglitz. LCCN89708627.jpg
+Harvesting, Black Forest, by Alfred Stieglitz, 1894.jpg
+Frank Hurley photographing under the bows of the 'Endurance', 1915.jpg
+Endurance in Antarctica, 1915 Hurley a090007.jpg
+Endurance trapped in pack ice.jpg
+The rigging of the 'Endurance' encrusted with RIME crystals, 1915 - photographed by Frank Hurley (3535427008).jpg
+A distant bow view of Endurance frozen into the ice floe (4792722677).jpg
+Ocean Camp established on the ice, Weddell Sea (4792720221).jpg
+By Frank Hurley - 3534618959.jpg
+Timothy H. O'Sullivan, Iceberg Canyon, Colorado River, Looking Above, 1871, NGA 130810.jpg
+Apollo 11 Lunar Lander - 5927 NASA (cropped).jpg
+Astronaut-in-space.jpg
+NASA Unveils Celestial Fireworks as Official Hubble 25th Anniversary Image.jpg
+The Blue Marble (5052124705).jpg
+Dust Bowl - Dallas, South Dakota 1936.jpg
+Dust bowl, Texas Panhandle, TX fsa.8b27276 edit.jpg
+Oklahoma dust bowl refugees, San Fernando, California, 8b27316.jpg
+Jackie Coogan, The Kid (1921).jpg
+Still from Charles Chaplin - The Kid - 1921 - Charles Chaplin Productions - EYE FOT2424.jpg
+Buster Keaton on the cow-catcher in The General.jpg
+Martin Luther King - I Have a Dream.jpg
+Civil Rights March on Washington, D.C. (Marchers.) - NARA - 542004.tif
+Wright-Glider-LC-DIG-ppprs-00571.jpg
+Einstein Albert Elsa LOC 32096u.jpg
 Amelia Earhart standing under nose of her Lockheed Model 10-E Electra, small.jpg
-Charles Lindbergh and the Spirit of Saint Louis (Crisco restoration, with wings).jpg
-Chaplin The Kid edit.jpg
-Buster Keaton with a cannon in The General.jpg
-Eugène Atget, Organ-grinder, 1898–99.jpg
-Wall Street by Paul Strand, 1915.jpg
-Martin Luther King - March on Washington.jpg
-Lange-MigrantMother02.jpg
-Margaret Hamilton - restoration.jpg
-Julia Margaret Cameron - John Herschel (Metropolitan Museum of Art copy, restored) levels.jpg
-Sadie Pfeifer, 48 inches high. Has worked half a year. One of the many small children at work in Lancaster Cotton... - NARA - 523128.jpg
-Eisenhower d-day.jpg
-Nagasakibomb.jpg
-Albert Einstein 1921 by F Schmutzer.jpg
-RMS Titanic in Southampton, April 9th of 1912.jpg
-Unemployed men queued outside a depression soup kitchen opened in Chicago by Al Capone, 02-1931 - NARA - 541927.jpg
-Tsar Nicholas II and family in Tobolsk.jpg
-Jack Johnson boxer.jpg
-Ella Fitzgerald (Gottlieb 02871).jpg
-Sarah Bernhardt, par Nadar, 1864.jpg
-Abraham Lincoln and George B McClellan in the general's tent, Oct 1862.jpg
+1944 NormandyLST clean.jpg
 Carleton Emmons Watkins - Down the Valley, Yosemite, Cathedral Rocks, El Capitan, Yosemite - Google Art Project.jpg
-Alfred Stieglitz - The Steerage - Google Art Project, from Getty.jpg
-Lewis W. Hine - Powerhouse mechanic - Google Art Project.jpg
-Breaker Boys in Coal Mine South Pittston Pennsylvania by Lewis Hine.jpeg
-Icarus, Empire State Building MET DP106525.jpg
-Farmer walking in dust storm Cimarron County Oklahoma2.jpg
-Gordon Parks - American Gothic.jpg
-Adams The Tetons and the Snake River.jpg
-Ansel Adams - National Archives 79-AA-C01.jpg
-Ansel Adams - National Archives 79-AA-T04.jpg
+RMS Titanic 3.jpg
+Sfearthquake3b.jpg
+Cheshire Regiment trench Somme 1916.jpg
+Burning Grumman F6F-3 Hellcat of VF-2 aboard USS Enterprise (CV-6) on 10 November 1943 (80-G-205473).jpg
+STS-133 Space Shuttle Discovery after undocking 3 (cropped).jpg
+Marilyn Monroe Niagara.png
