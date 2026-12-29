@@ -168,7 +168,9 @@ let generating = null;
 const clock = (ms) => {
   const seconds = Math.max(0, Math.round(ms / 1000));
   const two = (number) => String(number).padStart(2, "0");
-  return `${Math.floor(seconds / 3600)}:${two(Math.floor(seconds / 60) % 60)}:${two(seconds % 60)}`;
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  return `${hours ? `${hours}:${two(minutes)}` : minutes}:${two(seconds % 60)}`;
 };
 
 const runsOf = async (query) => (await (await github(`${DIGEST}/runs?${query}`)).json()).workflow_runs;
@@ -184,13 +186,13 @@ async function usualTime() {
 
 // Follows the run that is already going, if there is one, and otherwise starts one.
 async function makeToday() {
-  $("clock").textContent = "";
   let run = (await runsOf("per_page=10")).find((r) => r.status !== "completed");
   const usual = await usualTime();
   const started = run ? Date.parse(run.created_at) : Date.now();
   let end = started + usual;
   const tick = () => { $("clock").textContent = clock(end - Date.now()); };
   tick();
+  $("clock").hidden = false;
   const ticking = setInterval(tick, 1000);
   try {
     let tag;
@@ -216,18 +218,17 @@ async function makeToday() {
     }
   } finally {
     clearInterval(ticking);
+    $("clock").hidden = true;
   }
   if (run.conclusion !== "success") return show("Failed", run.html_url);
   const days = await publicFile("archive/index.json");
   show("Open PDF", `archive/${days[0].file}?v=${run.id}`);
 }
 
-// What it came to, on the page and in place of the clock.
+// What it came to.
 function show(text, link) {
-  for (const place of ["clock", "status"]) {
-    $(place).replaceChildren(Object.assign(document.createElement(link ? "a" : "span"),
-      { textContent: text, ...(link && { href: link, target: "_blank", rel: "noopener" }) }));
-  }
+  $("status").replaceChildren(Object.assign(document.createElement(link ? "a" : "span"),
+    { textContent: text, ...(link && { href: link, target: "_blank", rel: "noopener" }) }));
 }
 
 // The triangle is green while a PDF is being made. Now and then it dims a little for a moment, but it never goes out.
@@ -236,7 +237,7 @@ function light(on) {
   clearTimeout(flickering);
   $("generate").classList.toggle("on", on);
   $("generate").style.setProperty("--light", 1);
-  $("generate").title = on ? "Making the PDF. Press to see the time left" : "Make today's PDF now";
+  $("generate").title = on ? "Making the PDF" : "Make today's PDF now";
   $("generate").ariaLabel = $("generate").title;
   if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) flicker();
 }
@@ -258,11 +259,8 @@ function generate() {
     .finally(() => { generating = null; light(false); });
 }
 
-// The first press starts it. Every press shows the time left.
 $("generate").addEventListener("click", async () => {
-  if (!generating && !(await askForKey())) return;
-  if (!generating) generate();
-  $("clock-dialog").showModal();
+  if (!generating && (await askForKey())) generating || generate();
 });
 
 // The public site's own copies. There is no digest before the first run.
