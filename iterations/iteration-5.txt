@@ -12,10 +12,12 @@ The look
 - The triangle makes the PDF. It is green while a PDF is being made, the morning's too, and dims a little at random moments. When the PDF is ready, it goes black and a link appears
 - While a PDF is being made, the time left is in a thin circle at the left of the line. The line and the buttons move right to make room. It goes away when the PDF is ready
 - The new model stays on, as it was when its button went. It is "new_model" in site/data/request.json
+- The square to the right of the triangle stops the PDF that is being made. It is gray when there is nothing to stop
 - Tried and dropped: a metal slider that clicked, plastic keys and an indicator lamp
 
-The photos in the PDF
-- They are now very famous black and white photographs, such as Migrant Mother and Lunch atop a Skyscraper, instead of Hollywood ones. The website's photo is still Hollywood
-- There are 56, listed in scraper/famous.txt. To add one, add its Wikimedia Commons file name on a new line
+The photos
+- They are now famous photographs, on the website and in the PDF, instead of Hollywood ones. Some are in color
+- Every one is 4:3 as it is, within 2%. None are cropped
+- There are 45, listed in scraper/famous.txt. To add one, add its Wikimedia Commons file name on a new line
 - A photo only comes back once all the others have been shown
 - They must be in the public domain or CC0, so famous ones still under copyright are left out

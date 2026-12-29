@@ -14,14 +14,13 @@ figcaption { position: absolute; top: 100%; left: 0; margin-top: .35rem; font: 1
 #below { width: 100%; padding-top: 1rem; }
 #request { width: min(60rem, 100vw - 2.5rem); margin: 1rem 0 0 50%; transform: translateX(-50%); }
 #request h1 { margin: 0; text-align: center; font-weight: 600; }
-#ask { display: flex; gap: .25rem; align-items: center; width: min(40rem, 100%); margin: 2rem auto 0; }
+#ask { display: flex; gap: .25rem; align-items: center; width: min(42.5rem, 100%); margin: 2rem auto 0; }
 /* The time left, in a circle. The row grows by its width, so the line keeps its length and the row stays centered. */
-#ask:has(#clock:not([hidden])) { width: min(45.5rem, 100%); }
+#ask:has(#clock:not([hidden])) { width: min(48rem, 100%); }
 #clock {
   flex: none; display: grid; place-items: center; width: 4.25rem; height: 4.25rem; margin: 0 1rem 0 0;
   border: 2px solid #000; border-radius: 50%; font-size: .95rem; font-variant-numeric: tabular-nums;
 }
-@media (max-width: 30rem) { #clock { width: 3.5rem; height: 3.5rem; margin-right: .5rem; font-size: .8rem; } }
 #subject {
   flex: 1; min-width: 0; padding: .4rem 0; border: 0; border-bottom: 2px solid #000;
   border-radius: 0; background: none; color: #000; font: inherit; font-size: 1.25rem; text-align: center;
@@ -34,6 +33,14 @@ figcaption { position: absolute; top: 100%; left: 0; margin-top: .35rem; font: 1
 /* Green while a PDF is being made. The script dims it a little now and then. */
 #generate { margin: 0 .25rem 0 1rem; transition: opacity .1s; }
 #generate.on { color: #00b377; opacity: var(--light); }
+/* On a phone the buttons go under the line. */
+@media (max-width: 30rem) {
+  #ask { flex-wrap: wrap; justify-content: center; row-gap: .75rem; }
+  #clock { width: 3.5rem; height: 3.5rem; margin-right: .5rem; font-size: .8rem; }
+  #subject { flex-basis: 100%; }
+  #clock:not([hidden]) + #subject { flex-basis: calc(100% - 4.5rem); }
+  #generate { margin-left: 0; }
+}
 #pages { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
 a { color: #000; }
 h1, h2 { line-height: 1.2; }

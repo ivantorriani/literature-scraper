@@ -25,7 +25,7 @@ async function github(path, options = {}) {
   }
   if (!response.ok) {
     const error = new Error(`GitHub answered with an error (${response.status}). Try again in a minute.`);
-    throw Object.assign(error, { passing: response.status >= 500 });
+    throw Object.assign(error, { passing: response.status >= 500 || response.status === 409 });
   }
   return response;
 }
@@ -164,6 +164,7 @@ async function saveNow() {
 const DIGEST = "/actions/workflows/digest.yml";
 const USUAL_TIME = 70 * 60000; // until there are past runs to go by
 let generating = null;
+let stopping = false;
 
 const clock = (ms) => {
   const seconds = Math.max(0, Math.round(ms / 1000));
@@ -192,7 +193,7 @@ async function makeToday() {
   let end = started + usual;
   const tick = () => { $("clock").textContent = clock(end - Date.now()); };
   tick();
-  $("clock").hidden = false;
+  $("clock").hidden = stopping;
   const ticking = setInterval(tick, 1000);
   try {
     let tag;
@@ -201,6 +202,7 @@ async function makeToday() {
       if (choice() !== saved) localStorage.setItem(TYPED, choice());
       await save();
       if (localStorage.getItem(TYPED) !== null) throw new Error("This is not saved. Try again.");
+      if (stopping) return show("Stopped.");
       tag = crypto.randomUUID();
       await github(`${DIGEST}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { tag } }) });
       end = Date.now() + usual;
@@ -211,6 +213,7 @@ async function makeToday() {
       try {
         const runs = await runsOf("per_page=10");
         run = runs.find((r) => (run ? r.id === run.id : r.display_title.includes(tag))) ?? run;
+        if (run && run.status !== "completed" && stopping) await github(`/actions/runs/${run.id}/cancel`, { method: "POST" });
       } catch (error) {
         if (!(error instanceof TypeError || error.passing)) throw error;
       }
@@ -220,6 +223,7 @@ async function makeToday() {
     clearInterval(ticking);
     $("clock").hidden = true;
   }
+  if (run.conclusion === "cancelled") return show("Stopped.");
   if (run.conclusion !== "success") return show("Failed", run.html_url);
   const days = await publicFile("archive/index.json");
   show("Open PDF", `archive/${days[0].file}?v=${run.id}`);
@@ -236,6 +240,7 @@ let flickering;
 function light(on) {
   clearTimeout(flickering);
   $("generate").classList.toggle("on", on);
+  $("stop").disabled = !on;
   $("generate").style.setProperty("--light", 1);
   $("generate").title = on ? "Making the PDF" : "Make today's PDF now";
   $("generate").ariaLabel = $("generate").title;
@@ -253,6 +258,7 @@ function flicker() {
 }
 
 function generate() {
+  stopping = false;
   light(true);
   generating = makeToday()
     .catch((error) => show(error instanceof TypeError ? "Check your connection." : error.message))
@@ -261,6 +267,14 @@ function generate() {
 
 $("generate").addEventListener("click", async () => {
   if (!generating && (await askForKey())) generating || generate();
+});
+
+// Stops the run on GitHub, or keeps it from starting.
+$("stop").addEventListener("click", () => {
+  stopping = true;
+  $("stop").disabled = true;
+  $("clock").hidden = true;
+  say("Stopping…");
 });
 
 // The public site's own copies. There is no digest before the first run.
