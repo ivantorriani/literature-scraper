@@ -107,10 +107,37 @@ const choose = (value) => {
   const { text, pages } = JSON.parse(value);
   model = JSON.parse(value).model;
   $("subject").value = text;
+  fit();
   setLength(PAGES.includes(pages) ? PAGES.indexOf(pages) : PAGES.length - 1);
 };
 let saved = "";
 let saving = null;
+
+// It starts as one line. When the text fills it, the line slides down to make room for another row, and back up again.
+// The text is measured in a hidden copy, so measuring doesn't disturb the slide.
+const copy = $("subject").cloneNode();
+copy.removeAttribute("id");
+copy.className = "line copy";
+copy.tabIndex = -1;
+copy.ariaHidden = "true";
+$("ask").append(copy);
+function fit() {
+  if (!$("subject").offsetWidth) return; // not on the page yet
+  copy.style.width = `${$("subject").offsetWidth}px`;
+  copy.value = $("subject").value;
+  $("subject").style.height = `${copy.scrollHeight + 2}px`; // and the line itself
+}
+let width; // the clock and the size of the window change it
+new ResizeObserver(() => { if ($("subject").offsetWidth !== width) { width = $("subject").offsetWidth; fit(); } }).observe($("subject"));
+$("subject").addEventListener("input", () => {
+  if ($("subject").value.includes("\n")) $("subject").value = $("subject").value.replace(/\s*\n\s*/g, " "); // pasted
+  fit();
+});
+$("subject").addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.isComposing) return;
+  event.preventDefault();
+  $("subject").blur();
+});
 
 // Enter, or leaving the line, saves it.
 async function changed() {
@@ -287,8 +314,8 @@ $("photo").addEventListener("error", () => { $("photo").style.visibility = "hidd
 
 try {
   const [request, digest] = await Promise.all(["request", "digest"].map((name) => publicFile(`data/${name}.json`)));
-  choose(JSON.stringify({ text: request?.text ?? "", model: request?.new_model ? "yes" : "no", pages: request?.pages }));
   $("request").hidden = false;
+  choose(JSON.stringify({ text: request?.text ?? "", model: request?.new_model ? "yes" : "no", pages: request?.pages }));
   saved = choice();
   $("note").textContent = [
     digest?.without_sources?.length && `Found no sources for: ${digest.without_sources.join(", ")}.`,

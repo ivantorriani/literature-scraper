@@ -12,6 +12,8 @@ The look
 - The triangle makes the PDF. It is green while a PDF is being made, the morning's too, and dims a little at random moments. When the PDF is ready, it goes black and a link appears
 - While a PDF is being made, the time left is in a thin circle at the left of the line. The line and the buttons move right to make room. It goes away when the PDF is ready
 - The new model stays on, as it was when its button went. It is "new_model" in site/data/request.json
+- What I type starts on one line. When it fills up, the line slides down a little to make room, so it can become a paragraph of up to 1000 characters. Enter saves it
+- Qwen reads all of it and picks the subjects, searches and words. Commas only separate subjects in a short list, not in a sentence
 - The square to the right of the triangle stops the PDF that is being made. It is gray when there is nothing to stop
 - Tried and dropped: a metal slider that clicked, plastic keys and an indicator lamp
 

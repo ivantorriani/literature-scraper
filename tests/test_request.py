@@ -19,7 +19,7 @@ def test_what_was_typed_is_kept_until_it_changes(site):
     request.save(site, "  ancient Rome,\n beekeeping  ")
     assert request.read(site) == "ancient Rome, beekeeping"
     request.save(site, "x" * 5000)
-    assert len(request.read(site)) == 300
+    assert len(request.read(site)) == 1000
     request.save(site, "")
     assert request.read(site) == ""
 

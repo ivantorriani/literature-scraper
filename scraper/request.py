@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-LONGEST = 300  # characters
+LONGEST = 1000  # characters. The same as in site/index.html
 PAGES = ["5", "10", "15", "20", "25", "30", "35", "40", "45"]  # the most pages the PDF can have. The same as in site/app.js
 
 
