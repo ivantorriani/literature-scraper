@@ -99,6 +99,18 @@ def test_commas_separate_subjects_and_the_model_separates_the_rest(site):
     assert set(topics(site, "beekeeping, ancient rome and chess")) == {"beekeeping", "ancient-rome", "chess", ALWAYS}
 
 
+def test_the_model_reads_sentences_whole(site):
+    typed = "The best agent teams. For example, who should be on the team, and what goes wrong"
+    asked = []
+
+    def reads(prompt, form):
+        if "subjects" in form["properties"]:
+            asked.append(json.loads(prompt.rsplit("The reader typed: ", 1)[1]))
+            return json.dumps({"subjects": [{"title": "beekeeping", "searches": ["beekeeping"], "words": ["bees"]}]})
+        return model(prompt, form)
+    assert set(topics(site, typed, ask=reads)) == {"beekeeping", ALWAYS} and asked == [typed]
+
+
 def test_found_sources_are_used_again_until_the_text_changes_or_a_week_passes(site):
     def searched(text, now=NOW):
         web = Web()

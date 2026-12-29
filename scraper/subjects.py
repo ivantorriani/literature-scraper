@@ -33,6 +33,7 @@ LONGEST = 45 * 60  # seconds a night. A new subject takes about 10 minutes on Gi
 RECENT = 30  # days. A source with nothing about the subject in this time is not kept
 OWN, GENERAL = 15, 20  # sources kept for a subject: those mostly about it, and those that sometimes are
 MOST = 6  # subjects
+LIST_ITEM = 5  # words. Commas between longer pieces belong to a sentence
 EMPTY = r"\b(news|blogs?|magazines?|articles?|tips|guides?|latest|best|updates?|today)\b"  # says nothing about the subject
 ENGLISH = {"the", "and", "of", "to", "is", "for", "with", "on"}
 SITES = 90  # sites whose headlines the model reads
@@ -43,6 +44,7 @@ PROMPT = """A reader typed what they want to read about. Turn it into the subjec
 
 Rules:
 - Make one subject for each separate thing they asked for. Usually that is one, or one for each item in a list. Never add a subject they did not ask for, and never split one subject into its parts.
+- The text can be a whole paragraph. Its questions, examples and details explain the subject: use them to choose the searches and words, and do not make them subjects.
 - title: the subject in 1 to 6 words, using the reader's own words where possible.
 - searches: 3 searches of 1 to 3 words each. First the subject's most common name, then a clearly different name that writers use for it, then the slightly broader field that magazines and blogs about it would name. Leave out words such as news, blog, magazine, tips, guide, latest or best.
 - words: 12 lowercase words or phrases of 1 or 2 words often seen in headlines about this subject, such as the names of its people, products, places, tools and events.
@@ -141,9 +143,11 @@ def _has_sources(subject):
 
 
 def _split(text, ask):
-    """The subjects in the text, each with searches. Commas always separate them, and the model does the rest."""
+    """The subjects in the text, each with searches. Commas separate the items of a list. The model reads sentences whole."""
     parts = [part for part in (re.sub(r"^\W*(and|also)\b|[\s.]+$", "", part.strip(), flags=re.I).strip()
                                for part in re.split(r"[,;\n]", text)) if part]
+    if any(len(part.split()) > LIST_ITEM for part in parts):
+        parts = [text]
     return [subject for part in parts[:MOST] for subject in _read_part(part, ask)][:MOST]
 
 
