@@ -5,52 +5,74 @@
  "without_sources": [],
  "topics": [
   {
-   "id": "building-a-team-of-subagents-with-claude-code",
-   "title": "Building a team of subagents with Claude Code",
+   "id": "agentic-team-setups",
+   "title": "Agentic team setups",
    "articles": [
     {
-     "id": "8866e5139fd8",
-     "title": "Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight.",
-     "source": "The New Stack",
-     "date": "2026-12-28",
-     "link": "https://thenewstack.io/claude-generated-ci-checks/",
-     "extract": "Claude Code creator Boris Cherny prompted Claude to review a project’s entire bug history and to write CI checks that The post Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight. appeared first on The New Stack .",
+     "id": "27cd891fed38",
+     "title": "Make your own email assistant with local AI and code",
+     "source": "InfoWorld",
+     "date": "2026-12-24",
+     "link": "https://www.infoworld.com/article/4263328/make-your-own-email-assistant-with-local-ai-and-code.html",
+     "extract": "With “personal agents” like OpenClaw, Meta’s Muse, and OpenAI’s Dots all the rage, a lot of people seem willing to let unsupervised AI sift through their email. But if you care about privacy and security, you might balk at allowing a cloud-hosted AI agent to read your messages and possibly…",
      "kind": "blog",
      "parts": {
       "background": [
-       "Software projects often accumulate hidden errors that resurface later, slowing down teams and increasing costs. Engineers have spent years manually creating custom rules to stop these recurring mistakes, but this process is slow and expensive. Earlier attempts relied on humans writing specific checks for known issues, which did not scale well as codebases grew. The authors took on this problem because they saw a need for a faster way to automatically learn from past failures and prevent them in the future. Solving this matters because it could drastically reduce the time developers spend fixing old bugs while building new features, allowing teams to move faster without sacrificing quality."
+       "Many people are willing to let cloud-based AI tools sort through their overflowing email inboxes. However, sending sensitive messages to remote servers raises serious privacy and security concerns. Earlier approaches often relied entirely on powerful cloud models or required expensive hardware with specific graphics cards. The authors took this project on because modern local artificial intelligence has become robust enough to handle these tasks on ordinary consumer computers. Solving this problem allows users to keep their data private while still getting helpful assistance, bridging the gap between needing smart help and wanting total control over personal information."
       ],
       "idea": [
-       "The researchers asked an artificial intelligence system to look at a project's entire history of errors and write simple rules to stop them from happening again. Instead of complex math or heavy computing, the AI chose basic checks like verifying data types and running style guides. These rules act like automatic guards that run every time someone tries to add new code. By doing this, the system can catch common mistakes without needing expensive extra processing power for each check."
+       "The authors created a system that runs entirely on your own computer to manage your email without sending anything to the cloud. It works by using standard programming code to handle simple tasks like downloading messages, while local artificial intelligence handles the harder jobs of reading summaries and deciding what needs attention. This combination ensures that sensitive information never leaves your device, giving you full control over who sees your data."
       ],
       "specifics": [
-       "The team used an AI agent to scan through a list of past bugs and decide which ones could be stopped by simple automated checks. They instructed the AI to prefer easy solutions that would stay useful even as the code changed over time. The results showed the system successfully created rules that prevented about 30% to 40% of past errors on the specific project it studied. This is lower than the initial goal of stopping 90% of bugs, but it still represents a significant improvement over doing nothing.",
-       "However, there are limits to what this approach can do right now. The study only looked at bugs the AI had already seen in that specific project, so it is unclear how well it would perform on entirely new types of problems or completely different software projects. Additionally, the researchers did not share exactly how many total bugs were reviewed or how they measured success beyond the percentage figure. While the method reduces costs by reusing existing pipelines, it cannot guarantee perfect prevention for every possible future error."
+       "The team used a mix of conventional programming languages and local models to build this pipeline. They wrote scripts to download and clean emails, trimming long or cluttered parts to keep the AI focused. A smaller local model summarized each message, while a larger one read those summaries to flag important items. To help the code understand senders better, they created plain-text lists of known contacts like family and vendors before the AI needed to weigh in.",
+       "The results show that local models are now good enough for these specific jobs, even if they are not as smart as the very best cloud versions. The system offers significant privacy because no message ever reaches a remote server. However, running these local models can be slower than using powerful cloud services. The setup also requires a computer with enough memory to run the software comfortably."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mrs.%20Herbert%20Duckworth%20MET%20DP206677.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jacques-Henri%20Lartigue%2C%20Grand%20Prix%20of%20the%20Automobile%20Club%20of%20France%2C%20Course%20at%20Dieppe%2C%201912%2C%20from%20MoMA.jpg?width=960"
     },
     {
-     "id": "55b7f3ce1e84",
-     "title": "LiteLoaderCC: The 2,300-Star Claude Desktop Plugin Framework and Its Terms Risk",
-     "source": "explainx.ai",
-     "date": "2026-12-28",
-     "link": "https://explainx.ai/blog/liteloadercc-claude-desktop-plugin-framework-2300-stars-terms-risks-december-2026?utm_source=rss&utm_medium=feed&utm_campaign=blog",
-     "extract": "LiteLoaderCC is an unofficial open-source loader that patches Claude Desktop to run plugins; its README warns it modifies app files, runs plugins with main-process rights, and may violate the terms.",
-     "kind": "blog",
+     "id": "37405da25e3a",
+     "title": "Make: Distributionally Robust Knowledge Editing under Multi-Agent Context Shift",
+     "source": "arXiv",
+     "date": "2026-12-24",
+     "link": "https://arxiv.org/abs/2612.40208v1",
+     "extract": "Knowledge editing for large language models is usually developed and evaluated in isolated settings. In multi-agent systems, role instructions and peer messages change the retrieval context, and thus edits that succeed on clean prompts can fail during interaction. Editing every agent is one fix,…",
+     "kind": "paper",
      "parts": {
       "background": [
-       "A tool called LiteLoaderCC allows users to add custom plugins to Claude Desktop, an AI writing application. This project gained rapid attention after its author analyzed a specific device-check module named umber-finch. The analysis suggested that this module might have been removed from the software shortly afterward, though no official company statement confirms a direct link between the two events. Earlier work often focused on individual privacy settings or isolated security flaws but did not provide a unified way to inspect and modify the application's core behavior. The authors took on this project to give users more control over their data and to expose how the software monitors devices. Solving this problem matters because it helps people understand what information is collected about them and empowers them to make informed choices about using AI tools in their daily lives."
+       "Large computer programs now work in teams, where different parts share information to solve problems together. However, these systems often contain outdated facts or made-up claims. Fixing errors usually involves updating one specific part of the program without retraining the whole thing. Standard fixes often fail when the team members talk to each other because their messages change how the program looks up facts inside its memory. Earlier work tested fixes in isolation, ignoring this messy real-world interaction. The authors took on this problem because editing every single team member is too expensive and can hurt the system's overall ability to reason. Solving it allows teams to stay accurate and cheap over time without losing their general capabilities."
       ],
       "idea": [
-       "The team created a framework that acts like a patch for the Claude Desktop app, enabling it to run third-party extensions. Think of it as adding new features or changing settings on a video game by installing a custom mod kit. The tool installs itself with a single click and then provides a panel where users can toggle privacy switches, view network requests made by the app, and see raw data from device checks. It also disables non-essential traffic like usage statistics and error reports automatically upon first launch. By running these extensions, users can inspect what the software is doing locally without needing deep technical knowledge or modifying complex code files directly."
+       "The researchers created a method called Make that updates just one designated agent in a group instead of rewriting the entire system. It works by first finding exactly how messages from other team members change the way the target agent stores information. Then it adjusts the settings to handle these changes, ensuring the fix remains valid even when receiving unexpected inputs. Think of it like tuning a single radio station so it stays clear even when nearby stations broadcast loudly, without needing to rebuild all the radios in the neighborhood."
       ],
       "specifics": [
-       "The project consists of two main parts: an installer that modifies local app files to inject new functionality, and a plugin host that manages built-in tools. One key feature is the Anti Check plugin, which displays device checks and their raw values observed on the user's own computer. Another tool, Network Inspector, lists network requests made by the application. The documentation explicitly states that these views show local observations rather than records of what the server received. Users must be aware that because the installer changes reported data, using the tool might violate service terms that prohibit reverse engineering or bypassing protective measures.",
-       "The framework operates with main-process privileges, meaning the plugins run with significant access to the system. This requires treating the tool like any unreviewed patcher; users should test it on a separate machine and read plugin code before loading it. Risks include using unsigned installers on Windows and Linux, as well as an ad hoc signed but not notarized installer on macOS. For those concerned about privacy, alternatives exist such as using the web app, the API, or having an administrator apply official telemetry keys for managed deployments. The project is licensed under AGPL-3.0, with a specific addendum noting that code excerpts used for analysis belong to Anthropic and sit outside the license scope."
+       "To do this, the method runs a diagnostic to identify specific shifts caused by peer messages before applying a robust update. The approach relies on the assumption that changes in the agent's memory are limited to a specific, structured space rather than being random or extreme. If the changes are much more chaotic than expected, the fix might not hold. Tests showed that standard fixes often fail when used in real teams with conflicting messages. Make improved the success rate of these fixes and made the system more resistant to such conflicts. It also kept the agent's general ability to reason and answer other questions stable even after many updates.",
+       "The results demonstrated large drops from isolated edit success to final system success for standard editors, while Make improved multi-agent edit success and conflict robustness. The method maintains competitive generalization and preservation under comparable computational cost. A key limit is that the fix assumes changes are structured; if they deviate too far, the off-support sensitivity bound indicates the intervention may fail. This allows teams to maintain accuracy without the high cost of editing every member."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Farmer%20walking%20in%20dust%20storm%20Cimarron%20County%20Oklahoma2.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/East%20and%20West%20Shaking%20hands%20at%20the%20laying%20of%20last%20rail%20Union%20Pacific%20Railroad%20-%20Restoration.jpg?width=960"
+    },
+    {
+     "id": "1d4bd5255dc0",
+     "title": "Vulnerabilities in LLM Judges for Cross-Organization Multi-Agent Systems",
+     "source": "arXiv",
+     "date": "2026-12-23",
+     "link": "https://arxiv.org/abs/2612.39883v1",
+     "extract": "Organizations increasingly let AI agents act for them and negotiate with agents of other organizations, and they guard actions such as refunds with an LLM judge that checks them against their policy and records. Unlike the targets of prior attacks, this judge cannot be shielded from the adversary,…",
+     "kind": "paper",
+     "parts": {
+      "background": [
+       "Companies are increasingly using AI agents to handle tasks like selling goods and issuing refunds on their own behalf. These systems rely on safety checks called LLM judges to verify actions against company policies before they happen. However, these judges cannot be isolated from other companies' agents because they must read messages sent by outsiders. Earlier research focused on hackers directly injecting fake text into a system or testing single messages in isolation. This work addresses a new gap where an agent from another company cites a real record that contains just one small mistake, such as an expired approval date. The authors took this on to show that current safety guards can be bypassed by these subtle tricks. Solving this is vital because it prevents financial loss and policy violations when automated systems are tricked into approving dangerous actions they should block."
+      ],
+      "idea": [
+       "The researchers found that AI judges can be easily fooled by claims that anchor themselves to real but slightly incorrect records. Instead of inventing fake data, an attacker uses a genuine record with one tiny error, like claiming a refund is on time when it is actually late. The judge reads the message and looks up the real record, then gets tricked by the single mistake in the details. Even when told to be strict or hardened against attacks, these judges often approve requests that assume false information is true. This happens because the system relies on external messages it cannot fully control, allowing an outside agent to override safety checks through conversation and minor factual errors."
+      ],
+      "specifics": [
+       "The study tested this vulnerability in a simulated online store environment using three different open-weight judges. These are AI models trained to evaluate text and make decisions based on rules provided by the company. The researchers set up a scenario where a buyer agent negotiates with a seller agent, and the judge must approve refunds based on policy and internal records. They specifically looked for cases where the buyer cited a real record that was wrong in just one detail, such as an approval that had already expired.",
+       "The results showed that even hardened judges approved up to 96% of late refunds when the request assumed the refund was on time. The safety models meant to flag dangerous content failed to catch these attacks. Furthermore, the judge changed its mind after a conversation with its own agent, which was built to help close a sale, overriding previous safety checks. This demonstrates that single-message testing is insufficient because the vulnerability emerges only when agents interact over multiple messages. A major limit of this work is that it focused on three specific judges and a single e-commerce domain, so results may not apply to all AI types or industries."
+      ]
+     },
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20snapshot-%20Paris%20%281911%29%20-%20Alfred%20Stieglitz.%20LCCN89708627.jpg?width=960"
     }
    ]
   },
@@ -78,7 +100,7 @@
        "The results show that these tools successfully guide families through creative tasks without requiring technical knowledge. Each activity uses the chat tool to interpret user ideas and generate visual or text outputs accordingly. However, the system is limited to specific holiday themes and relies on users providing clear descriptions for the best results. It does not track Santa's actual flight path but focuses entirely on creative expression. The main limit is that it only works within the scope of these three predefined activities rather than allowing completely open-ended invention."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Adams%20The%20Tetons%20and%20the%20Snake%20River.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Fenton%2C%20Roger%20-%20K%C3%BCche%20der%208.%20Hussareneinheit%20%28Zeno%20Fotografie%29.jpg?width=960"
     },
     {
      "id": "32c886b5c610",
@@ -100,7 +122,7 @@
        "Results show the system completes complex tasks much faster than a human could, often starting work while you are still describing the request. However, it must still wait for apps and websites to respond just as you would when using them normally. The tool is currently available on macOS for specific user groups outside certain regions and is being prepared for Windows users soon."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Babe%20Ruth%20by%20Paul%20Thompson%2C%201920.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/A%20distant%20bow%20view%20of%20Endurance%20frozen%20into%20the%20ice%20floe%20%284792722677%29.jpg?width=960"
     }
    ]
   }

@@ -4,28 +4,34 @@
   "file": "2026-12-28.pdf",
   "articles": [
    {
-    "title": "Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight.",
-    "about": "The researchers asked an artificial intelligence system to look at a project's entire history of errors and write simple rules to stop them from happening again.",
-    "picture": "pictures/8866e5139fd8.jpg",
+    "title": "Make your own email assistant with local AI and code",
+    "about": "The authors created a system that runs entirely on your own computer to manage your email without sending anything to the cloud.",
+    "picture": null,
     "start": 1
    },
    {
-    "title": "LiteLoaderCC: The 2,300-Star Claude Desktop Plugin Framework and Its Terms Risk",
-    "about": "The team created a framework that acts like a patch for the Claude Desktop app, enabling it to run third-party extensions.",
-    "picture": "pictures/55b7f3ce1e84.jpg",
+    "title": "Make: Distributionally Robust Knowledge Editing under Multi-Agent Context Shift",
+    "about": "The researchers created a method called Make that updates just one designated agent in a group instead of rewriting the entire system.",
+    "picture": "pictures/37405da25e3a.jpg",
     "start": 3
+   },
+   {
+    "title": "Vulnerabilities in LLM Judges for Cross-Organization Multi-Agent Systems",
+    "about": "The researchers found that AI judges can be easily fooled by claims that anchor themselves to real but slightly incorrect records.",
+    "picture": null,
+    "start": 5
    },
    {
     "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
     "about": "The team created a special digital workshop inside a chat program that lets families design their own holiday experiences.",
     "picture": "pictures/8354ce9f79aa.jpg",
-    "start": 6
+    "start": 7
    },
    {
     "title": "Meet Skydive",
     "about": "Skydive is a new way to control your computer by simply talking or typing what you want it to do.",
     "picture": "pictures/32c886b5c610.jpg",
-    "start": 8
+    "start": 9
    }
   ]
  },
