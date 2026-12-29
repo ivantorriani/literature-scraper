@@ -5,35 +5,35 @@
  "without_sources": [],
  "topics": [
   {
-   "id": "building-a-team-of-subagents-with-claude-code",
-   "title": "Building a team of subagents with Claude Code",
+   "id": "agentic-team-setups",
+   "title": "Agentic team setups",
    "articles": [
     {
-     "id": "8866e5139fd8",
-     "title": "Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight.",
-     "source": "The New Stack",
-     "date": "2026-12-28",
-     "link": "https://thenewstack.io/claude-generated-ci-checks/",
-     "extract": "Claude Code creator Boris Cherny prompted Claude to review a project’s entire bug history and to write CI checks that The post Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight. appeared first on The New Stack .",
+     "id": "27cd891fed38",
+     "title": "Make your own email assistant with local AI and code",
+     "source": "InfoWorld",
+     "date": "2026-12-24",
+     "link": "https://www.infoworld.com/article/4263328/make-your-own-email-assistant-with-local-ai-and-code.html",
+     "extract": "With “personal agents” like OpenClaw, Meta’s Muse, and OpenAI’s Dots all the rage, a lot of people seem willing to let unsupervised AI sift through their email. But if you care about privacy and security, you might balk at allowing a cloud-hosted AI agent to read your messages and possibly…",
      "kind": "blog"
     },
     {
-     "id": "55b7f3ce1e84",
-     "title": "LiteLoaderCC: The 2,300-Star Claude Desktop Plugin Framework and Its Terms Risk",
-     "source": "explainx.ai",
-     "date": "2026-12-28",
-     "link": "https://explainx.ai/blog/liteloadercc-claude-desktop-plugin-framework-2300-stars-terms-risks-december-2026?utm_source=rss&utm_medium=feed&utm_campaign=blog",
-     "extract": "LiteLoaderCC is an unofficial open-source loader that patches Claude Desktop to run plugins; its README warns it modifies app files, runs plugins with main-process rights, and may violate the terms.",
-     "kind": "blog"
+     "id": "37405da25e3a",
+     "title": "Make: Distributionally Robust Knowledge Editing under Multi-Agent Context Shift",
+     "source": "arXiv",
+     "date": "2026-12-24",
+     "link": "https://arxiv.org/abs/2612.40208v1",
+     "extract": "Knowledge editing for large language models is usually developed and evaluated in isolated settings. In multi-agent systems, role instructions and peer messages change the retrieval context, and thus edits that succeed on clean prompts can fail during interaction. Editing every agent is one fix,…",
+     "kind": "paper"
     },
     {
-     "id": "413f94192e25",
-     "title": "Human code review may not survive 2027",
-     "source": "The New Stack",
-     "date": "2026-12-28",
-     "link": "https://thenewstack.io/human-code-review-2027/",
-     "extract": "AI agents now write code faster than people can read it. Engineering leaders expect automated checks to take over, leaving humans to decide what's worth building. The post Human code review may not survive 2027 appeared first on The New Stack .",
-     "kind": "blog"
+     "id": "1d4bd5255dc0",
+     "title": "Vulnerabilities in LLM Judges for Cross-Organization Multi-Agent Systems",
+     "source": "arXiv",
+     "date": "2026-12-23",
+     "link": "https://arxiv.org/abs/2612.39883v1",
+     "extract": "Organizations increasingly let AI agents act for them and negotiate with agents of other organizations, and they guard actions such as refunds with an LLM judge that checks them against their policy and records. Unlike the targets of prior attacks, this judge cannot be shielded from the adversary,…",
+     "kind": "paper"
     }
    ]
   },

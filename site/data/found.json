@@ -1,190 +1,82 @@
 {
- "text": "Building my own team of subagents with Claude Code",
- "date": "2026-12-28",
+ "text": "The best agentic team setups. It would be best if you could pull up multiple articules that each list the specific agents on their team, the names of the agents, their prompts, and stuff like that",
+ "date": "2026-12-29",
  "subjects": [
   {
-   "title": "Building a team of subagents with Claude Code",
-   "asked": "Building my own team of subagents with Claude Code",
+   "title": "Agentic team setups",
+   "asked": "The best agentic team setups. It would be best if you could pull up multiple articules that each list the specific agents on their team, the names of the agents, their prompts, and stuff like that",
    "searches": [
-    "claude code agents",
-    "subagent automation",
-    "multi-agent ai systems"
+    "agentic team setups",
+    "agentic teams",
+    "multi-agent systems"
    ],
    "words": [
-    "claude code agents",
-    "subagent automation",
-    "multi-agent ai systems",
-    "claude",
-    "code",
-    "subagents",
-    "autonomous",
-    "orchestration",
-    "workflow",
-    "deployment",
-    "llm",
-    "collaboration",
-    "tasks",
-    "agents",
-    "framework"
+    "agentic team setups",
+    "agentic teams",
+    "multi-agent systems",
+    "agent swarm",
+    "prompt engineering",
+    "llm coordination",
+    "workflow automation",
+    "reliable agents",
+    "task delegation",
+    "system prompt",
+    "agent memory",
+    "tool use",
+    "human in loop",
+    "scalable architecture",
+    "agent framework"
    ],
    "own": [
     {
-     "name": "Claude Developers",
+     "name": "Philipp Schmid",
      "type": "feed",
-     "url": "https://claude.dev/rss.xml",
-     "trust": 2
-    },
-    {
-     "name": "JetBrains",
-     "type": "feed",
-     "url": "https://blog.jetbrains.com/ai/feed/",
+     "url": "https://www.philschmid.de/rss",
      "trust": 1
     },
     {
-     "name": "PyImageSearch",
+     "name": "arXiv",
+     "type": "arxiv",
+     "trust": 0.5,
+     "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22agentic%20team%20setups%22%20OR%20abs%3A%22agentic%20teams%22%20OR%20abs%3A%22multi-agent%20systems%22&sortBy=submittedDate&sortOrder=descending&max_results=100"
+    }
+   ],
+   "general": [
+    {
+     "name": "Martin Fowler",
      "type": "feed",
-     "url": "https://pyimagesearch.com/feed/",
+     "url": "https://martinfowler.com/feed.atom",
      "trust": 1
     },
     {
-     "name": "Code with Andrea",
+     "name": "Turing Post",
      "type": "feed",
-     "url": "https://codewithandrea.com/rss.xml",
-     "trust": 1
+     "url": "https://www.turingpost.com/feed",
+     "trust": 0.7
     },
     {
-     "name": "Simon Willison",
+     "name": "IBM Research",
      "type": "feed",
-     "url": "https://simonwillison.net/tags/coding-agents.atom",
-     "trust": 1
+     "url": "https://research.ibm.com/rss",
+     "trust": 0.5
+    },
+    {
+     "name": "Sierra",
+     "type": "feed",
+     "url": "https://sierra.ai/rss.xml",
+     "trust": 0.5
+    },
+    {
+     "name": "InfoWorld",
+     "type": "feed",
+     "url": "https://www.infoworld.com/feed/",
+     "trust": 0.5
     },
     {
      "name": "dev.to",
      "type": "feed",
      "url": "https://dev.to/feed/tag/agenticcoding",
      "trust": 0
-    }
-   ],
-   "general": [
-    {
-     "name": "BBC",
-     "type": "feed",
-     "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
-     "trust": 1
-    },
-    {
-     "name": "The Verge",
-     "type": "feed",
-     "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-     "trust": 1
-    },
-    {
-     "name": "Wired Security",
-     "type": "feed",
-     "url": "https://www.wired.com/feed/category/security/latest/rss",
-     "trust": 1
-    },
-    {
-     "name": "Just Security",
-     "type": "feed",
-     "url": "https://www.justsecurity.org/feed/",
-     "trust": 1
-    },
-    {
-     "name": "Lenny's Newsletter",
-     "type": "feed",
-     "url": "https://www.lennysnewsletter.com/feed",
-     "trust": 1
-    },
-    {
-     "name": "Latent Space",
-     "type": "feed",
-     "url": "https://www.latent.space/feed",
-     "trust": 1
-    },
-    {
-     "name": "Check Point Blog",
-     "type": "feed",
-     "url": "https://blog.checkpoint.com/feed/",
-     "trust": 0.5
-    },
-    {
-     "name": "Schneier",
-     "type": "feed",
-     "url": "https://www.schneier.com/feed/atom/",
-     "trust": 1
-    },
-    {
-     "name": "War on the Rocks",
-     "type": "feed",
-     "url": "https://warontherocks.com/feed/",
-     "trust": 1
-    },
-    {
-     "name": "Terence Tao",
-     "type": "feed",
-     "url": "https://terrytao.wordpress.com/feed/",
-     "trust": 1
-    },
-    {
-     "name": "MIT News",
-     "type": "feed",
-     "url": "https://news.mit.edu/rss/feed",
-     "trust": 1
-    },
-    {
-     "name": "Eurogamer",
-     "type": "feed",
-     "url": "https://www.eurogamer.net/feed",
-     "trust": 1
-    },
-    {
-     "name": "Armin Ronacher",
-     "type": "feed",
-     "url": "https://lucumr.pocoo.org/feed.atom",
-     "trust": 1
-    },
-    {
-     "name": "TechCrunch",
-     "type": "feed",
-     "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
-     "trust": 1
-    },
-    {
-     "name": "Pragmatic Engineer",
-     "type": "feed",
-     "url": "https://newsletter.pragmaticengineer.com/feed",
-     "trust": 1
-    },
-    {
-     "name": "Stack Overflow",
-     "type": "feed",
-     "url": "https://stackoverflow.blog/feed/",
-     "trust": 1
-    },
-    {
-     "name": "NeoTeo",
-     "type": "feed",
-     "url": "https://www.neoteo.com/en/feed",
-     "trust": 0.5
-    },
-    {
-     "name": "explainx.ai",
-     "type": "feed",
-     "url": "https://explainx.ai/blog/rss.xml",
-     "trust": 0.5
-    },
-    {
-     "name": "The New Stack",
-     "type": "feed",
-     "url": "https://thenewstack.io/feed/",
-     "trust": 0.7
-    },
-    {
-     "name": "Builder.io",
-     "type": "feed",
-     "url": "https://www.builder.io/blog/feed/xml",
-     "trust": 0.7
     }
    ]
   }
