@@ -1,5 +1,5 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "pages": 10,
  "failed_sources": [],
  "without_sources": [],
@@ -9,70 +9,70 @@
    "title": "Computer vision",
    "articles": [
     {
-     "id": "e69d04b12e6b",
-     "title": "Build a Core ML Object Detection App for macOS with RF-DETR",
-     "source": "Roboflow",
-     "date": "2026-12-29",
-     "link": "https://roboflow.com/blog/build-a-native-macos-app-with-rf-detr",
-     "extract": "Learn how to build a native macOS app that runs a fine-tuned RF-DETR model with Core ML. Export the model, check it against PyTorch, decode its outputs in Swift, and inspect PCBs from a camera, video or image files with a PASS, REVIEW or FAIL result.",
+     "id": "81375a9a8435",
+     "title": "Camera Calibration using OpenCV 5",
+     "source": "LearnOpenCV",
+     "date": "2026-12-30",
+     "link": "https://learnopencv.com/camera-calibration-reprojection-error/",
+     "extract": "Learn how to calibrate a camera with OpenCV 5 and Python. Find checkerboard corners, estimate lens distortion, and correct photos and video frames. The post Camera Calibration using OpenCV 5 first appeared on LearnOpenCV .",
      "kind": "blog",
      "parts": {
       "background": [
-       "Every electronic device begins as a bare printed circuit board, a flat metal sheet with copper paths that must be perfect before components are added. Finding tiny flaws like missing holes or broken paths by hand is slow and often leads to expensive failures later. Earlier work relied on heavy machine learning models that required powerful servers and constant internet access, which small factories and repair shops could not afford. This created a gap where advanced quality control was only available to large companies with expensive infrastructure. The authors took on this challenge to make high-level defect detection accessible to everyone. By solving this, they aim to let small businesses catch errors immediately without needing costly hardware or online connections, ensuring better products for all."
+       "Camera lenses often bend light, causing straight lines in a room to look curved near the edges of a photo. This distortion makes it hard to measure distances or analyze images accurately without expensive, specialized tools. Earlier methods required users to manually adjust settings or possess deep knowledge of 3D geometry and computer vision to fix these errors. The authors took on this problem because they wanted to create a simple way for anyone to correct camera behavior automatically. Solving this matters because it allows everyday cameras to be used for precise tasks like architectural surveys or quality control, removing the need for costly equipment."
       ],
       "idea": [
-       "The team created a simple app called PCB Inspector that runs directly on a standard Mac computer. It connects to a camera or reads images to look at bare circuit boards before parts are placed on them. The software uses a smart system trained to spot three specific problems: holes that were not drilled, rough edges along copper paths, and breaks in those paths. After checking each board, the app gives it one of three simple results: PASS, REVIEW, or FAIL. This tells the worker if the board is good, needs a second look by a human, or must be rejected. The whole process happens locally on the computer without needing a network connection or a separate server."
+       "The researchers found that taking photos of a flat checkerboard from different angles is enough to fix image warping. By knowing exactly where the corners of the board are in each photo, a computer can figure out how the lens bends light. It then uses this information to move pixels and make straight lines look straight again. Think of it like using a known ruler to measure how much a stretchy fabric has warped; once you know the ruler's true shape, you can correct the stretched view."
       ],
       "specifics": [
-       "The authors built this tool using a technology that lets machine learning models run directly inside an Apple device. They took a pre-trained system designed to find objects in images and adapted it for circuit boards. This system was converted into a format the Mac can understand and placed inside a single application bundle. The app accepts input from a USB camera, video files, or folders of images. It processes each frame by looking for the three defect types: missing holes where they should exist, ragged edges caused by small bites on copper traces, and open circuits where the metal path is broken.",
-       "The results are logged automatically in a file that records every board checked. If a board fails or needs review, the app saves an image showing exactly where the defects were found. The main limitation is that the model was tested on a specific Mac with limited memory, so performance might differ on other devices. Additionally, because the software uses the computer's standard processor rather than a specialized chip, it may be slightly slower than using dedicated hardware. Despite this, the tool provides immediate feedback and eliminates the need for expensive external servers or internet connections, making advanced inspection possible for small operations."
+       "The method works by capturing many clear photos of a checkerboard pattern. The software identifies the corners in each image and compares their real positions with where they appear in the photo. This comparison builds a mathematical model that describes how the lens distorts light. The study tested two models; the more complex one allowed for greater flexibility near the edges, predicting corner locations much more accurately than the standard model, especially when the board was far from the center of the image.",
+       "The results show that saving these calculated settings lets users apply the same correction to any photo taken with that specific camera. This is useful for measuring distances in fields like manufacturing or construction. However, the method relies on having enough clear photos to build an accurate model. If there are too few images or if they are too distorted, the results may not be reliable. The approach uses standard open-source tools to process these images without needing specialized knowledge of complex geometry."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Blue%20Marble%20%285052124705%29.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Buster%20Keaton%20on%20the%20cow-catcher%20in%20The%20General.jpg?width=960"
     },
     {
-     "id": "0b6fef543d46",
-     "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
+     "id": "ca72a5ad3fba",
+     "title": "Multi-Label Image Classification: How to Train with YOLO",
+     "source": "Ultralytics",
+     "date": "2026-12-30",
+     "link": "https://www.ultralytics.com/blog/multi-label-image-classification",
+     "extract": "Multi-label image classification gives one photo every label that applies. Learn how to label data, train Ultralytics YOLO and set a threshold per label.",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Safety checks often require confirming several items at once, like a worker wearing both a helmet and a vest. Standard tools usually pick only one answer per photo, missing these combinations. Earlier work struggled with incomplete data where some items were forgotten during tagging, leading to wrong conclusions. The authors took this on because simple programs cannot handle multiple true answers for a single image without complex setups. Solving this allows detailed safety inspections using standard tools instead of building separate systems for every check."
+      ],
+      "idea": [
+       "The team created a way to teach a common image tool to recognize many features in one photo at the time. Imagine asking a student to list all visible fruits in a basket rather than picking just one. The program scores each item separately, keeping those that meet a specific importance level. This setup lets it confirm multiple things like stripes and long sleeves exist together without needing to know their exact positions or counts."
+      ],
+      "specifics": [
+       "The method uses a standard image tool called YOLO, which normally picks one class but can be switched to pick several if trained on data containing boxes around items. A box is simply a rectangle drawn around an object to mark its location. The program treats each label independently, so missing tags in the training data do not automatically mean an item is absent. Instead, gaps in data must be fixed by tagging one label at a time and ignoring unchecked images.",
+       "Results show that setting a high threshold for critical labels helps catch rare cases like missing safety gear. A threshold acts as a cutoff score; only items scoring above this line are considered present. Different items need different cutoffs because some, like missing equipment, matter more than others. The main limit is that the model fails if training data is incomplete or thresholds are not tuned correctly for each specific label."
+      ]
+     },
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Raising%20the%20Flag%20on%20Iwo%20Jima%2C%20larger%20-%20edit1.jpg?width=960"
+    },
+    {
+     "id": "fbb0de0de2ca",
+     "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
      "source": "arXiv",
-     "date": "2026-12-28",
-     "link": "https://arxiv.org/abs/2612.45136v1",
-     "extract": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to train them. Human preference datasets are costly to collect and typically rely on post-hoc comparisons of sampled images, which provide…",
+     "date": "2026-12-29",
+     "link": "https://arxiv.org/abs/2612.47147v1",
+     "extract": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter…",
      "kind": "paper",
      "parts": {
       "background": [
-       "AI models that create images from text need to know which results are better. Usually, humans choose between two images, but this is expensive and often misses specific mistakes because the differences are random. Earlier attempts used text rules or other AI judges, but these rely on unreliable guesses rather than direct visual checks. The authors wanted a way to build clear examples of good and bad images where the difference is exact and verifiable. This matters because it allows AI systems to learn from structured errors instead of vague human opinions, making them more reliable at spotting specific failures without needing costly human input every time."
+       "Modern video generators create images that look real but often break the laws of physics, showing cars driving through walls or objects passing through each other. This matters because realistic simulations are essential for training robots and creating believable digital worlds. Earlier attempts to fix this relied on expensive 3D software that could distort shapes or change planned movements during rendering. Previous code-based methods were also limited to simple graphics rather than real-world photographs. The authors took on this challenge to build a simpler, cheaper system that avoids complex external engines entirely. Solving this problem offers a new way to generate physically accurate videos without the high costs and limitations of current specialized tools."
       ],
       "idea": [
-       "The team built a system that writes a simple code program to draw an image, then makes a small, planned change to the code to create a second version with a specific flaw. Because the difference is written in the code instructions rather than hidden in the pixels, the system can prove exactly what changed. This method helps AI judges learn to spot specific mistakes more accurately and helps image generators follow user instructions better by training on these clear, checkable examples of right and wrong outcomes."
+       "The team created a system called PixelWorld that lets an artificial intelligence write and run code to make videos directly from scratch. Instead of using heavy 3D software or complex rendering steps, the model writes a program that describes how objects should move and interact in the real world. It then executes this program to calculate exactly what each pixel in the video frame should look like. This approach allows the system to handle physics naturally, ensuring that things bounce, roll, and collide correctly without needing to follow fixed rules from a simulator or relying on expensive external engines."
       ],
       "specifics": [
-       "The process starts with a text prompt that turns into a visual code program, similar to how SVG files draw graphics using editable shapes and colors. The system then derives exact rules from the prompt to create a pair of images where one has a specific error defined in the code, such as a wrong color or misplaced object. It generates these pairs by either editing the original program or creating new ones that violate the target rule, then runs checks to ensure the intended difference exists before keeping the pair for training.",
-       "Results show that models trained on this data improved their ability to judge image quality and follow instructions compared to those trained only on human choices. However, the system has a limit: it only works for differences that can be described in code, like positions and colors, and cannot handle artistic style or realistic details that are too complex to specify with simple rules."
+       "The researchers built a framework where a large language model writes Python code to define scene dynamics. They tested this across nine different types of video tasks, including physical interactions and robot movements. The results showed that their system produced better outcomes than existing video generators while using less computing power than commercial services. A key finding was that the method could achieve lower generation costs even when compared to paid video APIs.",
+       "The system works by having the model write a script that calculates how a scene should look and move, then outputs raw image data directly. This bypasses the need for diffusion models or separate rendering steps. However, the current version relies on the language model's ability to write correct code without errors. It has not yet been tested on very long or complex scenes with many interacting objects. While powerful, the method is limited by the model's coding accuracy and the complexity of the scenarios it can currently handle."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Carleton%20Emmons%20Watkins%20-%20Down%20the%20Valley%2C%20Yosemite%2C%20Cathedral%20Rocks%2C%20El%20Capitan%2C%20Yosemite%20-%20Google%20Art%20Project.jpg?width=960"
-    },
-    {
-     "id": "25f1d67083d6",
-     "title": "AI-Personalized Yoga: Health Tech's Next Frontier",
-     "source": "dev.to",
-     "date": "2026-12-29",
-     "link": "https://dev.to/sharathjapa/ai-personalized-yoga-health-techs-next-frontier-59i9",
-     "extract": "AI-Personalized Yoga: Health Tech's Next Frontier Yoga is practiced by millions worldwide, yet every practitioner receives essentially the same generic sequences regardless of their body, condition, or goals. A 2026 blue-sky paper from Srivastava, Gupta, and colleagues argues that AI can close this…",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Millions practice yoga worldwide, yet most receive generic instructions that ignore individual injuries or health goals. This one-size-fits-all approach risks safety for those with specific conditions while failing to maximize benefits for others. Earlier work focused on AI for general sports training but overlooked the unique needs of yoga, which combines physical movement with breathing and meditation. These mental and physiological dimensions are difficult to measure with current technology. The authors took on this challenge to map the technical hurdles preventing reliable, personalized yoga systems. Solving these problems could make exercise safer and more effective for millions, potentially reshaping public health outcomes by tailoring wellness routines to individual bodies and minds."
-      ],
-      "idea": [
-       "The authors found that existing AI tools cannot yet handle the complex nature of yoga practice. They identified three main gaps: cameras struggle to see limbs when they cross the body or when people are in extreme positions, and current systems fail when lighting changes or camera angles vary. Additionally, breathing and meditation states are hard to track accurately with sensors. The core idea is that a future system must combine camera data with wearable devices to monitor both physical posture and internal signals like breath. It would also need built-in safety checks to warn users about poses that might worsen an injury before suggesting any movement."
-      ],
-      "specifics": [
-       "To build such a system, researchers must solve several engineering problems. First, computer vision models need to recognize body parts even when limbs block each other or when people stretch into unusual ranges of motion not seen in standard datasets. Second, the AI must adapt to different body types, clothing choices, and unpredictable home lighting conditions rather than relying on controlled studio environments. Third, developers must integrate wearable sensors to capture breathing patterns and mental focus levels, which are central to yoga but currently ignored by most posture-tracking software.",
-       "The results show that while personalized programs can improve flexibility and prevent injuries in sports, applying this to yoga requires new methods. A key limit is that any system developed must be tested on diverse populations, including people in low-income areas with different body types and varying access to technology. Without testing across these groups, the system might fail for those who do not fit the demographic data used to train it. The work outlines a path forward but confirms that current AI models are not yet ready for real-world yoga instruction without significant improvements."
-      ]
-     },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/1944%20NormandyLST%20clean.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Douglas%20MacArthur%20lands%20Leyte1.jpg?width=960"
     }
    ]
   },
@@ -81,51 +81,48 @@
    "title": "Latest company research",
    "articles": [
     {
-     "id": "b0c1dfa64310",
-     "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+     "id": "148266f9b817",
+     "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
      "source": "OpenAI",
-     "date": "2026-12-09",
-     "link": "https://openai.com/index/mazda-openai-automotive-design-astra",
-     "extract": "Mazda and OpenAI explore AI agents for automotive design, using simulations to test crash components, improve aerodynamics, and inform future research.",
+     "date": "2026-12-11",
+     "link": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+     "extract": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
      "kind": "blog",
      "parts": {
       "background": [
-       "Car safety and efficiency depend on how well parts handle collisions and manage airflow, but finding the best shapes is difficult because testing each option requires slow computer simulations. Earlier methods relied on humans testing designs one by one, which limited creativity and speed. This work addresses that gap by using AI to automatically test thousands of shapes at once. The authors took this on to let engineers explore more creative solutions without being stuck waiting for results. Solving this problem matters because it allows teams to find better car parts faster while still ensuring they meet strict safety and performance standards."
+       "Web browsers are how most people reach the internet, making their security vital against spies and device hijackers. Finding flaws in this massive code is hard because errors can be subtle or hidden. Earlier methods relied on slow manual checks that struggled with such complexity. This team took on the challenge to make browsers safer and faster to fix. Solving this matters because it protects millions of users from attacks while allowing companies to patch problems much quicker than before."
       ],
       "idea": [
-       "The team used artificial intelligence to redesign two key car parts: a crash can that crumples during accidents and a front panel that guides air over the vehicle. The AI acts like a smart explorer that tries many different shapes quickly, learns from each test, and shares what it finds with other AI helpers working on different parts at the same time. This approach lets engineers find designs that absorb more crash energy or reduce air resistance without needing to wait days for every single option to be checked by traditional computers."
+       "The researchers built a system where artificial intelligence acts like a helpful partner to human engineers. One part of the AI looks at specific pieces of code, finds mistakes, and suggests how to fix them. A second part then checks if those suggestions actually work or if they created new problems. This double-check process helps humans focus on real issues without wasting time on false alarms."
       ],
       "specifics": [
-       "The process involved training the AI to predict how a design would perform based on past data, so it could test over 1,200 options in just four hours instead of weeks. However, the AI had to verify its guesses with full simulations to ensure accuracy, as its predictions are only as good as the information used to teach them. In one case, the AI found a crash can shape that absorbed nearly twice as much energy as a simple rectangle while keeping the force on the car the same. For airflow, it reshaped a front panel to reduce pressure loss, though this initially increased drag at the rear of the car because air redirected around the sides disrupted the wake behind the vehicle.",
-       "The results showed that combining findings from multiple AI agents could reduce total drag by nearly 10% after further adjustments. A major limit is that some designs might exploit errors in the AI's predictions rather than improving real-world performance, meaning engineers must always review the final choices carefully."
+       "The team used a specific type of artificial intelligence called GPT-6 Cyber to analyze the browser's code. They set up a workflow where one agent tests parts of the code for crashes, while a second agent verifies if the first agent's actions caused the error or if the fix is valid. This second check reduces mistakes significantly. The system found 146 errors in about three weeks, including 17 high-severity ones. Human engineers then reviewed the evidence and made final changes before adding them to the browser.",
+       "The results show that this approach discovered many more bugs than previous years while keeping false alarms very low. However, the system is not perfect; it can sometimes miss rare errors or suggest fixes that do not fully solve a problem. The team uses feedback from engineers to improve the pipeline over time. This setup allows companies to build similar security tools for their own products by combining AI testing with human verification steps."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Endurance%20in%20Antarctica%2C%201915%20Hurley%20a090007.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Wright-Glider-LC-DIG-ppprs-00571.jpg?width=960"
     },
     {
-     "id": "ab9a86ea9384",
-     "title": "How much water and electricity does AI use?",
-     "source": "OpenAI",
+     "id": "0736da74125a",
+     "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+     "source": "Hugging Face",
      "date": "2026-12-09",
-     "link": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
-     "extract": "New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries. Explore the findings, methodology and limits.",
+     "link": "https://huggingface.co/blog/recall-eval",
+     "extract": "",
      "kind": "blog",
      "parts": {
       "background": [
-       "People worry about how much energy AI uses, but earlier estimates varied wildly. Some claims suggested a single email used as much water as a bottle, while others said only a few drops. This lack of consistency made it hard to compare studies or understand the real impact. The authors wanted to fill this gap by looking at actual data from their own data centers. They measured both the direct water used to cool servers and the indirect water needed to generate electricity.",
-       "This work provides a clear, real-world baseline for the resources used by AI chatbots. It matters because it helps users and policymakers understand the true cost of using AI, allowing for better decisions about technology and infrastructure. The study only covers U.S. sites and does not include the water used to build chips or train models."
+       "Coding agents act like digital assistants that write software, but they often forget past work because their logs are just archives rather than active memory. This matters because developers need tools that remember previous decisions to avoid repeating mistakes and wasting time. Earlier tests measured memory using chat histories, which do not match the complex tool calls found in real coding sessions. The authors took on this problem to create a proper test set based on actual agent logs instead of fake conversations. Solving this gap allows builders to verify if their tools truly remember or simply guess answers."
       ],
       "idea": [
-       "The amount of water and power needed to answer an AI question depends heavily on the type of question asked. Simple queries, like asking for recipe advice, use very little energy and water. Complex tasks, such as analyzing scientific data, use significantly more resources. The study reports three numbers for each measure: the typical query, the average usage, and a high-end estimate that includes some of the biggest requests.",
-       "This approach gives a fuller picture of the environmental cost by including emissions from electricity generation. It shows that while individual queries seem small, the total footprint grows as more people use these systems daily. Understanding this variation helps companies plan for their specific needs without guessing based on inconsistent past data."
+       "The team built a new testing kit called recall-eval to check how well memory tools work for coding agents. It contains questions designed to be tricky, asking about past actions without giving away the answer in the question itself. A tool called funes was tested against this kit and performed well when it combined different search methods and used earlier discussion context. This approach helps ensure that software assistants can reliably find information from their own history without making things up."
       ],
       "specifics": [
-       "The team analyzed over a quarter of their AI processing capacity to find that resources depend heavily on the question. They measured direct water use at the data center and indirect water used by power plants to generate electricity. Emissions are greenhouse gases released when electricity is generated, which adds to the total environmental cost.",
-       "For electricity, the median usage is about 0.33 watt-hours, similar to a TV running for 15 seconds. The average usage is higher, about 2.9 watt-hours, which is a little over two minutes of TV. Water use at the data center varies too; the median amount is 0.002 milliliters, about the size of a sesame seed, while the average is 0.97 milliliters, about a fifth of a teaspoon.",
-       "When including water needed to generate electricity, total usage rises further. The average query produces about 1.5 grams of CO₂ equivalent, roughly the emissions from driving a car for 20 feet. A company planning to build an AI system could use these figures to estimate its environmental footprint or design a custom water plan for each location."
+       "The researchers created a dataset named recall-eval containing 676 questions across six sets in English, Chinese, and Portuguese. Four sets came from real coding agent transcripts, while two served as clean controls using only chat messages. Each question targets specific past events like user decisions or test outcomes without sharing four words with the answer message. This design prevents simple keyword matching from finding the correct response.",
+       "To evaluate a memory tool, users ingest the dataset and run a scoring script that checks if the tool finds the right message. The results show that funes works best when it uses both keyword search and semantic search together. A key limit is that the tool was tuned specifically for this dataset, so its performance might drop on other types of data."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ocean%20Camp%20established%20on%20the%20ice%2C%20Weddell%20Sea%20%284792720221%29.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/NASA%20Unveils%20Celestial%20Fireworks%20as%20Official%20Hubble%2025th%20Anniversary%20Image.jpg?width=960"
     }
    ]
   }

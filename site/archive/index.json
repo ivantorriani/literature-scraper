@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-30",
+  "file": "2026-12-30.pdf",
+  "articles": [
+   {
+    "title": "Camera Calibration using OpenCV 5",
+    "about": "The researchers found that taking photos of a flat checkerboard from different angles is enough to fix image warping.",
+    "picture": "pictures/81375a9a8435.jpg",
+    "start": 1
+   },
+   {
+    "title": "Multi-Label Image Classification: How to Train with YOLO",
+    "about": "The team created a way to teach a common image tool to recognize many features in one photo at the time.",
+    "picture": "pictures/ca72a5ad3fba.jpg",
+    "start": 3
+   },
+   {
+    "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+    "about": "The team created a system called PixelWorld that lets an artificial intelligence write and run code to make videos directly from scratch.",
+    "picture": "pictures/fbb0de0de2ca.jpg",
+    "start": 5
+   },
+   {
+    "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+    "about": "The researchers built a system where artificial intelligence acts like a helpful partner to human engineers.",
+    "picture": null,
+    "start": 7
+   },
+   {
+    "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+    "about": "The team built a new testing kit called recall-eval to check how well memory tools work for coding agents.",
+    "picture": "pictures/0736da74125a.jpg",
+    "start": 9
+   }
+  ]
+ },
+ {
   "date": "2026-12-29",
   "file": "2026-12-29.pdf",
   "articles": [
