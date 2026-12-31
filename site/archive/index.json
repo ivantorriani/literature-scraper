@@ -1,5 +1,41 @@
 [
  {
+  "date": "2026-12-31",
+  "file": "2026-12-31.pdf",
+  "articles": [
+   {
+    "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
+    "about": "",
+    "picture": null,
+    "start": 1
+   },
+   {
+    "title": "How to Build a Digital Twin with Computer Vision",
+    "about": "The team built a system that uses AI to read pictures from multiple cameras and construct a complete 3D map of a warehouse floor.",
+    "picture": "pictures/f4727778f1f3.jpg",
+    "start": 3
+   },
+   {
+    "title": "OCR Without Neural Nets",
+    "about": "The team created a text-reading system that works like a puzzle solver instead of a guessing machine.",
+    "picture": null,
+    "start": 5
+   },
+   {
+    "title": "Millennium expands access to OpenAI models and expertise",
+    "about": "The main idea is that a large investment company and an AI creator have formed a long-term partnership to improve how these tools are used.",
+    "picture": null,
+    "start": 7
+   },
+   {
+    "title": "Accurate, robust transcription for real-world audio",
+    "about": "The researchers created two new systems that turn speech into text better than before.",
+    "picture": "pictures/b8dff423593c.jpg",
+    "start": 9
+   }
+  ]
+ },
+ {
   "date": "2026-12-30",
   "file": "2026-12-30.pdf",
   "articles": [

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "pages": 10,
  "failed_sources": [],
  "without_sources": [],
@@ -9,70 +9,59 @@
    "title": "Computer vision",
    "articles": [
     {
-     "id": "81375a9a8435",
-     "title": "Camera Calibration using OpenCV 5",
-     "source": "LearnOpenCV",
-     "date": "2026-12-30",
-     "link": "https://learnopencv.com/camera-calibration-reprojection-error/",
-     "extract": "Learn how to calibrate a camera with OpenCV 5 and Python. Find checkerboard corners, estimate lens distortion, and correct photos and video frames. The post Camera Calibration using OpenCV 5 first appeared on LearnOpenCV .",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Camera lenses often bend light, causing straight lines in a room to look curved near the edges of a photo. This distortion makes it hard to measure distances or analyze images accurately without expensive, specialized tools. Earlier methods required users to manually adjust settings or possess deep knowledge of 3D geometry and computer vision to fix these errors. The authors took on this problem because they wanted to create a simple way for anyone to correct camera behavior automatically. Solving this matters because it allows everyday cameras to be used for precise tasks like architectural surveys or quality control, removing the need for costly equipment."
-      ],
-      "idea": [
-       "The researchers found that taking photos of a flat checkerboard from different angles is enough to fix image warping. By knowing exactly where the corners of the board are in each photo, a computer can figure out how the lens bends light. It then uses this information to move pixels and make straight lines look straight again. Think of it like using a known ruler to measure how much a stretchy fabric has warped; once you know the ruler's true shape, you can correct the stretched view."
-      ],
-      "specifics": [
-       "The method works by capturing many clear photos of a checkerboard pattern. The software identifies the corners in each image and compares their real positions with where they appear in the photo. This comparison builds a mathematical model that describes how the lens distorts light. The study tested two models; the more complex one allowed for greater flexibility near the edges, predicting corner locations much more accurately than the standard model, especially when the board was far from the center of the image.",
-       "The results show that saving these calculated settings lets users apply the same correction to any photo taken with that specific camera. This is useful for measuring distances in fields like manufacturing or construction. However, the method relies on having enough clear photos to build an accurate model. If there are too few images or if they are too distorted, the results may not be reliable. The approach uses standard open-source tools to process these images without needing specialized knowledge of complex geometry."
-      ]
-     },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Buster%20Keaton%20on%20the%20cow-catcher%20in%20The%20General.jpg?width=960"
-    },
-    {
-     "id": "ca72a5ad3fba",
-     "title": "Multi-Label Image Classification: How to Train with YOLO",
-     "source": "Ultralytics",
-     "date": "2026-12-30",
-     "link": "https://www.ultralytics.com/blog/multi-label-image-classification",
-     "extract": "Multi-label image classification gives one photo every label that applies. Learn how to label data, train Ultralytics YOLO and set a threshold per label.",
-     "kind": "blog",
-     "parts": {
-      "background": [
-       "Safety checks often require confirming several items at once, like a worker wearing both a helmet and a vest. Standard tools usually pick only one answer per photo, missing these combinations. Earlier work struggled with incomplete data where some items were forgotten during tagging, leading to wrong conclusions. The authors took this on because simple programs cannot handle multiple true answers for a single image without complex setups. Solving this allows detailed safety inspections using standard tools instead of building separate systems for every check."
-      ],
-      "idea": [
-       "The team created a way to teach a common image tool to recognize many features in one photo at the time. Imagine asking a student to list all visible fruits in a basket rather than picking just one. The program scores each item separately, keeping those that meet a specific importance level. This setup lets it confirm multiple things like stripes and long sleeves exist together without needing to know their exact positions or counts."
-      ],
-      "specifics": [
-       "The method uses a standard image tool called YOLO, which normally picks one class but can be switched to pick several if trained on data containing boxes around items. A box is simply a rectangle drawn around an object to mark its location. The program treats each label independently, so missing tags in the training data do not automatically mean an item is absent. Instead, gaps in data must be fixed by tagging one label at a time and ignoring unchecked images.",
-       "Results show that setting a high threshold for critical labels helps catch rare cases like missing safety gear. A threshold acts as a cutoff score; only items scoring above this line are considered present. Different items need different cutoffs because some, like missing equipment, matter more than others. The main limit is that the model fails if training data is incomplete or thresholds are not tuned correctly for each specific label."
-      ]
-     },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Raising%20the%20Flag%20on%20Iwo%20Jima%2C%20larger%20-%20edit1.jpg?width=960"
-    },
-    {
-     "id": "fbb0de0de2ca",
-     "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+     "id": "71da4f5936c1",
+     "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
      "source": "arXiv",
-     "date": "2026-12-29",
-     "link": "https://arxiv.org/abs/2612.47147v1",
-     "extract": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter…",
+     "date": "2026-12-30",
+     "link": "https://arxiv.org/abs/2612.48085v1",
+     "extract": "Scaling generalist world action models (WAMs) has outgrown robot teleoperation alone, making public human, handheld, and robotic videos a compelling foundation. Yet weaving them faces moving head versus fixed robot cameras, unstructured narrations and articulated hands versus grippers and…",
+     "kind": "paper",
+     "parts": null,
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Marilyn%20Monroe%20Niagara.png?width=960"
+    },
+    {
+     "id": "f4727778f1f3",
+     "title": "How to Build a Digital Twin with Computer Vision",
+     "source": "Roboflow",
+     "date": "2026-12-31",
+     "link": "https://roboflow.com/blog/digital-twin-with-computer-vision",
+     "extract": "Learn how to turn camera feeds into a live 3D map, from reconstructing the space to tracking people and equipment as they move between views.",
+     "kind": "blog",
+     "parts": {
+      "background": [
+       "Creating a virtual copy of a physical warehouse is vital for logistics companies to manage operations without walking the floors. However, cameras often provide blurry or distorted images that lack enough data to build an accurate map on their own. Earlier methods required expensive pre-existing floor plans or detailed camera settings, which many facilities do not have. This research addresses that gap by showing how artificial intelligence can turn raw camera footage into a usable 3D map from scratch. Solving this problem allows companies to create digital twins without costly setup, enabling real-time monitoring of workers and equipment in any standard warehouse environment."
+      ],
+      "idea": [
+       "The team built a system that uses AI to read pictures from multiple cameras and construct a complete 3D map of a warehouse floor. It works like a puzzle solver that fits together different views to find walls, doors, and loading docks without needing a blueprint beforehand. Once the map exists, the system tracks moving objects by identifying where their feet touch the ground or where forklift wheels meet the floor. By grouping these positions over time, it follows people and machines as they move through the space, updating the virtual model instantly to reflect real-world activity."
+      ],
+      "specifics": [
+       "To achieve this, the researchers tested three different AI models using forty-two images taken from standard and fisheye cameras in a test warehouse. They also created a method to calibrate the cameras by measuring straight lines in the photos to estimate lens width and align different views into one consistent map. The system identifies fixed features like walls first, then adds moving objects later by matching them across camera angles at the same moment. A key technical step involves using visual clues and shared landmarks to estimate where each camera sits relative to others, even when exact locations are unknown.",
+       "The results showed that one specific model produced a map closely matching the real building, while another incorrectly placed loading docks, which could block aisles. The main limitation is that the system was tested on a specific warehouse with known angles and a specific group of workers wearing similar outfits. It remains unclear how well it would perform in a new building or with a different set of people, as training data included only that original crew."
+      ]
+     },
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20rigging%20of%20the%20%27Endurance%27%20encrusted%20with%20RIME%20crystals%2C%201915%20-%20photographed%20by%20Frank%20Hurley%20%283535427008%29.jpg?width=960"
+    },
+    {
+     "id": "77eb1d8aaf49",
+     "title": "OCR Without Neural Nets",
+     "source": "Hugging Face Daily Papers",
+     "date": "2026-12-30",
+     "link": "https://arxiv.org/abs/2612.47867",
+     "extract": "Deep learning has transformed optical character recognition (OCR), yet much of the process by which a machine reads remains hidden inside a black box. OCR Without Neural Nets is an ambitious experiment in making the entire act of reading open to inspection. We return to classical image processing…",
      "kind": "paper",
      "parts": {
       "background": [
-       "Modern video generators create images that look real but often break the laws of physics, showing cars driving through walls or objects passing through each other. This matters because realistic simulations are essential for training robots and creating believable digital worlds. Earlier attempts to fix this relied on expensive 3D software that could distort shapes or change planned movements during rendering. Previous code-based methods were also limited to simple graphics rather than real-world photographs. The authors took on this challenge to build a simpler, cheaper system that avoids complex external engines entirely. Solving this problem offers a new way to generate physically accurate videos without the high costs and limitations of current specialized tools."
+       "Computers often struggle to read text from images because modern systems act like black boxes. Their internal logic is hidden, making it impossible to understand why a mistake occurred or how to fix it. This lack of transparency creates safety risks and erodes trust in automated tools used for scanning documents or reading signs. Earlier methods were either too slow or relied on complex neural networks that obscured their decision-making process. The authors took on this challenge to build a reader that uses only basic image analysis, ensuring every step can be traced back to the original picture. Solving this problem allows users to see exactly how a system arrives at an answer, which is essential for debugging and adapting tools to specific needs without relying on opaque algorithms."
       ],
       "idea": [
-       "The team created a system called PixelWorld that lets an artificial intelligence write and run code to make videos directly from scratch. Instead of using heavy 3D software or complex rendering steps, the model writes a program that describes how objects should move and interact in the real world. It then executes this program to calculate exactly what each pixel in the video frame should look like. This approach allows the system to handle physics naturally, ensuring that things bounce, roll, and collide correctly without needing to follow fixed rules from a simulator or relying on expensive external engines."
+       "The team created a text-reading system that works like a puzzle solver instead of a guessing machine. It looks at the shapes of letters and the empty spaces between them to figure out what words are written. By comparing new images against stored examples of known characters, it can identify text across many different languages and styles. This approach lets anyone inspect the system's work, showing clearly why it made a specific choice or where an error happened, unlike hidden commercial tools that cannot be easily opened up for review."
       ],
       "specifics": [
-       "The researchers built a framework where a large language model writes Python code to define scene dynamics. They tested this across nine different types of video tasks, including physical interactions and robot movements. The results showed that their system produced better outcomes than existing video generators while using less computing power than commercial services. A key finding was that the method could achieve lower generation costs even when compared to paid video APIs.",
-       "The system works by having the model write a script that calculates how a scene should look and move, then outputs raw image data directly. This bypasses the need for diffusion models or separate rendering steps. However, the current version relies on the language model's ability to write correct code without errors. It has not yet been tested on very long or complex scenes with many interacting objects. While powerful, the method is limited by the model's coding accuracy and the complexity of the scenarios it can currently handle."
+       "The researchers built this tool using only standard programming libraries and no neural networks. They trained the system on hundreds of thousands of character shapes drawn directly from font files, allowing it to learn visual patterns without complex mathematical models. The system first finds text regions in an image, then breaks them down into individual characters by analyzing their outlines and gaps. It uses a statistical method called ridge regression to match these shapes against its library of known examples. This technique helps the system decide where one character ends and the next begins, even when letters are connected or written in decorative styles.",
+       "Testing showed that this simple approach outperformed a popular commercial reader on sixteen out of thirty-five different tasks involving English, Chinese, Arabic, and other scripts. The results prove that basic image analysis can be highly effective for many real-world reading jobs. However, the system has limits; it performs poorly when faced with writing styles or scripts it was never trained to recognize. Despite this, the open-source code allows developers to study the logic behind every decision and adapt the tool for their own projects without needing deep technical expertise."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Douglas%20MacArthur%20lands%20Leyte1.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Martin%20Luther%20King%20-%20I%20Have%20a%20Dream.jpg?width=960"
     }
    ]
   },
@@ -81,48 +70,51 @@
    "title": "Latest company research",
    "articles": [
     {
-     "id": "148266f9b817",
-     "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+     "id": "298f36048600",
+     "title": "Millennium expands access to OpenAI models and expertise",
      "source": "OpenAI",
-     "date": "2026-12-11",
-     "link": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-     "extract": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+     "date": "2026-12-08",
+     "link": "https://openai.com/index/millennium-expands-openai-access",
+     "extract": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
      "kind": "blog",
      "parts": {
       "background": [
-       "Web browsers are how most people reach the internet, making their security vital against spies and device hijackers. Finding flaws in this massive code is hard because errors can be subtle or hidden. Earlier methods relied on slow manual checks that struggled with such complexity. This team took on the challenge to make browsers safer and faster to fix. Solving this matters because it protects millions of users from attacks while allowing companies to patch problems much quicker than before."
+       "Financial firms are increasingly using artificial intelligence to analyze data and make decisions, but it is unclear how well these tools work in complex business settings. These powerful tools can process large amounts of information quickly, yet their accuracy for serious financial choices remains uncertain. Earlier work did not clearly show how to integrate these systems into daily operations effectively. The authors took on this challenge because they wanted to learn how to better connect AI tools with the real work of investment companies. Solving this matters because it helps firms get more value from expensive technology without needing to build their own internal teams from scratch."
       ],
       "idea": [
-       "The researchers built a system where artificial intelligence acts like a helpful partner to human engineers. One part of the AI looks at specific pieces of code, finds mistakes, and suggests how to fix them. A second part then checks if those suggestions actually work or if they created new problems. This double-check process helps humans focus on real issues without wasting time on false alarms."
+       "The main idea is that a large investment company and an AI creator have formed a long-term partnership to improve how these tools are used. Instead of working alone, the firm brings in outside experts who work directly with its leaders and staff. This setup allows them to find new ways to apply the technology to research and daily operations. Think of it like hiring a specialized coach to help a sports team play better rather than trying to teach the game entirely on your own."
       ],
       "specifics": [
-       "The team used a specific type of artificial intelligence called GPT-6 Cyber to analyze the browser's code. They set up a workflow where one agent tests parts of the code for crashes, while a second agent verifies if the first agent's actions caused the error or if the fix is valid. This second check reduces mistakes significantly. The system found 146 errors in about three weeks, including 17 high-severity ones. Human engineers then reviewed the evidence and made final changes before adding them to the browser.",
-       "The results show that this approach discovered many more bugs than previous years while keeping false alarms very low. However, the system is not perfect; it can sometimes miss rare errors or suggest fixes that do not fully solve a problem. The team uses feedback from engineers to improve the pipeline over time. This setup allows companies to build similar security tools for their own products by combining AI testing with human verification steps."
+       "The authors describe a structure where engineers from the AI company work directly with business leaders at the investment firm. They aim to identify specific areas where the products can deliver greater impact for that firm's unique needs. This collaboration includes finding new ways to apply the technology to financial research and operations, which helps avoid the high cost of building an internal team. The agreement allows access to various models and expertise to support complex workflows like analysis.",
+       "The main limit is that the paper does not report any new technical results or performance metrics. It only describes the partnership structure and its goals rather than testing specific outcomes. While this approach could serve as a model for other companies, the work shows how a firm can deepen its use of AI by working closely with the tool's creators. This matters because it helps firms get more value from expensive technology without building their own teams."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Wright-Glider-LC-DIG-ppprs-00571.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/RMS%20Titanic%203.jpg?width=960"
     },
     {
-     "id": "0736da74125a",
-     "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
-     "source": "Hugging Face",
-     "date": "2026-12-09",
-     "link": "https://huggingface.co/blog/recall-eval",
+     "id": "b8dff423593c",
+     "title": "Accurate, robust transcription for real-world audio",
+     "source": "Google DeepMind",
+     "date": "2026-12-10",
+     "link": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
      "extract": "",
      "kind": "blog",
      "parts": {
       "background": [
-       "Coding agents act like digital assistants that write software, but they often forget past work because their logs are just archives rather than active memory. This matters because developers need tools that remember previous decisions to avoid repeating mistakes and wasting time. Earlier tests measured memory using chat histories, which do not match the complex tool calls found in real coding sessions. The authors took on this problem to create a proper test set based on actual agent logs instead of fake conversations. Solving this gap allows builders to verify if their tools truly remember or simply guess answers."
+       "Transcription turns spoken words into text, which is vital for businesses relying on phone calls or meetings. Errors here can lead to serious mistakes, like wrong drug names or incorrect account numbers. Earlier models struggled with background noise, short replies, and long recordings. The authors took this on because accurate records matter in noisy, real-world settings where previous tools failed. Solving this helps companies handle messy audio reliably without manual fixes.",
+       "The new approach focuses on two main tasks: live calls and long meetings. It aims to improve accuracy when people speak quickly or when there is chatter around them. This work matters because it reduces errors that could disrupt business operations or legal compliance. By fixing these gaps, the research makes digital tools more useful for everyday communication needs."
       ],
       "idea": [
-       "The team built a new testing kit called recall-eval to check how well memory tools work for coding agents. It contains questions designed to be tricky, asking about past actions without giving away the answer in the question itself. A tool called funes was tested against this kit and performed well when it combined different search methods and used earlier discussion context. This approach helps ensure that software assistants can reliably find information from their own history without making things up."
+       "The researchers created two new systems that turn speech into text better than before. One works while a call is happening, handling short answers even with background noise. The other processes long recordings to create a written record with exact timing for every word. Both can understand many languages and automatically spot which language is being spoken.",
+       "They also let users add specific terms, like medical names or stock symbols, so the software spells them correctly. This helps in fields where small spelling mistakes change meaning. The systems act like smart listeners that do not get confused by loud environments or rapid conversations."
       ],
       "specifics": [
-       "The researchers created a dataset named recall-eval containing 676 questions across six sets in English, Chinese, and Portuguese. Four sets came from real coding agent transcripts, while two served as clean controls using only chat messages. Each question targets specific past events like user decisions or test outcomes without sharing four words with the answer message. This design prevents simple keyword matching from finding the correct response.",
-       "To evaluate a memory tool, users ingest the dataset and run a scoring script that checks if the tool finds the right message. The results show that funes works best when it uses both keyword search and semantic search together. A key limit is that the tool was tuned specifically for this dataset, so its performance might drop on other types of data."
+       "The team built models designed for two different workflows. One handles live audio streams, such as phone calls at a standard quality level. It works well when speakers reply quickly or when there is background chatter. The other handles long files, processing up to eight hours of audio with precise timestamps for each word. Both can identify up to eight different speakers in short clips and support many languages.",
+       "To improve accuracy, users can add up to 1,000 specific terms to help the software recognize them correctly. This is useful for industries like finance or law where jargon must be spelled exactly. The models automatically detect the language of the audio so applications can route calls without manual setup. They also perform well on tests measuring how many words are transcribed incorrectly in real-world conditions.",
+       "The live model is limited to standard telephony audio quality, meaning it is not designed for high-quality studio recordings. While earlier versions struggled with noise and short replies, these new models maintain higher precision across various accents and languages. They achieve top performance on independent benchmarks for streaming tasks and show clear gains over previous generations in noisy environments."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/NASA%20Unveils%20Celestial%20Fireworks%20as%20Official%20Hubble%2025th%20Anniversary%20Image.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Frank%20Hurley%20photographing%20under%20the%20bows%20of%20the%20%27Endurance%27%2C%201915.jpg?width=960"
     }
    ]
   }
