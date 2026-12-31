@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "pages": 10,
  "failed_sources": [],
  "without_sources": [],
@@ -9,30 +9,30 @@
    "title": "Computer vision",
    "articles": [
     {
-     "id": "81375a9a8435",
-     "title": "Camera Calibration using OpenCV 5",
-     "source": "LearnOpenCV",
-     "date": "2026-12-30",
-     "link": "https://learnopencv.com/camera-calibration-reprojection-error/",
-     "extract": "Learn how to calibrate a camera with OpenCV 5 and Python. Find checkerboard corners, estimate lens distortion, and correct photos and video frames. The post Camera Calibration using OpenCV 5 first appeared on LearnOpenCV .",
-     "kind": "blog"
-    },
-    {
-     "id": "ca72a5ad3fba",
-     "title": "Multi-Label Image Classification: How to Train with YOLO",
-     "source": "Ultralytics",
-     "date": "2026-12-30",
-     "link": "https://www.ultralytics.com/blog/multi-label-image-classification",
-     "extract": "Multi-label image classification gives one photo every label that applies. Learn how to label data, train Ultralytics YOLO and set a threshold per label.",
-     "kind": "blog"
-    },
-    {
-     "id": "fbb0de0de2ca",
-     "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+     "id": "71da4f5936c1",
+     "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
      "source": "arXiv",
-     "date": "2026-12-29",
-     "link": "https://arxiv.org/abs/2612.47147v1",
-     "extract": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter…",
+     "date": "2026-12-30",
+     "link": "https://arxiv.org/abs/2612.48085v1",
+     "extract": "Scaling generalist world action models (WAMs) has outgrown robot teleoperation alone, making public human, handheld, and robotic videos a compelling foundation. Yet weaving them faces moving head versus fixed robot cameras, unstructured narrations and articulated hands versus grippers and…",
+     "kind": "paper"
+    },
+    {
+     "id": "f4727778f1f3",
+     "title": "How to Build a Digital Twin with Computer Vision",
+     "source": "Roboflow",
+     "date": "2026-12-31",
+     "link": "https://roboflow.com/blog/digital-twin-with-computer-vision",
+     "extract": "Learn how to turn camera feeds into a live 3D map, from reconstructing the space to tracking people and equipment as they move between views.",
+     "kind": "blog"
+    },
+    {
+     "id": "77eb1d8aaf49",
+     "title": "OCR Without Neural Nets",
+     "source": "Hugging Face Daily Papers",
+     "date": "2026-12-30",
+     "link": "https://arxiv.org/abs/2612.47867",
+     "extract": "Deep learning has transformed optical character recognition (OCR), yet much of the process by which a machine reads remains hidden inside a black box. OCR Without Neural Nets is an ambitious experiment in making the entire act of reading open to inspection. We return to classical image processing…",
      "kind": "paper"
     }
    ]
@@ -42,20 +42,20 @@
    "title": "Latest company research",
    "articles": [
     {
-     "id": "148266f9b817",
-     "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+     "id": "298f36048600",
+     "title": "Millennium expands access to OpenAI models and expertise",
      "source": "OpenAI",
-     "date": "2026-12-11",
-     "link": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-     "extract": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+     "date": "2026-12-08",
+     "link": "https://openai.com/index/millennium-expands-openai-access",
+     "extract": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
      "kind": "blog"
     },
     {
-     "id": "0736da74125a",
-     "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
-     "source": "Hugging Face",
-     "date": "2026-12-09",
-     "link": "https://huggingface.co/blog/recall-eval",
+     "id": "b8dff423593c",
+     "title": "Accurate, robust transcription for real-world audio",
+     "source": "Google DeepMind",
+     "date": "2026-12-10",
+     "link": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
      "extract": "",
      "kind": "blog"
     }
