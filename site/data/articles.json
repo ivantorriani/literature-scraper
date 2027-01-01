@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "pages": 10,
  "failed_sources": [],
  "without_sources": [],
@@ -9,30 +9,30 @@
    "title": "Computer vision",
    "articles": [
     {
-     "id": "71da4f5936c1",
-     "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
-     "source": "arXiv",
-     "date": "2026-12-30",
-     "link": "https://arxiv.org/abs/2612.48085v1",
-     "extract": "Scaling generalist world action models (WAMs) has outgrown robot teleoperation alone, making public human, handheld, and robotic videos a compelling foundation. Yet weaving them faces moving head versus fixed robot cameras, unstructured narrations and articulated hands versus grippers and…",
+     "id": "015f38a81048",
+     "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+     "source": "Hugging Face Daily Papers",
+     "date": "2026-12-31",
+     "link": "https://arxiv.org/abs/2612.51192",
+     "extract": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine…",
      "kind": "paper"
     },
     {
-     "id": "f4727778f1f3",
-     "title": "How to Build a Digital Twin with Computer Vision",
-     "source": "Roboflow",
-     "date": "2026-12-31",
-     "link": "https://roboflow.com/blog/digital-twin-with-computer-vision",
-     "extract": "Learn how to turn camera feeds into a live 3D map, from reconstructing the space to tracking people and equipment as they move between views.",
+     "id": "6223075982ab",
+     "title": "Real-World Challenges of Deploying Computer Vision Models in Industrial & Edge Environments",
+     "source": "dev.to",
+     "date": "2027-01-01",
+     "link": "https://dev.to/erfan_mahigir/real-world-challenges-of-deploying-computer-vision-models-in-industrial-edge-environments-ba3",
+     "extract": "Training a computer vision model that achieves 98% accuracy on a clean benchmark dataset is often the easiest part of an AI project. The real engineering challenge begins when that model leaves the lab and has to run 24/7 on a factory floor, at a traffic gate, or on custom edge hardware. Across…",
      "kind": "blog"
     },
     {
-     "id": "77eb1d8aaf49",
-     "title": "OCR Without Neural Nets",
-     "source": "Hugging Face Daily Papers",
-     "date": "2026-12-30",
-     "link": "https://arxiv.org/abs/2612.47867",
-     "extract": "Deep learning has transformed optical character recognition (OCR), yet much of the process by which a machine reads remains hidden inside a black box. OCR Without Neural Nets is an ambitious experiment in making the entire act of reading open to inspection. We return to classical image processing…",
+     "id": "e34e39cac91c",
+     "title": "The Return of Classical Operators: Medical Image Segmentation in the LLM Era",
+     "source": "arXiv",
+     "date": "2026-12-31",
+     "link": "https://arxiv.org/abs/2612.50249v1",
+     "extract": "Deep neural networks have dominated medical image segmentation for a decade, yet their segmentation knowledge is implicit in millions of parameters, making each decision difficult to trace and correct. Classical operators express this knowledge explicitly as formulas, but were set aside because…",
      "kind": "paper"
     }
    ]
@@ -42,21 +42,21 @@
    "title": "Latest company research",
    "articles": [
     {
-     "id": "298f36048600",
-     "title": "Millennium expands access to OpenAI models and expertise",
-     "source": "OpenAI",
-     "date": "2026-12-08",
-     "link": "https://openai.com/index/millennium-expands-openai-access",
-     "extract": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+     "id": "43283c6173b5",
+     "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+     "source": "Ai2",
+     "date": "2027-01-01",
+     "link": "https://allenai.org/blog/molmoweb2",
+     "extract": "MolmoWeb 2 is a family of open visual web agents trained with reinforcement learning to handle complex browsing tasks, with model weights, training data, and code for developers to build on.",
      "kind": "blog"
     },
     {
-     "id": "b8dff423593c",
-     "title": "Accurate, robust transcription for real-world audio",
-     "source": "Google DeepMind",
-     "date": "2026-12-10",
-     "link": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
-     "extract": "",
+     "id": "2e04abdd5e57",
+     "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+     "source": "Ai2",
+     "date": "2027-01-01",
+     "link": "https://allenai.org/blog/dr-tulu2",
+     "extract": "DR Tulu 2 is a fully open 4B-parameter deep research agent trained entirely in simulated search environments built with DR-Anything, a new framework for automatically generating search tasks and environments that researchers fully own.",
      "kind": "blog"
     }
    ]
