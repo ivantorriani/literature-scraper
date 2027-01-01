@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "pages": 10,
  "failed_sources": [],
  "without_sources": [],
@@ -9,59 +9,71 @@
    "title": "Computer vision",
    "articles": [
     {
-     "id": "71da4f5936c1",
-     "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
-     "source": "arXiv",
-     "date": "2026-12-30",
-     "link": "https://arxiv.org/abs/2612.48085v1",
-     "extract": "Scaling generalist world action models (WAMs) has outgrown robot teleoperation alone, making public human, handheld, and robotic videos a compelling foundation. Yet weaving them faces moving head versus fixed robot cameras, unstructured narrations and articulated hands versus grippers and…",
+     "id": "015f38a81048",
+     "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+     "source": "Hugging Face Daily Papers",
+     "date": "2026-12-31",
+     "link": "https://arxiv.org/abs/2612.51192",
+     "extract": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting WAMs to imagine…",
      "kind": "paper",
-     "parts": null,
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Marilyn%20Monroe%20Niagara.png?width=960"
+     "parts": {
+      "background": [
+       "Robots often fail when asked to perform tasks involving objects or situations they have never encountered before. Teaching them these new skills usually requires filming countless examples of humans performing the actions, which is slow and expensive. Earlier research focused on training robots with vast amounts of physical data, but this approach cannot easily cover every possible scenario a robot might face in the real world. The authors took on this problem because they realized that relying solely on filmed demonstrations limits how adaptable a robot can be. They wanted to create a system where a robot could improve itself without needing constant human intervention or expensive filming sessions. Solving this issue is vital for making robots useful in diverse environments where pre-planned data is impossible to collect for every eventuality."
+      ],
+      "idea": [
+       "The researchers built a system that lets a robot learn by imagining its own future instead of watching humans do the job. The robot uses its internal video knowledge to picture many different ways a task could unfold, like dreaming up various outcomes before acting. It then checks these imagined pictures to see which ones successfully complete the goal. Only the successful imaginations are kept to teach the robot how to move correctly. This loop repeats over and over, allowing the robot to get slightly better at handling new situations with each cycle without needing to physically try every single movement first."
+      ],
+      "specifics": [
+       "To achieve this, the team created a framework called DreamOne that uses the robot's existing ability to understand and generate video sequences. The system works by generating imagined future trajectories for tasks the robot has never seen. It then uses a computer program to judge whether these imagined videos show a successful outcome. This judgment is easier than checking physical movements because it does not require running the actual robot or collecting new action data. The selected successful imaginations are used to update the robot's internal knowledge, effectively teaching it through simulated success rather than physical trial and error.",
+       "Tests showed that this method significantly improved the robot's ability to handle completely new tasks while keeping its old skills intact. A key limit is that the robot must have specific software capable of generating and judging video sequences, which means it cannot use this approach on standard hardware lacking these capabilities. The research also found that improving the quality of imagined futures alone often leads to better action predictions, suggesting that focusing on visual imagination is a powerful way to boost overall performance without needing extra physical demonstrations."
+      ]
+     },
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Still%20from%20Charles%20Chaplin%20-%20The%20Kid%20-%201921%20-%20Charles%20Chaplin%20Productions%20-%20EYE%20FOT2424.jpg?width=960"
     },
     {
-     "id": "f4727778f1f3",
-     "title": "How to Build a Digital Twin with Computer Vision",
-     "source": "Roboflow",
-     "date": "2026-12-31",
-     "link": "https://roboflow.com/blog/digital-twin-with-computer-vision",
-     "extract": "Learn how to turn camera feeds into a live 3D map, from reconstructing the space to tracking people and equipment as they move between views.",
+     "id": "6223075982ab",
+     "title": "Real-World Challenges of Deploying Computer Vision Models in Industrial & Edge Environments",
+     "source": "dev.to",
+     "date": "2027-01-01",
+     "link": "https://dev.to/erfan_mahigir/real-world-challenges-of-deploying-computer-vision-models-in-industrial-edge-environments-ba3",
+     "extract": "Training a computer vision model that achieves 98% accuracy on a clean benchmark dataset is often the easiest part of an AI project. The real engineering challenge begins when that model leaves the lab and has to run 24/7 on a factory floor, at a traffic gate, or on custom edge hardware. Across…",
      "kind": "blog",
      "parts": {
       "background": [
-       "Creating a virtual copy of a physical warehouse is vital for logistics companies to manage operations without walking the floors. However, cameras often provide blurry or distorted images that lack enough data to build an accurate map on their own. Earlier methods required expensive pre-existing floor plans or detailed camera settings, which many facilities do not have. This research addresses that gap by showing how artificial intelligence can turn raw camera footage into a usable 3D map from scratch. Solving this problem allows companies to create digital twins without costly setup, enabling real-time monitoring of workers and equipment in any standard warehouse environment."
+       "Computer vision systems are programs that see and understand images to help factories and traffic gates work safely. These tools often fail in real life because they are trained on perfect lab images that do not match the messy conditions of actual use, such as changing light or dust. Earlier solutions often tried to fix this by making models bigger or sending data to the cloud, which fails when privacy rules are strict or internet is poor. The authors took on this problem because slow systems can miss defects while fast ones might be too heavy for available hardware. Solving this gap between a working prototype and a reliable production system matters greatly, as it helps industries avoid costly mistakes caused by failing cameras in tough environments."
       ],
       "idea": [
-       "The team built a system that uses AI to read pictures from multiple cameras and construct a complete 3D map of a warehouse floor. It works like a puzzle solver that fits together different views to find walls, doors, and loading docks without needing a blueprint beforehand. Once the map exists, the system tracks moving objects by identifying where their feet touch the ground or where forklift wheels meet the floor. By grouping these positions over time, it follows people and machines as they move through the space, updating the virtual model instantly to reflect real-world activity."
+       "The authors created a practical checklist to make these vision systems reliable without relying on expensive or complex software. They suggest fixing issues by first adjusting the physical setup of the camera, like improving optics or lighting, before changing the software. If the system runs locally on the machine itself rather than using the internet, it stays fast and private even when conditions get bad. This approach ensures that the system can keep working continuously without needing constant manual help or crashing due to network problems."
       ],
       "specifics": [
-       "To achieve this, the researchers tested three different AI models using forty-two images taken from standard and fisheye cameras in a test warehouse. They also created a method to calibrate the cameras by measuring straight lines in the photos to estimate lens width and align different views into one consistent map. The system identifies fixed features like walls first, then adds moving objects later by matching them across camera angles at the same moment. A key technical step involves using visual clues and shared landmarks to estimate where each camera sits relative to others, even when exact locations are unknown.",
-       "The results showed that one specific model produced a map closely matching the real building, while another incorrectly placed loading docks, which could block aisles. The main limitation is that the system was tested on a specific warehouse with known angles and a specific group of workers wearing similar outfits. It remains unclear how well it would perform in a new building or with a different set of people, as training data included only that original crew."
+       "To build this guide, the authors looked at five key challenges: changing lighting, hardware speed limits, heat buildup, rare errors, and privacy concerns. They recommend training the model with blurred and shadowed images so it learns to handle real-world messiness. For example, if a lens gets dirty or a camera angle shifts, the system can notice a drop in confidence before it fails completely. Engineers should also keep the software on the local machine instead of the cloud to avoid network delays and protect private data.",
+       "The results show that simple rules can check if the system is still working properly over long periods. A pipeline that runs smoothly for ten minutes during a demo might fail after forty-eight hours if not tested under sustained load and ambient temperatures similar to the deployment site. The main limit is that this advice is general, meaning the authors did not test every possible combination of hardware and software. However, using containerization with defined memory and CPU caps helps keep services isolated and stable. By designing for continuous uptime and implementing automated watchdog processes, the system can recover automatically if a camera stream drops or a worker hangs, ensuring safe operation without manual intervention."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20rigging%20of%20the%20%27Endurance%27%20encrusted%20with%20RIME%20crystals%2C%201915%20-%20photographed%20by%20Frank%20Hurley%20%283535427008%29.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hindenburg%20burning%2C%201937.jpg?width=960"
     },
     {
-     "id": "77eb1d8aaf49",
-     "title": "OCR Without Neural Nets",
-     "source": "Hugging Face Daily Papers",
-     "date": "2026-12-30",
-     "link": "https://arxiv.org/abs/2612.47867",
-     "extract": "Deep learning has transformed optical character recognition (OCR), yet much of the process by which a machine reads remains hidden inside a black box. OCR Without Neural Nets is an ambitious experiment in making the entire act of reading open to inspection. We return to classical image processing…",
+     "id": "e34e39cac91c",
+     "title": "The Return of Classical Operators: Medical Image Segmentation in the LLM Era",
+     "source": "arXiv",
+     "date": "2026-12-31",
+     "link": "https://arxiv.org/abs/2612.50249v1",
+     "extract": "Deep neural networks have dominated medical image segmentation for a decade, yet their segmentation knowledge is implicit in millions of parameters, making each decision difficult to trace and correct. Classical operators express this knowledge explicitly as formulas, but were set aside because…",
      "kind": "paper",
      "parts": {
       "background": [
-       "Computers often struggle to read text from images because modern systems act like black boxes. Their internal logic is hidden, making it impossible to understand why a mistake occurred or how to fix it. This lack of transparency creates safety risks and erodes trust in automated tools used for scanning documents or reading signs. Earlier methods were either too slow or relied on complex neural networks that obscured their decision-making process. The authors took on this challenge to build a reader that uses only basic image analysis, ensuring every step can be traced back to the original picture. Solving this problem allows users to see exactly how a system arrives at an answer, which is essential for debugging and adapting tools to specific needs without relying on opaque algorithms."
+       "Doctors use medical images to guide surgery and diagnose diseases, but current computer programs are often black boxes that are slow and hard to understand. Earlier methods were transparent but required humans to manually mix simple mathematical rules for every new type of image, a slow process that often failed to find the best solution. Recent attempts to automate this mixing could not adapt well to different image types. The authors took on this problem because they wanted a system that is both fast and readable without needing constant human redesign. Solving this matters because it offers a transparent alternative to complex tools, allowing doctors to trust and correct results easily even on standard computers with limited resources."
       ],
       "idea": [
-       "The team created a text-reading system that works like a puzzle solver instead of a guessing machine. It looks at the shapes of letters and the empty spaces between them to figure out what words are written. By comparing new images against stored examples of known characters, it can identify text across many different languages and styles. This approach lets anyone inspect the system's work, showing clearly why it made a specific choice or where an error happened, unlike hidden commercial tools that cannot be easily opened up for review."
+       "The authors built a system called ReClassic that finds the best combination of old image operators using a large language model. The system works in three stages: it first finds evidence for what is present in the image, then groups that evidence into regions, and finally adjusts the boundaries between them. A separate step removes any rules that add little accuracy but make the code complex. This approach allows the system to learn from mistakes and simplify its rules without needing a human to design every step, resulting in simple mathematical rules that match the accuracy of hidden neural networks."
       ],
       "specifics": [
-       "The researchers built this tool using only standard programming libraries and no neural networks. They trained the system on hundreds of thousands of character shapes drawn directly from font files, allowing it to learn visual patterns without complex mathematical models. The system first finds text regions in an image, then breaks them down into individual characters by analyzing their outlines and gaps. It uses a statistical method called ridge regression to match these shapes against its library of known examples. This technique helps the system decide where one character ends and the next begins, even when letters are connected or written in decorative styles.",
-       "Testing showed that this simple approach outperformed a popular commercial reader on sixteen out of thirty-five different tasks involving English, Chinese, Arabic, and other scripts. The results prove that basic image analysis can be highly effective for many real-world reading jobs. However, the system has limits; it performs poorly when faced with writing styles or scripts it was never trained to recognize. Despite this, the open-source code allows developers to study the logic behind every decision and adapt the tool for their own projects without needing deep technical expertise."
+       "The system relies on a large language model during training to search for better combinations of old operators. It uses an iterative process that locates which stage fails and guides the model to revise its operators and formulas. The coefficients are fitted by numerical optimization, and an objective balances accuracy against algorithm complexity measured by the magnitude of its coefficients. This suppresses formula terms whose accuracy gain cannot outweigh the complexity they add. At inference, the resulting algorithms require neither neural networks nor large language model calls to run.",
+       "The system performed as well as or better than seven leading deep learning programs on three different types of medical images including ultrasound, microscopy, and laparoscopic images. It ran on a standard computer processor taking only 15 to 32 milliseconds per image, which is much faster than the best deep learning programs. Most importantly, it could achieve high accuracy with very few training images, outperforming all deep learning methods in these limited settings where only one to five annotated images were used.",
+       "The system can be deployed on existing hardware since the final code does not require a large language model to run. This is useful for departments with limited computing resources or where doctors need to inspect every step of the analysis. However, the system relies on a large language model during training, which means it is not a standalone tool that can be used without access to this technology initially."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Martin%20Luther%20King%20-%20I%20Have%20a%20Dream.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/RogerFentonvalley1.jpg?width=960"
     }
    ]
   },
@@ -70,51 +82,49 @@
    "title": "Latest company research",
    "articles": [
     {
-     "id": "298f36048600",
-     "title": "Millennium expands access to OpenAI models and expertise",
-     "source": "OpenAI",
-     "date": "2026-12-08",
-     "link": "https://openai.com/index/millennium-expands-openai-access",
-     "extract": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+     "id": "43283c6173b5",
+     "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+     "source": "Ai2",
+     "date": "2027-01-01",
+     "link": "https://allenai.org/blog/molmoweb2",
+     "extract": "MolmoWeb 2 is a family of open visual web agents trained with reinforcement learning to handle complex browsing tasks, with model weights, training data, and code for developers to build on.",
      "kind": "blog",
      "parts": {
       "background": [
-       "Financial firms are increasingly using artificial intelligence to analyze data and make decisions, but it is unclear how well these tools work in complex business settings. These powerful tools can process large amounts of information quickly, yet their accuracy for serious financial choices remains uncertain. Earlier work did not clearly show how to integrate these systems into daily operations effectively. The authors took on this challenge because they wanted to learn how to better connect AI tools with the real work of investment companies. Solving this matters because it helps firms get more value from expensive technology without needing to build their own internal teams from scratch."
+       "Computer programs that browse the internet often send your private data to distant company servers. This creates privacy risks because those companies control your information. Earlier tools were either locked away by corporations or required trusting strangers with your details. The authors wanted to change this by building software that runs entirely on your own computer. Solving this problem matters because it gives people control over their data while still allowing advanced AI assistants to help them search the web safely and privately."
       ],
       "idea": [
-       "The main idea is that a large investment company and an AI creator have formed a long-term partnership to improve how these tools are used. Instead of working alone, the firm brings in outside experts who work directly with its leaders and staff. This setup allows them to find new ways to apply the technology to research and daily operations. Think of it like hiring a specialized coach to help a sports team play better rather than trying to teach the game entirely on your own."
+       "The team created a new type of internet explorer that lives on your laptop instead of in the cloud. It works like a virtual assistant that looks at pictures of web pages and reads text to decide what buttons to click or words to type. By running locally, it keeps your screenshots and instructions safe from outside companies. You can ask it to compare prices or find specific information without sending any data across the internet."
       ],
       "specifics": [
-       "The authors describe a structure where engineers from the AI company work directly with business leaders at the investment firm. They aim to identify specific areas where the products can deliver greater impact for that firm's unique needs. This collaboration includes finding new ways to apply the technology to financial research and operations, which helps avoid the high cost of building an internal team. The agreement allows access to various models and expertise to support complex workflows like analysis.",
-       "The main limit is that the paper does not report any new technical results or performance metrics. It only describes the partnership structure and its goals rather than testing specific outcomes. While this approach could serve as a model for other companies, the work shows how a firm can deepen its use of AI by working closely with the tool's creators. This matters because it helps firms get more value from expensive technology without building their own teams."
+       "To build this, the team started with a basic language model that understands both images and text. They then taught it to handle long chains of actions, such as visiting one website to find a link and then going to another site for more details. They also added a safety lesson so the program learns to refuse dangerous requests like spreading false information or causing fraud.",
+       "The results showed the smaller version fits on a standard laptop and beats some other open-source tools while matching powerful paid models on certain tests. The larger versions in their family can handle even harder jobs. However, the program is not perfect yet because websites change constantly, which sometimes confuses it.",
+       "The researchers also released all the code and data so others can use or improve the tool. They included a way to train the model on your own specific websites for business needs. While other groups have made similar models, this work stands out by offering a fully open system that does not rely on cloud servers."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/RMS%20Titanic%203.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cheshire%20Regiment%20trench%20Somme%201916.jpg?width=960"
     },
     {
-     "id": "b8dff423593c",
-     "title": "Accurate, robust transcription for real-world audio",
-     "source": "Google DeepMind",
-     "date": "2026-12-10",
-     "link": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
-     "extract": "",
+     "id": "2e04abdd5e57",
+     "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+     "source": "Ai2",
+     "date": "2027-01-01",
+     "link": "https://allenai.org/blog/dr-tulu2",
+     "extract": "DR Tulu 2 is a fully open 4B-parameter deep research agent trained entirely in simulated search environments built with DR-Anything, a new framework for automatically generating search tasks and environments that researchers fully own.",
      "kind": "blog",
      "parts": {
       "background": [
-       "Transcription turns spoken words into text, which is vital for businesses relying on phone calls or meetings. Errors here can lead to serious mistakes, like wrong drug names or incorrect account numbers. Earlier models struggled with background noise, short replies, and long recordings. The authors took this on because accurate records matter in noisy, real-world settings where previous tools failed. Solving this helps companies handle messy audio reliably without manual fixes.",
-       "The new approach focuses on two main tasks: live calls and long meetings. It aims to improve accuracy when people speak quickly or when there is chatter around them. This work matters because it reduces errors that could disrupt business operations or legal compliance. By fixing these gaps, the research makes digital tools more useful for everyday communication needs."
+       "Training AI agents to answer complex research questions usually requires searching the live internet millions of times. This process is slow, expensive, and depends on third-party services that can fail or block access. These limitations prevent researchers from training agents on long or difficult tasks because the cost becomes the main bottleneck instead of computer power. Earlier work relied heavily on these external web searches, making it hard to create diverse training data for specific fields like finance or science. The authors took this problem on to build a system that lets researchers own their training environment completely. By solving this, they aim to make advanced research AI accessible and affordable without relying on unstable outside connections."
       ],
       "idea": [
-       "The researchers created two new systems that turn speech into text better than before. One works while a call is happening, handling short answers even with background noise. The other processes long recordings to create a written record with exact timing for every word. Both can understand many languages and automatically spot which language is being spoken.",
-       "They also let users add specific terms, like medical names or stock symbols, so the software spells them correctly. This helps in fields where small spelling mistakes change meaning. The systems act like smart listeners that do not get confused by loud environments or rapid conversations."
+       "The team created a new tool called DR-Anything that builds a fake internet inside a computer using only local documents. An AI agent learns to search and read within this simulated world before ever touching the real web. This method works because the fake environment mimics the messy conditions of actual online searches, including irrelevant results. The agent practices finding answers through repeated steps of asking questions, opening files, and refining its search strategy. Once trained in this safe space, the AI can successfully use the live internet without losing any of the skills it learned."
       ],
       "specifics": [
-       "The team built models designed for two different workflows. One handles live audio streams, such as phone calls at a standard quality level. It works well when speakers reply quickly or when there is background chatter. The other handles long files, processing up to eight hours of audio with precise timestamps for each word. Both can identify up to eight different speakers in short clips and support many languages.",
-       "To improve accuracy, users can add up to 1,000 specific terms to help the software recognize them correctly. This is useful for industries like finance or law where jargon must be spelled exactly. The models automatically detect the language of the audio so applications can route calls without manual setup. They also perform well on tests measuring how many words are transcribed incorrectly in real-world conditions.",
-       "The live model is limited to standard telephony audio quality, meaning it is not designed for high-quality studio recordings. While earlier versions struggled with noise and short replies, these new models maintain higher precision across various accents and languages. They achieve top performance on independent benchmarks for streaming tasks and show clear gains over previous generations in noisy environments."
+       "The researchers developed a framework that takes a collection of documents and a few sample questions to automatically generate a local search environment. They used a technique called reinforcement learning, where an agent learns by trying actions and receiving rewards for good results, to train their AI model named DR-Tulu2-4B. This model was tested against other open-source agents on ten different benchmarks covering general, financial, and scientific topics. The system generated realistic search results, including irrelevant pages, to ensure the agent could handle real-world messiness.",
+       "The main result showed that training in this simulated environment performed just as well as training on the live web. There was no noticeable drop in performance when the agent moved from the simulation to real searches. On average, the new agent scored higher than existing systems across nine out of ten tests. A key limit is that while the agent excelled on specific benchmarks, its success relies on data generated within this specific simulated setup rather than broad real-world application."
       ]
      },
-     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Frank%20Hurley%20photographing%20under%20the%20bows%20of%20the%20%27Endurance%27%2C%201915.jpg?width=960"
+     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Rolling%20Stones%20at%20Altamont%201969.jpg?width=960"
     }
    ]
   }

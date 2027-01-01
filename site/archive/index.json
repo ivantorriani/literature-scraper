@@ -1,5 +1,41 @@
 [
  {
+  "date": "2027-01-01",
+  "file": "2027-01-01.pdf",
+  "articles": [
+   {
+    "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+    "about": "The researchers built a system that lets a robot learn by imagining its own future instead of watching humans do the job.",
+    "picture": "pictures/015f38a81048.jpg",
+    "start": 1
+   },
+   {
+    "title": "Real-World Challenges of Deploying Computer Vision Models in Industrial & Edge Environments",
+    "about": "The authors created a practical checklist to make these vision systems reliable without relying on expensive or complex software.",
+    "picture": null,
+    "start": 3
+   },
+   {
+    "title": "The Return of Classical Operators: Medical Image Segmentation in the LLM Era",
+    "about": "The authors built a system called ReClassic that finds the best combination of old image operators using a large language model.",
+    "picture": "pictures/e34e39cac91c.jpg",
+    "start": 5
+   },
+   {
+    "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+    "about": "The team created a new type of internet explorer that lives on your laptop instead of in the cloud.",
+    "picture": "pictures/43283c6173b5.jpg",
+    "start": 7
+   },
+   {
+    "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+    "about": "The team created a new tool called DR-Anything that builds a fake internet inside a computer using only local documents.",
+    "picture": "pictures/2e04abdd5e57.jpg",
+    "start": 9
+   }
+  ]
+ },
+ {
   "date": "2026-12-31",
   "file": "2026-12-31.pdf",
   "articles": [
